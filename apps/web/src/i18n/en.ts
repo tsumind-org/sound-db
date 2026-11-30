@@ -148,7 +148,8 @@ export const en: Dict = {
       E10: 'Private vulnerability reporting',
     },
     tuKiem: 'Verify your download',
-    tuKiemDan: 'Download <code>SHA256SUMS.txt</code> into the same folder as the installer from the <a href="https://github.com/tsumind-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>, then run the commands below. <code>gh attestation verify</code> confirms the file was built by GitHub Actions from the public source of this repository.', (bản trước 30/11/2026: `tsudev-org/sound-db`, TMNC-EXCEPTION)
+    tuKiemDan: 'Download <code>SHA256SUMS.txt</code> into the same folder as the installer from the <a href="https://github.com/tsumind-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>, then run the commands below. <code>gh attestation verify</code> confirms the file was built by GitHub Actions from the public source of this repository.',
+    banCuDan: 'Releases built before 30/11/2026 (when the GitHub organisation was named <code>tsudev-org</code>) carry the old signing identity: use <code>tsudev-org/sound-db</code> instead of <code>tsumind-org/sound-db</code>.',
     chuaCo: 'Not yet / not applicable',
     thieu: {
       E8: 'not yet - the Windows build is not Authenticode-signed; no SignPath Foundation application has been filed (the project owner must fill in the form and confirm by email). SHA-256 and provenance attestation above apply meanwhile.',
@@ -212,6 +213,7 @@ export const en: Dict = {
     tuCapNhat: 'Packages update themselves with each new release (SHA-256 hashes come from the release itself).',
     kiemChung: 'Verify your download',
     kiemChungDan: 'Every release includes a <code>SHA256SUMS</code> file. Check it before installing:',
+    banCuDan: 'Releases built before 30/11/2026 (when the GitHub organisation was named <code>tsudev-org</code>) carry the old signing identity: use <code>tsudev-org/sound-db</code> instead of <code>tsumind-org/sound-db</code>.',
     lenhKiem: 'Commands to verify the download',
     powershell: 'On Windows PowerShell:',
     lenhKiemWin: 'SHA-256 check command on Windows',

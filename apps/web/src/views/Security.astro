@@ -47,7 +47,7 @@ const thieu = v.thieu as Record<string, string>;
     <p set:html={v.tuKiemDan} />
     <pre tabindex="0" aria-label="Linux / macOS"><code>sha256sum -c SHA256SUMS.txt --ignore-missing
 gh attestation verify sound-db_{PHIEN_BAN}_linux-x64.tar.gz --repo tsumind-org/sound-db</code></pre>
-<p>Bản phát hành trước 30/11/2026 (khi tổ chức GitHub còn tên <code>tsudev-org</code>) mang danh tính ký cũ: thay <code>tsumind-org/sound-db</code> bằng <code>tsudev-org/sound-db</code>.</p>
+    <p set:html={v.banCuDan} />
     <pre tabindex="0" aria-label="Windows PowerShell"><code>Get-FileHash .\sound-db_{PHIEN_BAN}_windows-x64.zip -Algorithm SHA256</code></pre>
 
     <h2>{v.chuaCo}</h2>

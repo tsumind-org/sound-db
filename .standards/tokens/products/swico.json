@@ -1,7 +1,7 @@
 {
   "$schema": "./product.schema.json",
   "id": "swico",
-  "name": "TsuSwico",
+  "name": "Tsu Swico",
   "repo": "tsudev-org/tsuswico",
   "seed": {
     "hex": "#2A323B",

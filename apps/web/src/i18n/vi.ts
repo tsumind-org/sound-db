@@ -149,7 +149,8 @@ export const vi = {
       E10: 'Kênh báo lỗ hổng riêng',
     },
     tuKiem: 'Tự kiểm bản tải về',
-    tuKiemDan: 'Tải <code>SHA256SUMS.txt</code> cùng thư mục với tệp cài từ <a href="https://github.com/tsumind-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">trang phát hành</a>, rồi chạy lệnh dưới. <code>gh attestation verify</code> xác nhận tệp được dựng bởi GitHub Actions từ mã nguồn công khai của repo.', (bản trước 30/11/2026: `tsudev-org/sound-db`, TMNC-EXCEPTION)
+    tuKiemDan: 'Tải <code>SHA256SUMS.txt</code> cùng thư mục với tệp cài từ <a href="https://github.com/tsumind-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">trang phát hành</a>, rồi chạy lệnh dưới. <code>gh attestation verify</code> xác nhận tệp được dựng bởi GitHub Actions từ mã nguồn công khai của repo.',
+    banCuDan: 'Bản phát hành trước 30/11/2026 (khi tổ chức GitHub còn tên <code>tsudev-org</code>) mang danh tính ký cũ: thay <code>tsumind-org/sound-db</code> bằng <code>tsudev-org/sound-db</code>.',
     chuaCo: 'Chưa có / không áp dụng',
     thieu: {
       E8: 'chưa có - bản Windows chưa được ký Authenticode; chưa nộp đơn SignPath Foundation (cần chủ dự án điền đơn và xác nhận email). Hiện dùng SHA-256 và chứng thực nguồn gốc ở trên.',
@@ -213,6 +214,7 @@ export const vi = {
     tuCapNhat: 'Gói tự cập nhật theo bản phát hành mới (mã băm SHA-256 lấy từ chính bản phát hành).',
     kiemChung: 'Kiểm chứng tệp tải về',
     kiemChungDan: 'Mỗi bản phát hành kèm tệp <code>SHA256SUMS</code>. So khớp trước khi cài:',
+    banCuDan: 'Bản phát hành trước 30/11/2026 (khi tổ chức GitHub còn tên <code>tsudev-org</code>) mang danh tính ký cũ: thay <code>tsumind-org/sound-db</code> bằng <code>tsudev-org/sound-db</code>.',
     lenhKiem: 'Lệnh kiểm chứng tệp tải về',
     powershell: 'Trên Windows PowerShell:',
     lenhKiemWin: 'Lệnh kiểm SHA-256 trên Windows',

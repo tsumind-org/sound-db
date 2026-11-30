@@ -9,7 +9,7 @@
     "en": "Accurate sound level meter: dB (IEC 61672-1), FFT spectrum, spectrogram, octave bands, pitch, noise dose"
   },
   "release": {
-    "repo": "tsudev-org/sound-db",
+    "repo": "tsumind-org/sound-db",
     "tagRegex": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
     "sums": "SHA256SUMS"
   },

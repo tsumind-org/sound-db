@@ -5,7 +5,7 @@ members = ["packages/dsp-core"]
 [workspace.package]
 edition = "2024"
 license = "Apache-2.0"
-repository = "https://github.com/tsudev-org/sound-db"
+repository = "https://github.com/tsumind-org/sound-db"
 
 [profile.release]
 opt-level = 3

@@ -10,13 +10,13 @@
     {
       "id": "E2",
       "status": "6.3 / 10",
-      "url": "https://scorecard.dev/viewer/?uri=github.com/tsudev-org/sound-db",
+      "url": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/sound-db",
       "measured": "2026-11-25"
     },
     {
       "id": "E3",
       "status": "SHA256SUMS.txt + GitHub artifact attestation; VirusTotal 0/73 (v26.11.2401)",
-      "url": "https://github.com/tsudev-org/sound-db/releases/latest",
+      "url": "https://github.com/tsumind-org/sound-db/releases/latest",
       "measured": "2026-11-25"
     },
     {
@@ -46,7 +46,7 @@
     {
       "id": "E10",
       "status": "SECURITY.md + Private vulnerability reporting",
-      "url": "https://github.com/tsudev-org/sound-db/security",
+      "url": "https://github.com/tsumind-org/sound-db/security",
       "measured": "2026-11-25"
     }
   ],

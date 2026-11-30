@@ -19,7 +19,7 @@ Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Measurement method a
 
 ## Reporting bugs and requesting features
 
-- **Bug**: open an issue with the *Bug report* form: <https://github.com/tsudev-org/sound-db/issues/new/choose>.
+- **Bug**: open an issue with the *Bug report* form: <https://github.com/tsumind-org/sound-db/issues/new/choose>.
   Include the platform (Android, iOS, Windows, macOS, Linux or web), app version (release tag),
   device/microphone and steps to reproduce. For a measurement error, include the reference value and how it was made.
 - **Feature**: use the *Feature request* form.
@@ -29,7 +29,7 @@ Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Measurement method a
 ## Getting the source, building and testing
 
 ```bash
-git clone https://github.com/tsudev-org/sound-db.git
+git clone https://github.com/tsumind-org/sound-db.git
 cd sound-db
 
 # Rust reference DSP core: format, clippy (warnings are errors), unit + accuracy + fuzz tests

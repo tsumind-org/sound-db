@@ -130,7 +130,7 @@ export const en: Dict = {
     moTa: 'Report a Sound Db vulnerability and check self-verifiable trust evidence: OpenSSF, SSL Labs, Mozilla Observatory, release signatures, with dates.',
     h1: 'Security and trust evidence',
     baoLoHong: 'Report a vulnerability',
-    baoLoHongDan: 'Found a vulnerability? Send a <strong>private</strong> report by email or GitHub Security Advisories; please do not open a public issue. We respond within <strong>7 days</strong>. Process details: <a href="https://github.com/tsudev-org/sound-db/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.',
+    baoLoHongDan: 'Found a vulnerability? Send a <strong>private</strong> report by email or GitHub Security Advisories; please do not open a public issue. We respond within <strong>7 days</strong>. Process details: <a href="https://github.com/tsumind-org/sound-db/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.',
     bangChung: 'Self-verifiable evidence',
     bangChungDan: 'Each row links to a result page hosted by a third party, so you can check it yourself. Scores are shown exactly as measured on the date given, even when not top marks.',
     cot: ['Evidence', 'Result', 'Verify', 'Measured'],
@@ -148,7 +148,7 @@ export const en: Dict = {
       E10: 'Private vulnerability reporting',
     },
     tuKiem: 'Verify your download',
-    tuKiemDan: 'Download <code>SHA256SUMS.txt</code> into the same folder as the installer from the <a href="https://github.com/tsudev-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>, then run the commands below. <code>gh attestation verify</code> confirms the file was built by GitHub Actions from the public source of this repository.',
+    tuKiemDan: 'Download <code>SHA256SUMS.txt</code> into the same folder as the installer from the <a href="https://github.com/tsumind-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>, then run the commands below. <code>gh attestation verify</code> confirms the file was built by GitHub Actions from the public source of this repository.', (bản trước 30/11/2026: `tsudev-org/sound-db`, TMNC-EXCEPTION)
     chuaCo: 'Not yet / not applicable',
     thieu: {
       E8: 'not yet - the Windows build is not Authenticode-signed; no SignPath Foundation application has been filed (the project owner must fill in the form and confirm by email). SHA-256 and provenance attestation above apply meanwhile.',

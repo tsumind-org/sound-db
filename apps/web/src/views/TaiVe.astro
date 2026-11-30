@@ -10,8 +10,8 @@ const v = t(lang).taiVe;
 
 // Lệnh cài sinh từ packaging/package.json (PACKAGING.md mục 3): chỉ kênh đã có gói thật ("channels").
 const LENH: Record<string, { ten: string; lenh: string }> = {
-  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket\nscoop install tsudev/${goi.name}` },
-  brew: { ten: 'macOS - Homebrew', lenh: `brew install tsudev-org/tap/${goi.name}` },
+  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket\nscoop install tsudev/${goi.name}` },
+  brew: { ten: 'macOS - Homebrew', lenh: `brew install tsumind-org/tap/${goi.name}` },
 };
 // apt/dnf: đọc https://pkg.tsudev.com/catalog.json LÚC BUILD (README linux-packages) - chỉ hiện khi gói có thật
 // trong kho; không tải được thì bỏ khối Linux chứ không làm hỏng bản dựng.
@@ -56,7 +56,8 @@ const kenh = goi.channels.filter((k) => k in LENH).map((k) => LENH[k]!);
     <h2>{v.kiemChung}</h2>
     <p set:html={v.kiemChungDan} />
     <pre tabindex="0" aria-label={v.lenhKiem}><code>sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify sound-db_{PHIEN_BAN}_x64-linux.tar.gz --repo tsudev-org/sound-db</code></pre>
+gh attestation verify sound-db_{PHIEN_BAN}_x64-linux.tar.gz --repo tsumind-org/sound-db</code></pre>
+<p>Bản phát hành trước 30/11/2026 (khi tổ chức GitHub còn tên <code>tsudev-org</code>) mang danh tính ký cũ: thay <code>tsumind-org/sound-db</code> bằng <code>tsudev-org/sound-db</code>.</p>
     <p>{v.powershell}</p>
     <pre tabindex="0" aria-label={v.lenhKiemWin}><code>Get-FileHash .\sound-db_{PHIEN_BAN}_x64-windows.zip -Algorithm SHA256</code></pre>
   </div>

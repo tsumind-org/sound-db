@@ -131,7 +131,7 @@ export const vi = {
     moTa: 'Báo lỗ hổng của Sound Db và bằng chứng tin cậy tự kiểm chứng được: OpenSSF, SSL Labs, Mozilla Observatory, chữ ký bản phát hành, kèm ngày đo.',
     h1: 'Bảo mật và bằng chứng tin cậy',
     baoLoHong: 'Báo lỗ hổng',
-    baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email hoặc GitHub Security Advisories, đừng mở issue công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>. Chi tiết quy trình: <a href="https://github.com/tsudev-org/sound-db/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.',
+    baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email hoặc GitHub Security Advisories, đừng mở issue công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>. Chi tiết quy trình: <a href="https://github.com/tsumind-org/sound-db/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.',
     bangChung: 'Bằng chứng tự kiểm chứng',
     bangChungDan: 'Mỗi dòng trỏ tới trang kết quả do bên thứ ba lưu trữ, bấm để tự kiểm. Điểm ghi đúng số đo vào ngày đo, kể cả khi chưa cao.',
     cot: ['Bằng chứng', 'Kết quả', 'Kiểm chứng', 'Ngày đo'],
@@ -149,7 +149,7 @@ export const vi = {
       E10: 'Kênh báo lỗ hổng riêng',
     },
     tuKiem: 'Tự kiểm bản tải về',
-    tuKiemDan: 'Tải <code>SHA256SUMS.txt</code> cùng thư mục với tệp cài từ <a href="https://github.com/tsudev-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">trang phát hành</a>, rồi chạy lệnh dưới. <code>gh attestation verify</code> xác nhận tệp được dựng bởi GitHub Actions từ mã nguồn công khai của repo.',
+    tuKiemDan: 'Tải <code>SHA256SUMS.txt</code> cùng thư mục với tệp cài từ <a href="https://github.com/tsumind-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">trang phát hành</a>, rồi chạy lệnh dưới. <code>gh attestation verify</code> xác nhận tệp được dựng bởi GitHub Actions từ mã nguồn công khai của repo.', (bản trước 30/11/2026: `tsudev-org/sound-db`, TMNC-EXCEPTION)
     chuaCo: 'Chưa có / không áp dụng',
     thieu: {
       E8: 'chưa có - bản Windows chưa được ký Authenticode; chưa nộp đơn SignPath Foundation (cần chủ dự án điền đơn và xác nhận email). Hiện dùng SHA-256 và chứng thực nguồn gốc ở trên.',

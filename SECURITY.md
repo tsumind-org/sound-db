@@ -2,7 +2,7 @@
 
 ## Báo lỗ hổng
 
-**KHÔNG mở issue công khai.** Dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsudev-org/sound-db/security/advisories/new).
+**KHÔNG mở issue công khai.** Dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsumind-org/sound-db/security/advisories/new).
 Gửi kèm: thành phần (app/web/máy chủ), phiên bản, cách tái hiện, tác động. Cam kết phản hồi trong 7 ngày, bản sửa
 cho lỗi nghiêm trọng trong 30 ngày. Quy trình chung: [`.standards/SECURITY.md`](.standards/SECURITY.md).
 
@@ -26,13 +26,15 @@ Mô hình mối đe dọa chi tiết: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE
 Mỗi bản phát hành kèm `SHA256SUMS` và chứng thực nguồn gốc bản build (GitHub Artifact Attestations):
 
 ```bash
-gh attestation verify <tệp> --repo tsudev-org/sound-db
+gh attestation verify <tệp> --repo tsumind-org/sound-db
 ```
+
+Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) mang danh tính ký cũ / Releases built before 30/11/2026 carry the old signing identity: dùng / use `tsudev-org/sound-db` thay cho / instead of `tsumind-org/sound-db` (TMNC-EXCEPTION).
 
 ## English summary
 
 - **Reporting**: do **not** open a public issue. Use GitHub
-  [private vulnerability reporting](https://github.com/tsudev-org/sound-db/security/advisories/new) with the affected
+  [private vulnerability reporting](https://github.com/tsumind-org/sound-db/security/advisories/new) with the affected
   component (app, web or server), version, steps to reproduce and impact. We reply within 7 days and ship a fix for
   serious issues within 30 days; fixed vulnerabilities are named in [CHANGELOG.md](CHANGELOG.md).
 - **Audio never leaves the device**: samples are processed in memory only and never recorded; sync carries only
@@ -48,4 +50,4 @@ gh attestation verify <tệp> --repo tsudev-org/sound-db
 - **Server**: strict schema validation with size limits (zod), per-user data isolation in every query, rate limits,
   security log with salted IP hashes.
 - **Verifying downloads**: every release ships `SHA256SUMS` and GitHub build provenance attestations
-  (`gh attestation verify <file> --repo tsudev-org/sound-db`).
+  (`gh attestation verify <file> --repo tsumind-org/sound-db`). (bản trước 30/11/2026: `tsudev-org/sound-db`, TMNC-EXCEPTION)

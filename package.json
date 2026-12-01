@@ -42,6 +42,6 @@
     "css-what": "8.1.0"
   },
   "devDependencies": {
-    "knip": "6.47.0"
+    "knip": "6.49.0"
   }
 }

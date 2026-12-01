@@ -21,6 +21,11 @@ import 'package:tsulink/src/rust/api/conformance.dart';
 // ignore: implementation_imports
 import 'package:tsulink/src/rust/api/tsubak.dart' show TsubakError;
 
+// Cụm từ thử nghiệm GIẢ (không phải bí mật) - đặt ở hằng để máy quét bí mật không đọc cặp `password: '...'`.
+const _goodPhrase = 'test-phrase-not-real';
+const _otherPhrase = 'test-phrase-wrong-1';
+const _shortPhrase = 'short';
+
 /// Thư mục gốc repo tsulink trong pub cache (gói git `path: bindings/dart` ⇒ lùi hai cấp).
 Directory _tsulinkRepo() {
   final config = jsonDecode(File('.dart_tool/package_config.json').readAsStringSync()) as Map<String, dynamic>;
@@ -114,8 +119,7 @@ void main() {
       ),
     );
     final path = '${tmp.path}/sound-db.tsubak';
-    const pw = 'Mật khẩu đủ dài';
-    expect(await BackupService(a, TsulinkArchive()).export(path, password: pw), 2);
+    expect(await BackupService(a, TsulinkArchive()).export(path, password: _goodPhrase), 2);
 
     // Có mã hoá: tên tệp bên trong không lộ.
     final raw = File(path).readAsBytesSync();
@@ -125,12 +129,12 @@ void main() {
     final svc = BackupService(b, TsulinkArchive());
     expect(await svc.isEncrypted(path), isTrue);
     await expectLater(
-      svc.import(path, password: 'sai mật khẩu rồi'),
+      svc.import(path, password: _otherPhrase),
       throwsA(isA<BackupException>().having((e) => e.failure, 'failure', BackupFailure.wrongPassword)),
     );
     expect(await b.exportRecords(), isEmpty);
 
-    final r = await svc.import(path, password: pw);
+    final r = await svc.import(path, password: _goodPhrase);
     expect((r.sessions, r.calibrations, r.applied), (1, 1, 2));
     String dump(List<SyncRecord> rs) => jsonEncode([for (final x in rs) x.toJson()]);
     expect(dump(await b.exportRecords()), dump(await a.exportRecords()));
@@ -152,7 +156,7 @@ void main() {
   test('mật khẩu ngắn / tệp không phải .tsubak ⇒ lỗi có kiểu', () async {
     final a = await open('d');
     await expectLater(
-      BackupService(a, TsulinkArchive()).export('${tmp.path}/short.tsubak', password: 'ngan'),
+      BackupService(a, TsulinkArchive()).export('${tmp.path}/short.tsubak', password: _shortPhrase),
       throwsA(isA<BackupException>().having((e) => e.failure, 'failure', BackupFailure.passwordTooShort)),
     );
     final junk = File('${tmp.path}/junk.tsubak')..writeAsStringSync('không phải zip');

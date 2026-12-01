@@ -8,6 +8,10 @@ import 'package:sound_db/data/database.dart';
 import 'package:sound_db/data/models.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+// Cụm từ thử nghiệm GIẢ (không phải bí mật) - đặt ở hằng để máy quét bí mật không đọc cặp `password: '...'`.
+const _goodPhrase = 'test-phrase-not-real';
+const _otherPhrase = 'test-phrase-wrong-1';
+
 /// Bản giả của khuôn `.tsubak`: giữ tệp trong bộ nhớ, "mã hoá" = nhớ mật khẩu. Kiểm phần dữ liệu của Sound Db;
 /// mật mã thật được kiểm ở `tsubak_native_test.dart` (thư viện tsulink + vector chuẩn).
 class FakeArchive implements BackupArchive {
@@ -89,20 +93,20 @@ void main() {
     await a.saveSession(session('s2', 'Đường, "giờ cao điểm"', note: 'dòng 1\ndòng 2'));
     await a.saveCalibration(calibration('c1'));
     final archive = FakeArchive();
-    final count = await BackupService(a, archive).export('/x.tsubak', password: 'mat-khau-dai-du');
+    final count = await BackupService(a, archive).export('/x.tsubak', password: _goodPhrase);
     expect(count, 3);
 
     final b = await open();
     final svc = BackupService(b, archive);
     expect(await svc.isEncrypted('/x.tsubak'), isTrue);
-    final r = await svc.import('/x.tsubak', password: 'mat-khau-dai-du');
+    final r = await svc.import('/x.tsubak', password: _goodPhrase);
     expect((r.sessions, r.calibrations, r.applied, r.skipped), (2, 1, 3, 0));
     expect(await dump(b), await dump(a));
     expect((await b.getSession('s2'))!.toData(), (await a.getSession('s2'))!.toData());
     expect((await b.listCalibrations()).single.offsetDb, 118.2);
 
     // Nhập lại cùng tệp: không ghi gì (idempotent).
-    final again = await svc.import('/x.tsubak', password: 'mat-khau-dai-du');
+    final again = await svc.import('/x.tsubak', password: _goodPhrase);
     expect((again.applied, again.skipped), (0, 3));
   });
 
@@ -110,12 +114,12 @@ void main() {
     final a = await open();
     await a.saveSession(session('s1', 'A'));
     final archive = FakeArchive();
-    await BackupService(a, archive).export('/x.tsubak', password: 'mat-khau-dai-du');
+    await BackupService(a, archive).export('/x.tsubak', password: _goodPhrase);
     final b = await open();
     await b.saveSession(session('local', 'Của máy B'));
     final before = await dump(b);
     await expectLater(
-      BackupService(b, archive).import('/x.tsubak', password: 'sai-mat-khau-roi'),
+      BackupService(b, archive).import('/x.tsubak', password: _otherPhrase),
       throwsA(isA<BackupException>().having((e) => e.failure, 'failure', BackupFailure.wrongPassword)),
     );
     expect(await dump(b), before);

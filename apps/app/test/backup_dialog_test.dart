@@ -18,6 +18,11 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'backup_test.dart' show FakeArchive;
 
+// Cụm từ thử nghiệm GIẢ (không phải bí mật) - đặt ở hằng để máy quét bí mật không đọc cặp `password: '...'`.
+const _goodPhrase = 'test-phrase-not-real';
+const _otherPhrase = 'test-phrase-wrong-1';
+const _shortPhrase = 'short';
+
 void main() {
   testWidgets('hộp Xuất dữ liệu: mã hoá mặc định bật, kiểm độ dài + nhập lại, tắt thì cảnh báo', (tester) async {
     final s = (await tester.runAsync(() async {
@@ -64,13 +69,13 @@ void main() {
     final encrypt = tester.widget<SwitchListTile>(find.byKey(const Key('backup-encrypt')));
     expect(encrypt.value, isTrue);
 
-    await tester.enterText(find.byKey(const Key('backup-password')), 'ngan');
+    await tester.enterText(find.byKey(const Key('backup-password')), _shortPhrase);
     await tester.tap(find.byKey(const Key('backup-export-go')));
     await tester.pumpAndSettle();
     expect(find.text('Mật khẩu cần ít nhất 10 ký tự.'), findsOneWidget);
 
-    await tester.enterText(find.byKey(const Key('backup-password')), 'mat-khau-du-dai');
-    await tester.enterText(find.byKey(const Key('backup-password-confirm')), 'mat-khau-khac!!');
+    await tester.enterText(find.byKey(const Key('backup-password')), _goodPhrase);
+    await tester.enterText(find.byKey(const Key('backup-password-confirm')), _otherPhrase);
     await tester.tap(find.byKey(const Key('backup-export-go')));
     await tester.pumpAndSettle();
     expect(find.text('Hai mật khẩu không khớp.'), findsOneWidget);

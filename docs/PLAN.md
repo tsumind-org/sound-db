@@ -35,23 +35,23 @@ Nghiệm thu: analyze sạch, test xanh, grep `lib/` không còn `sync/push|sync
 
 ## Phase S2 - Máy chủ: bỏ API bản ghi, migration xoá bảng
 
-- [ ] Bỏ `src/sync/*`, `/api/v1/sessions*`, `/api/v1/me/export` bản ghi, `src/pro/purge.ts`, đếm phiên trong `/api/v1/me`.
-- [ ] Giữ: `/api/v1/auth/*`, `/api/v1/me` (người dùng + huy hiệu), thiết bị (90 ngày), nhật ký an ninh, `DELETE /api/v1/me`.
-- [ ] Migration mới `0004_*`: DROP bảng bản ghi + chỉ mục tìm kiếm (0001-0003 giữ nguyên).
-- [ ] Test vitest-pool-workers: route đã bỏ trả 404; xoá tài khoản xoá sạch; không route nào nhận dữ liệu đo.
+- [x] Bỏ `src/sync/*`, `/api/v1/sessions*`, `/api/v1/me/export` bản ghi, `src/pro/purge.ts`, đếm phiên trong `/api/v1/me`.
+- [x] Giữ: `/api/v1/auth/*`, `/api/v1/me` (người dùng + huy hiệu), thiết bị (90 ngày), nhật ký an ninh, `DELETE /api/v1/me`.
+- [x] Migration mới `0004_*`: DROP bảng bản ghi + chỉ mục tìm kiếm (0001-0003 giữ nguyên).
+- [x] Test vitest-pool-workers: route đã bỏ trả 404; xoá tài khoản xoá sạch; không route nào nhận dữ liệu đo.
 - [ ] 👤 Xác nhận rồi mới áp migration lên D1 production (dữ liệu thử nghiệm của chủ dự án).
 
 Nghiệm thu: `npm test` xanh, `wrangler d1 migrations list` production sạch sau khi 👤 duyệt.
 
 ## Phase S3 - Web + tài liệu công khai
 
-- [ ] Bảng điều khiển ⇒ trang Tài khoản: huy hiệu Q1, thiết bị, hoạt động, đăng xuất, xoá tài khoản, liên kết
+- [x] Bảng điều khiển ⇒ trang Tài khoản: huy hiệu Q1, thiết bị, hoạt động, đăng xuất, xoá tài khoản, liên kết
   `tsudev.com/pro?app=sounddb` (lối vào thụ động). Bỏ Lịch sử đám mây/xuất/xoá phiên. vi + `/en/`.
-- [ ] Trang bảo mật/quyền riêng tư: bảng dữ liệu 7.7, quyền chủ thể (Luật 91/2025/QH15), dữ liệu đo không rời thiết bị.
-- [ ] Rà toàn web + README + `docs/`: không "đồng bộ đám mây", không "phi lợi nhuận/non-profit", không logo BCT, không
+- [x] Trang bảo mật/quyền riêng tư: bảng dữ liệu 7.7, quyền chủ thể (Luật 91/2025/QH15), dữ liệu đo không rời thiết bị.
+- [x] Rà toàn web + README + `docs/`: không "đồng bộ đám mây", không "phi lợi nhuận/non-profit", không logo BCT, không
   tự nhận tiền; README câu "Miễn phí, mã nguồn mở; TsuMIND Pro là tuỳ chọn để ủng hộ tác giả" (nhãn OPEN theo
   `visibility` thật của repo, 3.7.7).
-- [ ] AGENTS.md B.4: bỏ dòng "bản ghi đồng bộ chưa mã hoá đầu cuối"; ARCHITECTURE/THREAT_MODEL cập nhật.
+- [x] AGENTS.md B.4: bỏ dòng "bản ghi đồng bộ chưa mã hoá đầu cuối"; ARCHITECTURE/THREAT_MODEL cập nhật.
 
 Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai sạch.
 

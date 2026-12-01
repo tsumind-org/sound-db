@@ -15,7 +15,8 @@
 
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
-  Link. **Kế tiếp: Phase S1** (app). S2 cần 👤 xác nhận trước khi xoá dữ liệu thử trên D1 production.
+  Link. S1 (app, PR #78) + S2/S3 (máy chủ + web) xong mã. **Migration 0004 xoá bảng `records` trên D1 production
+  chạy ở lượt Deploy sau khi 👤 duyệt Environment `production`** (đó là bước xác nhận xoá dữ liệu thử). Kế tiếp: S4 `.tsubak`.
 - [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
   `wrangler tail` không có `entitlements_unavailable`. (Khoá RP đã đăng ký - đo 20/11, phiếu PRO2 mục 5.) Đo 20/11 23:15:
   D1 có 1 tài khoản (tạo 23:01, 1 phiên web) nhưng bảng `entitlements` RỖNG ⇒ chưa từng gọi `/api/v1/me` thành công
@@ -57,6 +58,11 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - phiên sound-db: **Phase S2 + S3** - máy chủ bỏ `src/sync`, `/api/v1/sessions*`, `purge.ts`, migration
+  0004 (DROP `records`, cột `users.rev`); test 35/35 (`account.test.ts` mới). Web: trang Tài khoản bỏ phần Phiên đo,
+  trang Bảo mật theo 7.7 + Luật 91/2025; `check-dist` thêm cổng chặn chữ đồng bộ đám mây/phi lợi nhuận/BCT. README,
+  ARCHITECTURE, THREAT_MODEL, SECURITY, AGENTS.md B.4/B.5 cập nhật.
 
 - 01/12/2026 - phiên sound-db: **Phase S0** - gộp PRO3 + SYN1 theo quyết định chủ dự án (Pro tự nguyện, chỉ Q1/Q2;
   dữ liệu chỉ ở thiết bị). ADR-0009 thay 0004/0005/0006; `docs/PLAN.md` S0-S7.

@@ -6,7 +6,6 @@ import type { AppEnv, Env } from './env';
 import { ApiError, errorResponse } from './lib/errors';
 import { authOnCanonicalHost } from './lib/hosts';
 import { meRoutes } from './me/routes';
-import { syncRoutes } from './sync/routes';
 import { METER_CSP, cleanup } from './maintenance';
 
 const app = new Hono<AppEnv>();
@@ -49,7 +48,6 @@ app.get('/en/do/*', meterPage);
 app.get('/api/v1/health', (c) => c.json({ ok: true, service: 'sound-db', time: new Date().toISOString() }));
 
 app.route('/', authRoutes);
-app.route('/', syncRoutes);
 app.route('/', meRoutes);
 
 app.notFound((c) => c.json({ code: 'not_found', message: 'Không tìm thấy.' }, 404));

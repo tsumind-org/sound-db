@@ -36,7 +36,7 @@ export const vi = {
     nhan: 'Một sản phẩm của TsuDEV',
     tieuDe: 'Đo âm thanh <span class="nhan-mau">chính xác</span>, trên mọi thiết bị',
     dan: `Sound Db đo mức âm, phổ tần số, dải octave và cao độ ngay trên thiết bị của bạn. Âm thanh không bao giờ rời
-      máy; bản miễn phí giữ mọi dữ liệu trên máy, đồng bộ giữa các thiết bị là tính năng TsuDEV Pro.`,
+      máy, lịch sử đo chỉ lưu trên thiết bị của bạn. Miễn phí, mã nguồn mở, không quảng cáo.`,
     doNgay: 'Đo ngay trên trình duyệt',
     taiApp: 'Tải ứng dụng',
     tanSoTroi: 'Tần số trội',
@@ -54,7 +54,7 @@ export const vi = {
       ['Liều tiếp xúc tiếng ồn', 'Tính theo NIOSH (85 dBA, 3 dB) và OSHA (90 dBA, 5 dB), kèm mức trung bình 8 giờ.'],
       ['Bộ phát tín hiệu', 'Sin, vuông, răng cưa, tam giác, ồn trắng, ồn hồng, quét tần số log 20 Hz - 20 kHz.'],
       ['Hiệu chuẩn', 'Theo máy hiệu chuẩn 94/114 dB, theo máy đo chuẩn, hoặc nhập offset; hồ sơ lưu trên thiết bị.'],
-      ['Đồng bộ đa thiết bị', 'Có TsuDEV Pro: lịch sử đo trên điện thoại, máy tính và web cùng tài khoản. Không bắt buộc.'],
+      ['Dữ liệu ở lại với bạn', 'Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị, không gửi lên máy chủ nào. Mọi tính năng miễn phí.'],
     ] as [string, string][],
     chinhXac: 'Độ chính xác có kiểm chứng',
     chinhXacDan: `Bộ lọc trọng số bám đường chuẩn IEC 61672-1 với sai lệch dưới 0,05 dB tới 12,5 kHz (dung sai
@@ -114,7 +114,7 @@ export const vi = {
       <li>Có máy đo âm chuẩn: đặt hai máy sát nhau trước một nguồn ồn ổn định, đo cùng lúc 10 giây, nhập LAeq của máy chuẩn.</li>
       <li>Biết sẵn offset của máy: nhập tay.</li>
     </ol>
-    <p>Hồ sơ hiệu chuẩn lưu trên thiết bị (đồng bộ khi có TsuDEV Pro), nhưng chỉ đúng cho đúng thiết bị đó.</p>
+    <p>Hồ sơ hiệu chuẩn lưu trên thiết bị và chỉ đúng cho đúng thiết bị đó.</p>
     <h2>4. Đọc kết quả</h2>
     <ul>
       <li><strong>Leq</strong>: mức năng lượng trung bình của cả phiên, con số dùng để so với quy chuẩn.</li>
@@ -165,11 +165,11 @@ export const vi = {
     <ul>
       <li><strong>Âm thanh: không.</strong> Âm thanh chỉ được xử lý trong bộ nhớ của thiết bị, không ghi, không gửi đi.</li>
       <li><strong>Khi chưa đăng nhập:</strong> ứng dụng không gửi bất kỳ yêu cầu mạng nào.</li>
-      <li><strong>Đăng nhập ở bản miễn phí:</strong> chỉ để kiểm tra gói TsuDEV Pro và quản lý thiết bị; dữ liệu đo vẫn
-        chỉ nằm trên thiết bị, không gửi lên internet.</li>
-      <li><strong>Khi có TsuDEV Pro:</strong> chỉ đồng bộ các con số bạn chủ động lưu (tóm tắt phiên đo, chuỗi LAeq theo
-        giây, phổ 1/3 octave, hồ sơ hiệu chuẩn), cùng tên thiết bị để bạn quản lý. Hết Pro: ngừng đồng bộ, bản sao trên
-        đám mây còn tải về được 90 ngày rồi bị xoá; dữ liệu trên thiết bị giữ nguyên.</li>
+      <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị, kể cả khi đã
+        đăng nhập hay có TsuMIND Pro. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
+      <li><strong>Khi đăng nhập (tuỳ chọn):</strong> máy chủ chỉ giữ tên, email, ảnh đại diện từ cổng tài khoản (tới khi bạn
+        xoá tài khoản), gói TsuMIND Pro để hiện huy hiệu, tên/nền tảng/lần cuối thấy của thiết bị đã đăng nhập (xoá sau 90
+        ngày không dùng) và nhật ký bảo mật như đăng nhập, thu hồi thiết bị (tối đa 12 tháng).</li>
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
     <h2>Đăng nhập</h2>
@@ -178,7 +178,7 @@ export const vi = {
       hành, xoay vòng sau mỗi lần dùng; nếu một token đã dùng bị dùng lại, thiết bị đó bị đăng xuất ngay.</p>
     <h2>Quyền của bạn</h2>
     <ul>
-      <li>Xem và thu hồi từng thiết bị, tải toàn bộ dữ liệu dạng JSON, xóa toàn bộ dữ liệu ở <a href="/bang-dieu-khien/">trang Tài khoản</a>.</li>
+      <li>Xem, tải về (JSON), thu hồi thiết bị và xoá tài khoản ở <a href="/bang-dieu-khien/">trang Tài khoản</a> - quyền xem, sửa, xoá, rút đồng ý theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
       <li>Bật <em>Chế độ ngoại tuyến hoàn toàn</em> trong ứng dụng để chặn mọi kết nối.</li>
       <li>Nút <em>Đăng xuất và xóa dữ liệu cục bộ</em> xóa sạch dữ liệu trên máy.</li>
     </ul>
@@ -188,9 +188,9 @@ export const vi = {
   },
   dangNhap: {
     tieuDe: 'Đăng nhập',
-    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuDEV (Google, GitHub hoặc email) để xem lịch sử đo, quản lý thiết bị và dữ liệu đã đồng bộ.',
+    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuDEV (Google, GitHub hoặc email) để hiện huy hiệu Pro và quản lý thiết bị. Không bắt buộc: đo không cần đăng nhập.',
     loi: 'Đăng nhập không thành công hoặc đã bị hủy. Hãy thử lại.',
-    dan: `Dùng tài khoản TsuDEV để xem lịch sử đo, quản lý thiết bị và dữ liệu đã đồng bộ. Trang đăng nhập của
+    dan: `Đăng nhập là tuỳ chọn: để hiện huy hiệu TsuMIND Pro và quản lý thiết bị. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
       tsudev.com cho chọn <strong>Google</strong>, <strong>GitHub</strong> hoặc <strong>tài khoản TsuDEV</strong>.`,
     tiepTuc: 'Tiếp tục với tài khoản TsuDEV',
     chuaCo: 'Chưa có tài khoản? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsudev.com</a>.',
@@ -221,55 +221,35 @@ export const vi = {
   },
   bang: {
     tieuDe: 'Tài khoản',
-    moTa: 'Bảng điều khiển Sound Db: xem lịch sử đo đã đồng bộ, quản lý và thu hồi thiết bị, tải về hoặc xóa toàn bộ dữ liệu của tài khoản TsuDEV.',
+    moTa: 'Tài khoản Sound Db: gói TsuMIND Pro, thiết bị đã đăng nhập, hoạt động bảo mật; tải về hoặc xóa dữ liệu tài khoản. Dữ liệu đo chỉ nằm trên thiết bị.',
     h1: 'Tài khoản Sound Db',
     dangTai: 'Đang tải...',
     chuaDangNhap: 'Bạn chưa đăng nhập.',
     dangNhap: 'Đăng nhập',
-    goi: 'Gói và đồng bộ đám mây',
-    dangKiemPro: 'Đang kiểm tra gói TsuDEV Pro...',
-    mienPhi: `Bản miễn phí dùng đủ mọi chức năng đo; dữ liệu chỉ lưu trên thiết bị, không gửi lên internet. Đồng bộ và
-          sao lưu đám mây giữa các thiết bị là tính năng của TsuDEV Pro.`,
-    // NGUYÊN VĂN PRODUCT_POLICY 7.5 (vi) - check-dist so với `.standards`.
-    dieuKhoan: 'TsuDEV Pro 490.000 ₫ cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, ứng dụng trở về bản miễn phí và ngừng đồng bộ lên đám mây; dữ liệu trên thiết bị vẫn giữ nguyên, bản sao trên đám mây còn tải về được 90 ngày rồi bị xoá.',
+    goi: 'Gói TsuMIND Pro',
+    dangKiemPro: 'Đang kiểm tra gói TsuMIND Pro...',
+    mienPhi: `Sound Db miễn phí, đủ mọi chức năng; lịch sử đo chỉ lưu trên thiết bị của bạn, không bao giờ gửi lên internet.
+          TsuMIND Pro là tuỳ chọn để ủng hộ tác giả, đổi lại tài khoản có huy hiệu Pro. Mua trên tsudev.com.`,
     xemPro: 'Xem gói Pro',
-    ungHo: 'Ủng hộ TsuDEV',
-    taiJson: 'Tải toàn bộ dữ liệu (JSON)',
+    ungHo: 'Ủng hộ tác giả',
+    taiJson: 'Tải dữ liệu tài khoản (JSON)',
     dangXuat: 'Đăng xuất',
-    phienDo: 'Phiên đo',
-    timTheoTen: 'Tìm theo nhãn, ghi chú, thiết bị',
-    khoangThoiGian: 'Khoảng thời gian',
-    khoang: ['Mọi lúc', '7 ngày qua', '1 tháng qua', '1 năm qua', 'Tuỳ chọn'],
-    tuNgay: 'Từ ngày',
-    denNgay: 'Đến ngày',
-    bangPhien: 'Bảng phiên đo',
-    cotPhien: ['Tên', 'Bắt đầu', 'Thời lượng'],
     thaoTac: 'Thao tác',
-    soDong: 'Số bản ghi mỗi trang',
-    moiTrang: '/ trang',
-    truoc: 'Trang trước',
-    sau: 'Trang sau',
     thietBi: 'Thiết bị đã đăng nhập',
     bangThietBi: 'Bảng thiết bị',
     cotThietBi: ['Thiết bị', 'Nền tảng', 'Lần cuối'],
     hoatDong: 'Hoạt động bảo mật gần đây',
     bangHoatDong: 'Bảng hoạt động bảo mật',
     cotHoatDong: ['Sự kiện', 'Lúc'],
-    xoaDuLieu: 'Xóa dữ liệu',
-    xoaDan: 'Xóa vĩnh viễn mọi phiên đo, hồ sơ hiệu chuẩn và thiết bị của bạn trên máy chủ Sound Db. Tài khoản TsuDEV không bị ảnh hưởng.',
-    nutXoa: 'Xóa toàn bộ dữ liệu Sound Db',
+    xoaDuLieu: 'Xóa tài khoản',
+    xoaDan: 'Xóa vĩnh viễn tài khoản Sound Db cùng thiết bị và nhật ký bảo mật trên máy chủ. Lịch sử đo trên thiết bị của bạn không bị ảnh hưởng; tài khoản đăng nhập chung cũng giữ nguyên.',
+    nutXoa: 'Xóa tài khoản Sound Db',
   },
   // Chuỗi dùng trong script phía trình duyệt (src/scripts/*). {x} = chỗ điền.
   js: {
     loiHttp: 'Lỗi HTTP {x}',
     loi: 'Lỗi',
     thatBai: 'Thao tác thất bại. Hãy thử lại.',
-    phienDo: 'Phiên đo',
-    xoa: 'Xóa',
-    xacNhanXoaPhien: 'Xóa phiên "{x}" trên mọi thiết bị?',
-    khongKhop: 'Không có phiên đo nào trong khoảng thời gian này. Thử nới khoảng thời gian.',
-    khongKhopTu: 'Không tìm thấy phiên đo phù hợp với "{x}". Thử kiểm tra chính tả, từ khoá khác hoặc nới khoảng thời gian.',
-    chuaCoPhien: 'Chưa có phiên đo nào được đồng bộ.',
     dangXuatThietBi: 'Đăng xuất thiết bị',
     xacNhanDangXuat: 'Đăng xuất "{x}" khỏi tài khoản?',
     suKien: {
@@ -279,12 +259,10 @@ export const vi = {
       logout: 'Đăng xuất thiết bị',
       refresh_reuse_revoked: 'Phát hiện token bị dùng lại - đã thu hồi thiết bị',
     } as Record<string, string>,
-    proLoi: 'Chưa kiểm tra được gói TsuDEV Pro lúc này. Dữ liệu trên thiết bị không bị ảnh hưởng.',
-    proToi: 'TsuDEV Pro tới {x}: đồng bộ và sao lưu đám mây đang bật.',
+    proLoi: 'Chưa kiểm tra được gói TsuMIND Pro lúc này. Dữ liệu trên thiết bị không bị ảnh hưởng.',
+    proToi: 'TsuMIND Pro tới {x}. Cảm ơn bạn đã ủng hộ tác giả.',
     giaHan: 'Gia hạn',
-    proMienPhi: 'Bản miễn phí: đồng bộ lên đám mây đang tắt. Bạn vẫn xem, tải về và xoá được dữ liệu đã có trên đám mây.',
-    hanXoa: 'Bản sao trên đám mây còn tải về được tới ngày {x}.',
-    thongKe: '{a} phiên đo · {b} hồ sơ hiệu chuẩn · {c} đã đo',
+    proMienPhi: 'Bản miễn phí, đủ mọi chức năng.',
     khongTai: 'Không tải được dữ liệu: {x}',
     nhapXacNhan: 'Gõ "xoa-vinh-vien" để xác nhận xóa toàn bộ dữ liệu Sound Db:',
     sai: 'Chuỗi xác nhận không đúng - dữ liệu chưa bị xóa.',

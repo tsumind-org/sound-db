@@ -9,12 +9,20 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
   trang tài khoản** và "Vì sao nên đăng nhập?"; bỏ màn chọn lối vào riêng; "Quét để đăng nhập" nằm ngay trong mục này
   (điện thoại). Không còn thông báo Pro tự hiện; khởi động xoá khoá nhắc cũ. Thư viện giao diện `tsudev_ui` 0.4.0 ⇒
   `tsumind_ui` 0.12.0 (phiếu UIF2, LG4).
+- Máy chủ + website (ADR-0009): dữ liệu đo chỉ ở trên thiết bị. Bỏ API nhận/đọc phiên đo (`/api/v1/sessions*`,
+  `/api/v1/sync`) và bảng `records` (migration 0004 xoá dữ liệu thử nghiệm); trang Tài khoản chỉ còn hồ sơ, huy hiệu
+  TsuMIND Pro, thiết bị, hoạt động, tải dữ liệu tài khoản, xoá tài khoản. Trang Bảo mật liệt kê đúng dữ liệu máy
+  chủ giữ và quyền của chủ thể dữ liệu (Luật 91/2025/QH15).
 
 ### Changed (en)
 - App: the Account entry in Settings is now passive ("Not signed in") with **Sign in with browser**, **Open account
   page** and "Why sign in?"; the separate sign-in chooser screen is gone; "Scan to sign in" sits in this entry (phones).
   No more self-shown Pro notice; old reminder keys are cleared at startup. UI library `tsudev_ui` 0.4.0 ⇒ `tsumind_ui`
   0.12.0.
+- Server + website (ADR-0009): measurement data stays on the device only. The upload/read API for sessions and the
+  `records` table are removed (migration 0004 drops test data); the Account page now shows profile, TsuMIND Pro
+  badge, devices, activity, account-data download and account deletion. The Privacy page lists exactly what the server
+  keeps and your rights as a data subject.
 
 ## 26.11.2501 - 25/11/2026
 

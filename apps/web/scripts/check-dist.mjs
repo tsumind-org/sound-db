@@ -8,6 +8,13 @@ import { fileURLToPath } from 'node:url';
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const loi = [];
 const lienKet = [];
+// ADR-0009 + PRODUCT_POLICY 3.7.4-3.7.5: website sản phẩm KHÔNG bán (màn mua có câu định vị + ô xác nhận ở tsudev.com/pro),
+// không còn "đồng bộ/sao lưu đám mây", không chữ "phi lợi nhuận/non-profit/từ thiện", không logo Bộ Công Thương.
+const CAM = [
+  [/đồng bộ (và sao lưu )?(lên )?đám mây|sao lưu đám mây|cloud (sync|backup)|sync(ed)? to the cloud/i, 'nói đồng bộ/sao lưu đám mây (ADR-0009)'],
+  [/phi lợi nhuận|non-?profit|từ thiện|tax-deductible|khấu trừ thuế/i, 'chữ cấm 3.7.4'],
+  [/online\.gov\.vn|logoSaleNoti|Bộ Công Thương/i, 'logo/liên kết Bộ Công Thương (3.7.5 - chỉ tsudev.com)'],
+];
 function duyet(thuMuc) {
   for (const e of readdirSync(thuMuc, { withFileTypes: true })) {
     const p = join(thuMuc, e.name);
@@ -17,6 +24,8 @@ function duyet(thuMuc) {
 }
 function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
+  const chuHienThi = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  for (const [mau, ly] of CAM) if (mau.test(chuHienThi)) loi.push(`${ten}: ${ly}`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Sound Db \| TsuDEV$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuDEV">')) loi.push(`${ten}: thiếu og:site_name TsuDEV`);
@@ -58,20 +67,6 @@ if (!/script-src 'self'(;| )/.test(csp)) loi.push(`_headers: CSP cần script-sr
 if (/'unsafe-(inline|eval)'/.test(csp)) loi.push(`_headers: CSP không được có 'unsafe-inline'/'unsafe-eval'`);
 for (const f of ['theme.js', 'lang.js', 'wasm/sounddb_dsp.js', 'wasm/sounddb_dsp_bg.wasm', 'worklet/thu-am.js', 'favicon.svg', 'favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png', 'og-image.png', '.well-known/security.txt']) {
   if (!existsSync(join(dist, f))) loi.push(`thiếu dist/${f}`);
-}
-// Điều khoản Pro đứng trước nút mua, NGUYÊN VĂN PRODUCT_POLICY mục 7.5 (vi), {giá} = 490.000 ₫ (mục 7.2).
-const chinhSach = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../.standards/docs/PRODUCT_POLICY.md'), 'utf8');
-const DIEU_KHOAN = {
-  vi: { mau: /nguyên văn \(vi\): "([^"]+)"/, gia: '{giá}', trang: 'bang-dieu-khien/index.html' },
-  en: { mau: /- \(en\): "([^"]+)"/, gia: '{price}', trang: 'en/bang-dieu-khien/index.html' },
-};
-for (const [ma, { mau, gia, trang }] of Object.entries(DIEU_KHOAN)) {
-  const dieuKhoan = chinhSach.match(mau)?.[1]?.replace(/\s*\n\s*/g, ' ').replace(gia, '490.000 ₫');
-  const bang = readFileSync(join(dist, trang), 'utf8');
-  const dk = bang.match(/<p class="dieu-khoan" id="dieu-khoan-pro">([^<]*)<\/p>/)?.[1];
-  if (!dieuKhoan) loi.push(`PRODUCT_POLICY: không tìm thấy điều khoản 7.5 (${ma})`);
-  else if (dk !== dieuKhoan) loi.push(`${trang}: điều khoản Pro lệch nguyên văn 7.5 (${ma}):\n    trang:  ${dk}\n    chuẩn: ${dieuKhoan}`);
-  else if (bang.indexOf('id="dieu-khoan-pro"') > bang.indexOf('id="nut-pro"')) loi.push(`${trang}: điều khoản Pro phải đứng TRƯỚC nút mua`);
 }
 const DONG = ['/auth/', '/api/'];
 for (const [ten, duong] of lienKet) {

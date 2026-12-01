@@ -16,7 +16,6 @@ import { ApiError } from '../lib/errors';
  * `exp` 120 giây, `jti` một lần.
  */
 const CACHE_MS = 24 * 3600 * 1000;
-export const GRACE_MS = 90 * 24 * 3600 * 1000;
 const STATUS_MAX_SUBS = 100;
 
 export interface Entitlement {
@@ -28,7 +27,7 @@ export interface Entitlement {
   fetchedAt: number;
 }
 
-export type SubjectStatus = { status: 'ok'; proUntil: number } | { status: 'deleted' } | { status: 'unknown_subject' };
+type SubjectStatus = { status: 'ok'; proUntil: number } | { status: 'deleted' } | { status: 'unknown_subject' };
 
 export const rpConfigured = (env: Env) => !!env.RP_PRIVATE_JWK;
 const tsudevOrigin = (env: Env) => new URL(env.OIDC_ISSUER).origin;
@@ -80,7 +79,7 @@ async function fetchJws(env: Env, sub: string, hint: { installation?: string; pl
 }
 
 /** Kênh trạng thái. Lỗi mạng/HTTP/khung sai ⇒ ném (người gọi KHÔNG được xoá khi lỗi). */
-export async function fetchSubjectStatus(env: Env, subs: string[]): Promise<Map<string, SubjectStatus>> {
+async function fetchSubjectStatus(env: Env, subs: string[]): Promise<Map<string, SubjectStatus>> {
   const res = await idpFetch(statusAudience(env), {
     method: 'POST',
     // Workers chỉ nhận `follow`/`manual` (`'error'` ném "Invalid redirect value"); 3xx ⇒ `!res.ok` ⇒ lỗi, không đi theo.
@@ -192,13 +191,6 @@ export async function getEntitlement(
   } catch (e) {
     console.warn('entitlements_unavailable', e instanceof Error ? e.message.slice(0, 40) : 'error');
     if (cached && now - cached.fetchedAt < CACHE_MS) return cached;
-    throw new ApiError(503, 'entitlements_unavailable', 'Chưa kiểm tra được gói TsuDEV Pro. Dữ liệu vẫn lưu trên thiết bị; thử lại sau.', 300);
+    throw new ApiError(503, 'entitlements_unavailable', 'Chưa kiểm tra được gói TsuMIND Pro. Thử lại sau.', 300);
   }
-}
-
-/** Gate Pro ở máy chủ (N4): không có Pro còn hạn ⇒ `402 pro_required`. */
-export async function requirePro(env: Env, userId: string, now = Date.now()): Promise<Entitlement> {
-  const e = await getEntitlement(env, userId, { now });
-  if (e.proUntil > now) return e;
-  throw new ApiError(402, 'pro_required', 'Đồng bộ và sao lưu đám mây cần TsuDEV Pro. Dữ liệu vẫn lưu đủ trên thiết bị.');
 }

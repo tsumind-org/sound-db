@@ -28,7 +28,6 @@ abstract final class AccountActions {
     try {
       await services.auth.signIn(deviceName: services.deviceModel);
       await services.pro.refresh();
-      await services.sync.syncNow();
     } on AuthException catch (e) {
       if (context.mounted) showMessage(context, e.message);
     } catch (e) {

@@ -70,7 +70,6 @@ class _SessionDetailPageState extends State<SessionDetailPage> {
       ..updatedAt = DateTime.now().toUtc();
     await services.store.saveSession(s);
     if (mounted) Navigator.pop(context);
-    await services.sync.syncNow(onlyIfAuto: true);
   }
 
   @override

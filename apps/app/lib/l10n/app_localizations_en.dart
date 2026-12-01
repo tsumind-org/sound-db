@@ -154,7 +154,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get sectionAccount => 'Account and sync';
+  String get sectionAccount => 'Account';
 
   @override
   String get sectionCalibration => 'Calibration';
@@ -207,14 +207,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineModeHint =>
-      'Blocks every outgoing connection, including sign-in and sync. Measuring keeps working fully.';
+      'Blocks every outgoing connection, including sign-in and the Pro check. Measuring keeps working fully.';
 
   @override
   String get audioNeverLeaves => 'Audio never leaves the device';
 
   @override
   String get audioNeverLeavesHint =>
-      'Sound Db only processes audio in memory and never records it. The free version sends no measurement data to the internet; when syncing (TsuDEV Pro), only the measured numbers are sent.';
+      'Sound Db processes audio in memory only and never records. Measurement history and calibration stay on this device and are never sent to the internet.';
 
   @override
   String get sectionAbout => 'About';
@@ -229,18 +229,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String proUntil(String date) {
-    return 'TsuDEV Pro until $date';
+    return 'TsuMIND Pro until $date';
   }
 
   @override
   String get freePlan => 'Free version';
 
   @override
-  String get proTileOn => 'Cloud sync and backup are on.';
+  String get proTileOn =>
+      'The Pro badge shows next to your account name. Thank you for supporting the author.';
 
   @override
   String get proTileOff =>
-      'Data is stored only on this device. See the TsuDEV Pro plan to sync across devices, or support TsuDEV.';
+      'Free, with every feature. TsuMIND Pro is an optional way to support the author.';
 
   @override
   String get guestMode =>
@@ -252,13 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncNow => 'Sync now';
-
-  @override
-  String get autoSync => 'Sync automatically on launch and after saving';
-
-  @override
-  String get manageOnWeb => 'Manage devices and data on the web';
+  String get manageOnWeb => 'Manage account and devices on the web';
 
   @override
   String get signOut => 'Sign out';
@@ -268,14 +263,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutWipeHint =>
-      'Deletes history, calibration and settings on this device. Synced copies (if any) remain in your account.';
+      'Delete history, calibration and settings on this device.';
 
   @override
   String get wipeConfirmTitle => 'Delete the data on this device?';
 
   @override
   String get wipeConfirmBody =>
-      'Records that have not been synced will be lost permanently.';
+      'Measurement history and calibration on this device will be lost permanently.';
 
   @override
   String get delete => 'Delete';
@@ -433,7 +428,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteSessionBody =>
-      'The session will be deleted on this device and on every synced device.';
+      'The session will be deleted from this device.';
 
   @override
   String get actions => 'Actions';
@@ -477,9 +472,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get historyLoadFailed =>
       'Could not read the measurement history on this device. Your data is still there; tap Reload or update the app.';
-
-  @override
-  String get notSynced => ' · not synced';
 
   @override
   String get toolsTitle => 'Tools';
@@ -632,31 +624,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errSignedOut => 'Not signed in.';
 
   @override
-  String get syncRunning => 'Syncing...';
-
-  @override
-  String get syncFreePlan =>
-      'Free version: data is stored only on this device. Syncing to the cloud requires TsuDEV Pro.';
-
-  @override
-  String syncError(String error) {
-    return 'Sync error: $error';
-  }
-
-  @override
-  String get syncNever => 'Never synced';
-
-  @override
-  String syncLast(String time) {
-    return 'Synced at $time';
-  }
-
-  @override
-  String syncRejected(String count) {
-    return 'the server rejected $count records';
-  }
-
-  @override
   String get errMicPermission =>
       'Sound Db needs microphone permission to measure. Please grant it in the system settings.';
 
@@ -676,12 +643,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String proActiveLine(String date) {
-    return 'TsuDEV Pro until $date: cloud sync and backup are on.';
+    return 'TsuMIND Pro until $date. Thank you for supporting the author.';
   }
 
   @override
-  String proExpiredLine(String date, String deleteDate) {
-    return 'TsuDEV Pro expired on $date. Your cloud copy can be downloaded until $deleteDate.';
+  String proExpiredLine(String date) {
+    return 'TsuMIND Pro expired on $date. All features and data on your devices stay intact.';
   }
 
   @override
@@ -689,24 +656,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Free version: every measuring feature is available; data is stored only on this device and never sent to the internet.';
 
   @override
-  String get proFeaturesTitle => 'What Pro includes';
-
-  @override
-  String get proFeatures =>
-      '• Sync measurement history and calibration profiles across devices on the same account.\n• Cloud backup, view and download on the web (sound.tsudev.com).\n• A Pro badge next to your account name. One plan shared by every TsuDEV product.';
-
-  @override
   String get proPlaySoon =>
-      'Buying TsuDEV Pro in Google Play is coming in the next update.';
+      'Buying TsuMIND Pro in Google Play is coming in the next update.';
 
   @override
-  String get proRenewWeb => 'Renew on tsudev.com';
-
-  @override
-  String get proBuyWeb => 'Buy TsuDEV Pro on tsudev.com';
-
-  @override
-  String get supportTsudev => 'Support TsuDEV';
+  String get supportTsudev => 'Support the author';
 
   @override
   String get proPayNote =>

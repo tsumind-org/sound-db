@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
@@ -10,7 +11,6 @@ import 'pro/pro_service.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
 import 'sync/auth_service.dart';
-import 'sync/sync_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,21 +21,18 @@ Future<void> main() async {
   await auth.load();
   final pro = ProService(store, auth, settings);
   await pro.load();
-  final sync = SyncService(store, auth, settings, pro);
-  await sync.load();
   final services = AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
     auth: auth,
-    sync: sync,
     pro: pro,
     deviceModel: await _deviceModel(),
   );
   runApp(SoundDbApp(services: services));
-  // Làm mới quyền lợi Pro rồi đồng bộ khi mở app (không chặn giao diện, bỏ qua nếu khách/ngoại tuyến).
-  // Hộp thoại nhắc Pro (7.3, 7.6) do HomeShell hiện sau khi quyền lợi đã làm mới.
-  pro.refresh().whenComplete(() => sync.syncNow(onlyIfAuto: true));
+  // Làm mới quyền lợi Pro khi mở app (không chặn giao diện, bỏ qua nếu khách/ngoại tuyến). Dữ liệu đo KHÔNG rời thiết
+  // bị (ADR-0009). Nhắc gia hạn 7.6 do HomeShell hiện sau khi quyền lợi đã làm mới.
+  unawaited(pro.refresh());
 }
 
 Future<String> _deviceModel() async {

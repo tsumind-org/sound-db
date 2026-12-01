@@ -14,7 +14,6 @@ import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
 import 'package:sound_db/sync/auth_service.dart';
-import 'package:sound_db/sync/sync_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Future<LocalStore> freshStore() async {
@@ -33,7 +32,6 @@ Future<AppServices> services(LocalStore store) async {
     settings: settings,
     measurement: MeasurementController(settings),
     auth: auth,
-    sync: SyncService(store, auth, settings, pro),
     pro: pro,
     deviceModel: 'test',
   );

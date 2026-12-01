@@ -15,10 +15,13 @@
 
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
-  Link. Đã merge: S1 (#78), S2/S3 (#79). S5 chủ đề Pro: PR #80. **👤 Duyệt Deploy production
-  https://github.com/tsumind-org/sound-db/actions/runs/46604321583** - lượt này áp migration 0004 (xoá bảng `records` +
-  dữ liệu thử trên D1) và đưa web Tài khoản mới lên; chưa duyệt thì web production vẫn bản cũ (gọi API cũ còn sống).
-  S4 `.tsubak` + S6 Tsu Link CHỜ tsulink (phiếu TB1). S7 phát hành cần 👤.
+  Link. ĐÃ PHÁT HÀNH 26.12.0101 (S1 #78, S2/S3 #79, S5 #80, #83); production chạy migration 0004 (01/12 11:32 UTC).
+  Còn: S4 `.tsubak` + S6 Tsu Link CHỜ tsulink (phiếu TB1); S7 đo proxy trên máy thật (0 byte dữ liệu đo ra internet).
+- [ ] 👤 XK4: xoay `SESSION_SECRET` production (lệnh ở phiếu XK4 mục 4 - bộ phân loại quyền chặn agent chạy). Dev đã xoay.
+- [ ] MH1 mã hoá bí mật lúc lưu trữ: làm SAU bản 26.12.0101 theo mẫu tsufiles #165/#167; tách `upload.jks` khỏi thư mục
+  `sound-db-upload.env`; mã hoá `age` chờ 👤 cài age. KHÔNG xoay khoá ký. Kiểm kê 01/12: 4 tệp đều 600/KEY=VALUE|json.
+- [ ] DL1 (mức CAO, ràng buộc): KHÔNG đổi `CompanyName` Windows (`TsuDEV`), `APPLICATION_ID` Linux `com.tsudev.sounddb`,
+  bundle ID macOS khi chưa có bước chép thư mục dữ liệu lần chạy đầu (mẫu qulythuchi PR #111) - mất CSDL + kho bí mật.
 - [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
   `wrangler tail` không có `entitlements_unavailable`. (Khoá RP đã đăng ký - đo 20/11, phiếu PRO2 mục 5.) Đo 20/11 23:15:
   D1 có 1 tài khoản (tạo 23:01, 1 phiên web) nhưng bảng `entitlements` RỖNG ⇒ chưa từng gọi `/api/v1/me` thành công
@@ -38,7 +41,6 @@
 - [ ] **Việc 👤 có agent hỗ trợ** (phiếu 11 P1): Required reviewers ĐÃ BẬT (👤 chạy 25/11, AGENTS.md B.5), worktree sound-db-qa11 ĐÃ GỠ (bản sao
   `logs/qa/qa11-worktree-20261125/`), **QA-11 ĐÓNG** (👤 chấp nhận ~0,3 lõi; đo lại ở bản phát hành kế tiếp), Pro nghiệm thu, QR3 E2E,
   TalkBack. SignPath: đo 0/6 (25/11) ⇒ KHÔNG nộp.
-- [ ] Phát hành bản kế tiếp (có QA-11 bước 4 + nền Sáng mới trong app + gói `.intoto.jsonl` tự đính kèm Release).
 - [ ] 👤 TalkBack thật: bật TalkBack, vuốt qua Đo mức khi đang đo - chỉ đọc vùng mức khi đổi, không đọc dồn (QA-05).
 - [ ] **ƯU TIÊN 1 - Kiểm thử toàn diện trên smartphone thật qua adb** (5 phase: kết nối + smoke, chức năng từng tab,
   phi chức năng + bảo mật, sửa lỗi + chuẩn hoá mã, phát hành bản sửa). Kế hoạch + lệnh + tiêu chí:
@@ -60,6 +62,10 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - phiên sound-db: **Phát hành 26.12.0101** (chủ dự án uỷ quyền duyệt): Release run 46636150928 - 13 tệp +
+  `.intoto.jsonl`; Deploy 46446601874 (lượt cũ trong hàng đợi) rồi 46636041289 áp 0004 ✅, version 0e31d6b1. Kiểm
+  production: `/api/v1/sessions` 404, `/api/v1/me` 401, `/tai-ve/` hiện 26.12.0101, không còn chữ đồng bộ đám mây.
 
 - 01/12/2026 - phiên sound-db: **XK4 + S7 chuẩn bị** - sinh lại `.dev.vars` (XK4 phần dev); bản 26.12.0101 (pubspec
   26.12.0101+26120101, versionCode arm64 26122101 > 26114501). Xoay `SESSION_SECRET` production, huỷ lượt Deploy cũ

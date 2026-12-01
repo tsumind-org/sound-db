@@ -15,8 +15,10 @@
 
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
-  Link. S1 (app, PR #78 đã merge) + S2/S3 (PR #79) (máy chủ + web) xong mã. **Migration 0004 xoá bảng `records` trên D1 production
-  chạy ở lượt Deploy sau khi 👤 duyệt Environment `production`** (đó là bước xác nhận xoá dữ liệu thử). Kế tiếp: S4 `.tsubak`.
+  Link. Đã merge: S1 (#78), S2/S3 (#79). S5 chủ đề Pro: PR #80. **👤 Duyệt Deploy production
+  https://github.com/tsumind-org/sound-db/actions/runs/46604321583** - lượt này áp migration 0004 (xoá bảng `records` +
+  dữ liệu thử trên D1) và đưa web Tài khoản mới lên; chưa duyệt thì web production vẫn bản cũ (gọi API cũ còn sống).
+  S4 `.tsubak` + S6 Tsu Link CHỜ tsulink (phiếu TB1). S7 phát hành cần 👤.
 - [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
   `wrangler tail` không có `entitlements_unavailable`. (Khoá RP đã đăng ký - đo 20/11, phiếu PRO2 mục 5.) Đo 20/11 23:15:
   D1 có 1 tài khoản (tạo 23:01, 1 phiên web) nhưng bảng `entitlements` RỖNG ⇒ chưa từng gọi `/api/v1/me` thành công

@@ -12,6 +12,10 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 - App: lịch sử đo và hiệu chuẩn **chỉ lưu trên thiết bị**, không còn đồng bộ lên đám mây (bỏ "Đồng bộ ngay", "Tự đồng
   bộ"). Màn **TsuMIND Pro** viết lại: Pro là gói tự nguyện để ủng hộ tác giả, quyền lợi là huy hiệu Pro; câu định vị,
   điều khoản và ô xác nhận phải tự đánh dấu trước khi mua (ADR-0009, phiếu PRO3 + SYN1).
+- Máy chủ + website (ADR-0009): dữ liệu đo chỉ ở trên thiết bị. Bỏ API nhận/đọc phiên đo (`/api/v1/sessions*`,
+  `/api/v1/sync`) và bảng `records` (migration 0004 xoá dữ liệu thử nghiệm); trang Tài khoản chỉ còn hồ sơ, huy hiệu
+  TsuMIND Pro, thiết bị, hoạt động, tải dữ liệu tài khoản, xoá tài khoản. Trang Bảo mật liệt kê đúng dữ liệu máy
+  chủ giữ và quyền của chủ thể dữ liệu (Luật 91/2025/QH15).
 
 ### Changed (en)
 - App: the Account entry in Settings is now passive ("Not signed in") with **Sign in with browser**, **Open account
@@ -21,6 +25,10 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 - App: measurement history and calibration now **stay on the device**; cloud sync is removed ("Sync now", "Sync
   automatically" are gone). The **TsuMIND Pro** screen is rewritten: Pro is an optional plan to support the author,
   its benefit is the Pro badge; the positioning text, terms and an unticked confirmation box come before buying.
+- Server + website (ADR-0009): measurement data stays on the device only. The upload/read API for sessions and the
+  `records` table are removed (migration 0004 drops test data); the Account page now shows profile, TsuMIND Pro
+  badge, devices, activity, account-data download and account deletion. The Privacy page lists exactly what the server
+  keeps and your rights as a data subject.
 
 ## 26.11.2501 - 25/11/2026
 

@@ -59,9 +59,9 @@ Thước đo âm thanh Đề-xi-ben, Máy đo âm thanh HD, ...). Nhóm tính n�
 | Dải octave 1/1, 1/3 | Có, IEC 61260-1 |
 | Máy dò tần số / bộ chỉnh âm | Cao độ McLeod, nốt, cent, A4 chỉnh được |
 | Bộ phát tông/ồn | Sin, vuông, răng cưa, tam giác, ồn trắng/hồng, quét log |
-| Hiệu chuẩn | 3 cách, hồ sơ đồng bộ |
+| Hiệu chuẩn | 3 cách, hồ sơ lưu trên thiết bị |
 | Lịch sử, xuất CSV, chia sẻ | Lịch sử phân trang, CSV/JSON, chia sẻ (di động) / lưu tệp (desktop) |
-| Đồng bộ đám mây | Tài khoản TsuDEV, đa thiết bị + bảng điều khiển web |
+| Dữ liệu cá nhân | Chỉ trên thiết bị, không lên máy chủ (ADR-0009) |
 | Đo trên web | Có (WebAssembly, cùng lõi) |
 
 Khác biệt chủ ý: không quảng cáo, không ghi âm, không xin quyền vị trí, mã nguồn và bộ test độ chính xác công khai.

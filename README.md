@@ -5,11 +5,12 @@
 Máy đo âm thanh chính xác của hệ sinh thái [TsuDEV](https://tsudev.com): mức âm (dB) theo IEC 61672-1, phổ
 tần số FFT, phổ đồ, dải octave 1/1 và 1/3 (IEC 61260-1), cao độ/nốt nhạc, liều tiếp xúc tiếng ồn, bộ phát tín
 hiệu và hiệu chuẩn - trên **Android, iOS, Windows, macOS, Linux** và **trình duyệt**.
-Đăng nhập tài khoản TsuDEV (không bắt buộc) để đồng bộ lịch sử đo và hiệu chuẩn giữa các thiết bị.
+Miễn phí, mã nguồn mở; dữ liệu đo chỉ ở trên thiết bị của bạn (ADR-0009). TsuMIND Pro là tuỳ chọn để ủng hộ tác giả
+(huy hiệu Pro trên tài khoản), không mở khoá chức năng đo nào.
 
 - Website: <https://sound.tsudev.com> · máy đo trên web: <https://sound.tsudev.com/do/>
 - Hạng sản phẩm: **B - app có kết nối** (`.standards/docs/AUTH_AND_ACCOUNT.md` mục 1): mọi chức năng đo chạy
-  ngoại tuyến ở chế độ khách; đăng nhập chỉ mở thêm đồng bộ.
+  ngoại tuyến ở chế độ khách; đăng nhập chỉ để hiện huy hiệu TsuMIND Pro.
 - Giấy phép: [Apache 2.0](LICENSE).
 
 ## Cấu trúc (hình trạng B - monorepo)
@@ -20,7 +21,7 @@ hiệu và hiệu chuẩn - trên **Android, iOS, Windows, macOS, Linux** và **
 | `packages/dsp-dart` | Bản Dart của lõi, phải khớp `conformance/vectors.json` | Dart |
 | `apps/app` | App di động + desktop | Flutter 3.47.9 (`.fvmrc`) |
 | `apps/web` | Website + máy đo trên trình duyệt + bảng điều khiển tài khoản | Astro, TypeScript |
-| `services/sync-api` | Đăng nhập (RP OIDC của tsudev.com), token app, đồng bộ; phục vụ luôn website tĩnh | Cloudflare Workers + D1, Hono |
+| `services/sync-api` | Đăng nhập (RP OIDC của tsudev.com), token app, quyền lợi Pro (không giữ dữ liệu đo); phục vụ luôn website tĩnh | Cloudflare Workers + D1, Hono |
 | `tokens/` | Khối token riêng (bảng đen tuyền + xanh logo, màu biểu đồ) ghép lên `.standards/tokens` | JSON |
 
 Kiến trúc và lý do chọn: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Phương pháp đo và giới hạn:
@@ -41,7 +42,7 @@ npm install
 npm run wasm && npm --workspace apps/web run build
 npm --workspace services/sync-api run migrate:local
 npm --workspace services/sync-api run dev                # http://127.0.0.1:8787 (cần services/sync-api/.dev.vars)
-npm test                                                  # 17 test API trên workerd thật
+npm test                                                  # test API trên workerd thật
 ```
 
 `services/sync-api/.dev.vars` (không commit) - sinh ngẫu nhiên tại máy, không chép bí mật thật vào đây:
@@ -73,5 +74,6 @@ calibration - on Android, iOS, Windows, macOS, Linux and in the browser (<https:
   WebAssembly for the web meter); the Dart port in `packages/dsp-dart` used by the Flutter app must reproduce the
   Rust conformance vectors (`conformance/vectors.json`), checked in CI.
 - **Offline first**: every measurement works without an account; signing in with a TsuDEV account (OIDC against
-  tsudev.com) only adds sync of measurement history and calibration.
+  tsudev.com) only shows the optional TsuMIND Pro badge. Measurement data never leaves the device (ADR-0009).
+- **Free and open source**: TsuMIND Pro is a voluntary way to support the author; it unlocks no measurement feature.
 - **Build and test**: see [CONTRIBUTING.md](CONTRIBUTING.md) (English). Security: [SECURITY.md](SECURITY.md).

@@ -63,6 +63,17 @@ Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai
 - [ ] Đọc `LOCAL_SYNC.md` mục 9 + vector của `tsulink`; xuất/nhập Lịch sử + hiệu chuẩn ra `.tsubak` (mã hoá tuỳ chọn),
   miễn phí; test bằng vector chuẩn.
 
+Tiến độ 01/12 (nhánh `feat/s4-tsubak`): tsulink 0.7.0 (phiếu TB1) có `tsubakWrite/Read/Inspect` qua Dart. App:
+`lib/data/backup.dart` (`records.json` + `sessions.csv` + `calibrations.csv`, kiểm cả tệp trước khi áp, gộp "ghi sau
+thắng" trong MỘT giao dịch - `applyRemoteAll`; bỏ điều kiện `dirty` vì không còn máy chủ), `tsubak_archive.dart` (bọc
+tsulink, nạp thư viện khi dùng lần đầu), Cài đặt › Sao lưu và chuyển máy (mã hoá mặc định BẬT, ≥ 10 ký tự). Bia mộ đi
+theo tệp không kèm nội dung đã xoá. Offset hiệu chuẩn đang dùng KHÔNG đổi khi nhập (mỗi micro một offset).
+Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` không nén ⇒ APK arm64 24,1 → ~28,7 MB vượt cổng
+25 MB ⇒ bật `jniLibs.useLegacyPackaging = true` (nén; đánh đổi: giải nén lúc cài). Đo bằng đóng gói lại APK
+26.12.0101 + `.so` tsulink arm64, nén thư viện: 13,0 MB (dựng gradle tại máy bị OOM - WSL 7,8 GB; cổng thật ở release.yml). Test: `backup_test.dart` (bản giả),
+`backup_dialog_test.dart`, `tsubak_native_test.dart` (thư viện thật + vector `tsubak-vectors-v1.json`, CI chạy sau
+`flutter build linux`). Còn: đổi ghim tsulink từ commit sang thẻ `v0.7.0` khi chủ dự án duyệt phát hành tsulink (PR #13 đã merge, đang ghim `91fa03e` trên main).
+
 ## Phase S5 - Q2 giao diện Pro
 
 - [x] `TsuProThemePicker` ở Cài đặt › Giao diện, áp `tsuApplyProTheme` khi JWS có Pro; hết Pro giữ lựa chọn, tắt áp.

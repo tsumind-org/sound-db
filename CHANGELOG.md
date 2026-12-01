@@ -4,6 +4,19 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 
 ## [Chưa phát hành]
 
+### Thêm
+- App: **Cài đặt › Sao lưu và chuyển máy** - Xuất dữ liệu ra tệp `.tsubak` (Lịch sử đo + hồ sơ hiệu chuẩn, kèm JSON và
+  CSV mở được bằng bảng tính) và Nhập từ tệp `.tsubak` (gộp theo bản mới hơn). Mã hoá bằng mật khẩu bật sẵn (ít nhất
+  10 ký tự); miễn phí, không cần đăng nhập, không qua mạng. Mật mã dùng thư viện `tsulink` 0.7.0 (LOCAL_SYNC.md mục 9).
+
+### Thay đổi
+- Android: thư viện gốc trong APK được nén (APK arm64 nhỏ đi khoảng 10 MB; máy giải nén lúc cài).
+
+### Added (en)
+- App: **Settings › Backup and transfer** - export to a `.tsubak` file (measurement history + calibration profiles,
+  with JSON and spreadsheet-ready CSV) and import from a `.tsubak` file (newer copy of each record wins). Password
+  encryption is on by default (at least 10 characters); free, no sign-in, no network.
+
 - iOS chờ tài khoản Apple Developer.
 
 ## 26.12.0101 - 01/12/2026

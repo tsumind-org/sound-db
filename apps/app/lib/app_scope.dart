@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+import 'data/backup.dart';
 import 'data/database.dart';
+import 'data/tsubak_archive.dart';
 import 'pro/pro_service.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
@@ -16,7 +18,8 @@ class AppServices {
     required this.auth,
     required this.pro,
     required this.deviceModel,
-  });
+    BackupArchive? backupArchive,
+  }) : backup = BackupService(store, backupArchive ?? TsulinkArchive());
 
   final LocalStore store;
   final Settings settings;
@@ -24,6 +27,9 @@ class AppServices {
   final AuthService auth;
   final ProService pro;
   final String deviceModel;
+
+  /// Xuất/nhập `.tsubak` (Cài đặt › Sao lưu, PLAN Phase S4).
+  final BackupService backup;
 }
 
 class AppScope extends InheritedWidget {
@@ -31,8 +37,7 @@ class AppScope extends InheritedWidget {
 
   final AppServices services;
 
-  static AppServices of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<AppScope>()!.services;
+  static AppServices of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AppScope>()!.services;
 
   @override
   bool updateShouldNotify(AppScope oldWidget) => services != oldWidget.services;

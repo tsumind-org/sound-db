@@ -469,5 +469,63 @@
   "xdCameraError": "Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".",
   "xdContinueTitle": "Xác nhận trên trang vừa mở",
   "xdContinueBody": "Làm theo trang tsudev.com vừa mở: chờ máy tính bấm Cho phép, kiểm tra đúng tài khoản của bạn, gõ mã hiện trên máy tính. Xong thì quay lại đây và bấm Tiếp tục đăng nhập.",
-  "xdContinue": "Tiếp tục đăng nhập"
+  "xdContinue": "Tiếp tục đăng nhập",
+  "sectionBackup": "Sao lưu và chuyển máy",
+  "backupExport": "Xuất dữ liệu (.tsubak)",
+  "backupExportHint": "Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính. Miễn phí.",
+  "backupImport": "Nhập từ tệp .tsubak",
+  "backupImportHint": "Gộp vào dữ liệu trên máy này; mỗi bản ghi giữ bản mới hơn.",
+  "backupEncrypt": "Mã hoá bằng mật khẩu",
+  "backupEncryptOffWarning": "Không mã hoá: ai có tệp cũng đọc được lịch sử đo của bạn.",
+  "backupPassword": "Mật khẩu",
+  "backupPasswordConfirm": "Nhập lại mật khẩu",
+  "backupPasswordHint": "Ít nhất {min} ký tự. Quên mật khẩu thì không ai mở được tệp, kể cả TsuMIND.",
+  "@backupPasswordHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordTooShort": "Mật khẩu cần ít nhất {min} ký tự.",
+  "@backupPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "Hai mật khẩu không khớp.",
+  "backupExportAction": "Xuất",
+  "backupImportAction": "Nhập",
+  "backupWorking": "Đang xử lý tệp sao lưu…",
+  "backupExported": "Đã xuất {count} bản ghi.",
+  "@backupExported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupImported": "Đã nhập {sessions} phiên đo và {calibrations} hồ sơ hiệu chuẩn; {skipped} bản ghi giữ nguyên vì trên máy đã có bản mới hơn.",
+  "@backupImported": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "calibrations": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordTitle": "Tệp có mật khẩu",
+  "backupErrWrongPassword": "Sai mật khẩu. Chưa có dữ liệu nào được nhập.",
+  "backupErrPasswordTooShort": "Mật khẩu quá ngắn.",
+  "backupErrNotBackup": "Tệp không phải bản sao lưu Sound Db hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.",
+  "backupErrOtherApp": "Đây là bản sao lưu của một app TsuMIND khác.",
+  "backupErrNewer": "Tệp do bản Sound Db mới hơn tạo. Hãy cập nhật app rồi nhập lại.",
+  "backupErrIo": "Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập."
 }

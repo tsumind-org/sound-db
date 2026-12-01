@@ -32,6 +32,16 @@ android {
         versionName = flutter.versionName
     }
 
+    // Ngân sách APK mỗi ABI <= 25 MB (LANGUAGE_SELECTION 5.1, cổng ở release.yml). minSdk >= 23 ⇒ AGP mặc định lưu
+    // .so KHÔNG nén (bản 26.12.0101: libflutter + libapp + libsqlite3 = 22,2 MB "Stored", APK arm64 24,1 MB); thêm
+    // tsulink (.tsubak, ~4,4 MB) sẽ vượt. Nén ⇒ APK arm64 ~14 MB; đánh đổi: máy giải nén thư viện lúc cài (dung lượng
+    // sau cài tăng ~22 MB, cài lâu hơn chút), khởi động nguội không đổi (PLAN Phase S4).
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     // Khóa ký phát hành KHÔNG nằm trong repo (GITIGNORE_POLICY.md nhóm 2): đọc từ android/key.properties do CI
     // giải mã từ secret, hoặc do chủ dự án đặt ở máy. Thiếu tệp ⇒ bản release ký bằng khóa debug và chỉ dùng thử
     // cục bộ; workflow phát hành chặn trường hợp đó (SOUNDDB_REQUIRE_RELEASE_KEY=1).

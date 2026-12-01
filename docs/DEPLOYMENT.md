@@ -58,3 +58,20 @@ Mã 200 không chứng minh trang có nội dung: mở `/do/`, bấm Bắt đầ
   trước khi cất).
 - Xoay `SESSION_SECRET`: mọi access token cũ hết hiệu lực (app tự xoay bằng refresh token, người dùng không thấy).
 - Lộ `SESSION_SECRET`: xoay NGAY + `DELETE FROM refresh_tokens;` (buộc mọi thiết bị đăng nhập lại).
+
+### 4.1. Khoá ký Android và bí mật lúc lưu trữ (MH1, SECURITY_BASELINE 12.2)
+
+| Tệp | Nơi | Ghi chú |
+| --- | --- | --- |
+| Keystore upload (PKCS12, RSA 4096, alias `upload`) | `~/.config/tsudev/android/upload.jks` (thư mục 700, tệp 600) | Bản thân keystore đã mã hoá bằng mật khẩu 43 ký tự. Chứng chỉ SHA-256 `FE:18:37:83:…:E4:62:CE` - **KHÔNG BAO GIỜ xoay/tạo khoá mới** |
+| Mật khẩu keystore (`ANDROID_KEYSTORE`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`) | `~/.config/tsumind/sound-db-upload.env` (600) | KHÁC thư mục với keystore (từ 01/12/2026) |
+| `apps/app/android/key.properties` | trong repo, gitignore, 600 | Gradle đọc khi dựng release tại máy; CI tự tạo từ 4 secret Environment `release` |
+| Khoá RP | `~/.config/tsudev/sounddb/rp-private.jwk` (600) | Bản đang chạy nằm ở secret Worker `RP_PRIVATE_JWK` |
+
+Ký thử (không in bí mật): `set -a; . ~/.config/tsumind/sound-db-upload.env; set +a`, rồi `jarsigner -keystore "$ANDROID_KEYSTORE"
+-storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD -signedjar mau-signed.jar mau.jar "$ANDROID_KEY_ALIAS"`
+và `keytool -printcert -jarfile mau-signed.jar` phải ra đúng SHA-256 ở trên.
+
+**Sao lưu ra ngoài máy (👤)**: keystore và mật khẩu ở HAI nơi khác nhau - keystore (đã mã hoá) lên ổ ngoài/đám mây,
+mật khẩu vào trình quản lý mật khẩu. KHÔNG chép cả thư mục `android/` cùng tệp `.env` lên một chỗ (bài học tsufiles XK1).
+Bí mật dạng `.env` cần mang ra ngoài thì `age -p <tệp> > <tệp>.age` (age 1.2.1 ở `~/.local/bin`).

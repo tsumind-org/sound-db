@@ -17,8 +17,8 @@
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
   Link. ĐÃ PHÁT HÀNH 26.12.0101 (S1 #78, S2/S3 #79, S5 #80, #83); production chạy migration 0004 (01/12 11:32 UTC).
   Còn: S4 `.tsubak` + S6 Tsu Link CHỜ tsulink (phiếu TB1); S7 đo proxy trên máy thật (0 byte dữ liệu đo ra internet).
-- [ ] MH1 mã hoá bí mật lúc lưu trữ: làm SAU bản 26.12.0101 theo mẫu tsufiles #165/#167; tách `upload.jks` khỏi thư mục
-  `sound-db-upload.env`; mã hoá `age` chờ 👤 cài age. KHÔNG xoay khoá ký. Kiểm kê 01/12: 4 tệp đều 600/KEY=VALUE|json.
+- [ ] 👤 MH1 phần chủ dự án: nếu từng chép cả `~/.config/tsudev/android/` (khoá + mật khẩu) ra ngoài máy ⇒ xoá bản đó,
+  sao lưu lại theo `docs/DEPLOYMENT.md` 4.1 (keystore và mật khẩu ở HAI nơi).
 - [ ] DL1 (mức CAO, ràng buộc): KHÔNG đổi `CompanyName` Windows (`TsuDEV`), `APPLICATION_ID` Linux `com.tsudev.sounddb`,
   bundle ID macOS khi chưa có bước chép thư mục dữ liệu lần chạy đầu (mẫu qulythuchi PR #111) - mất CSDL + kho bí mật.
 - [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
@@ -61,6 +61,10 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - phiên sound-db: **MH1** - cài age 1.2.1 + minisign 0.12 (`~/.local/bin`, gói apt đã kiểm SHA-256); mật
+  khẩu keystore chuyển sang `~/.config/tsumind/sound-db-upload.env`, ký thử trước/sau đạt (chứng chỉ `FE:18:…:62:CE`,
+  không xoay); không bản sao bí mật trên ổ E/C. `docs/DEPLOYMENT.md` 4.1.
 
 - 01/12/2026 - phiên sound-db: **XK4 ĐÓNG** - dev sinh lại `.dev.vars`; production chủ dự án chạy `wrangler secret put
   SESSION_SECRET` (01/12), kiểm `/api/v1/auth/status` 200. Phiếu nằm ngoài git (`.gitignore` mẫu `*secret*`).

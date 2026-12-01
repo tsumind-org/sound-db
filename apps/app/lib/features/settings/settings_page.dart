@@ -13,7 +13,7 @@ import '../../widgets/common.dart';
 import '../account/account_actions.dart';
 import 'calibration.dart';
 
-const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.11.2501');
+const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.12.0101');
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});

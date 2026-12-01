@@ -5,6 +5,10 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 ## [Chưa phát hành]
 
 - iOS chờ tài khoản Apple Developer.
+
+## 26.12.0101 - 01/12/2026
+
+### Thay đổi
 - App: mục Tài khoản trong Cài đặt thành mục thụ động "Chưa đăng nhập" với nút **Đăng nhập trên trình duyệt**, **Mở
   trang tài khoản** và "Vì sao nên đăng nhập?"; bỏ màn chọn lối vào riêng; "Quét để đăng nhập" nằm ngay trong mục này
   (điện thoại). Không còn thông báo Pro tự hiện; khởi động xoá khoá nhắc cũ. Thư viện giao diện `tsudev_ui` 0.4.0 ⇒

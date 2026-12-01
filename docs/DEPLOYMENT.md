@@ -27,11 +27,11 @@ chủ dự án chỉ bấm Copy trên trang dịch vụ; công cụ xoá mục �
 ```bash
 tsu-nhan-bi-mat --bien CLOUDFLARE_API_TOKEN --min 35 --max 90 \
   --kiem 'curl -sf -H "Authorization: Bearer $TSU_SECRET" https://api.cloudflare.com/client/v4/user/tokens/verify' \
-  --luu ~/.config/tsudev/cloudflare.env                       # chmod 600, ngoài repo
+  --luu ~/.config/tsumind/cloudflare.env                       # chmod 600, ngoài repo
 tsu-nhan-bi-mat --min 35 --max 90 --stdout | gh secret set CLOUDFLARE_API_TOKEN --env production -R tsumind-org/sound-db
 ```
 
-Đọc giá trị đã lưu: `set -a; . ~/.config/tsudev/cloudflare.env; set +a` - không `cat`, không đưa vào tham số lệnh.
+Đọc giá trị đã lưu: `set -a; . ~/.config/tsumind/cloudflare.env; set +a` - không `cat`, không đưa vào tham số lệnh.
 
 Đăng ký client OIDC ở TsuDEV (chỉ OWNER, chèn bảng - TsuDEV `docs/auth.md` mục 8):
 

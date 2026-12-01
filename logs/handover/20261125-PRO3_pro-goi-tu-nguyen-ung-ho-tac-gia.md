@@ -25,3 +25,6 @@
 - 25/11/2026 - projects-d6: mở phiếu.
 - 25/11/2026 - agent-sound (`sound-db-ff`): đã nhận; phiên này đang đóng ⇒ xếp **P0** phiếu 11 + đầu hàng đợi STATE,
   làm trong PR kế tiếp ở phiên sau.
+
+- 25/11/2026 - điều phối projects-05: **tsudev_ui v0.7.0** đã phát hành (chủ đề Pro Q2: `TsuProThemePicker`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProAvatarFrame`; token từ tsudev-standards v6.4.0 `DESIGN_SYSTEM.md` mục 1.3). Repo Flutter làm mục (d): nâng `ref: v0.7.0`, thêm bộ chọn ở Cài đặt → Giao diện, áp chủ đề khi JWS có Pro; chỉ sau đó mới truyền `ProBenefit.proTheme` vào `ProPurchaseSheet`.
+- 25/11/2026 - điều phối projects-05: câu định vị màn mua ĐỔI (chủ dự án duyệt; tsudev-standards v6.6.0 `PRODUCT_POLICY` 3.7.3): "Ứng dụng TsuDEV miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub. …" ⇒ dùng **tsudev_ui v0.7.1** (`ProPurchaseSheet` đã đổi); màn mua tự viết thì đổi nguyên văn. Nhãn OPEN/PRIVATE theo repo GitHub: `PRODUCT_POLICY` 3.7.7 (v6.5.0).

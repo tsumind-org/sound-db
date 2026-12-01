@@ -1,7 +1,7 @@
 # PHIẾU - UIF2: chuyển phụ thuộc `tsudev_ui` v0.4.0 sang `tsumind_ui` v0.12.0 (repo `sound-db`)
 
 - **Mã phiếu**: 20261201-UIF2 - **Từ**: phiên `tsudev-ui-flutter-4c` (01/12/2026, chủ dự án uỷ quyền) - **Đến**: phiên repo
-  `sound-db` - **Trạng thái**: XONG (chờ CI + merge PR)
+  `sound-db` - **Trạng thái**: ĐÓNG (PR #75 merge 01/12/2026, `a66d556`)
 - **Vì sao**: `tsumind-ui-flutter` Phase TM11 (bỏ gói tương thích `compat/tsudev_ui`, bản MAJOR) CHỈ làm được khi mọi app
   Flutter đã dùng `tsumind_ui`. Đo 01/12/2026 trên nhánh mặc định: chỉ còn `qulythuchi` và `sound-db` phụ thuộc, cả hai ở
   `tsudev_ui` `ref: v0.4.0` (tsuscan, app-la-ban, lotus-share không phụ thuộc).
@@ -43,3 +43,4 @@
 - Cổng: `flutter analyze --fatal-infos` sạch; `flutter test` 80/80 đạt (Flutter 3.47.9). Không có golden trong app.
 - Chưa làm (ngoài phạm vi UIF2): đổi chữ/URL `tsudev.com` còn lại trong app (TM7/TMD1), dòng "Xoá tài khoản" cho người
   đã đăng nhập theo AUTH 2.1 (xét ở phiếu LG4 khi làm phần đã đăng nhập).
+- PR #75 tự merge theo ADR-0002 (mọi check xanh, `CLEAN`), main `a66d556`; đã nhắn phiên `tsudev-ui-flutter-4c` (bước 4).

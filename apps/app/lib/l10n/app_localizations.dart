@@ -536,18 +536,6 @@ abstract class AppLocalizations {
   /// **'Đăng nhập thất bại: {error}'**
   String signInFailed(String error);
 
-  /// No description provided for @signInButton.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập tài khoản TsuDEV'**
-  String get signInButton;
-
-  /// No description provided for @signInHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở trình duyệt hệ thống tới tsudev.com (Google, GitHub hoặc tài khoản TsuDEV). Đăng nhập để dùng gói TsuDEV Pro (đồng bộ và sao lưu đám mây) và huy hiệu; bản miễn phí không cần đăng nhập.'**
-  String get signInHint;
-
   /// No description provided for @syncNow.
   ///
   /// In vi, this message translates to:
@@ -1400,30 +1388,6 @@ abstract class AppLocalizations {
   /// **'Mở cài đặt'**
   String get openSettings;
 
-  /// No description provided for @signInWelcome.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chào mừng tới Sound Db'**
-  String get signInWelcome;
-
-  /// No description provided for @signInTagline.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập để đồng bộ giữa các thiết bị (TsuDEV Pro) và nhận huy hiệu. Mọi chức năng đo vẫn dùng được khi không đăng nhập.'**
-  String get signInTagline;
-
-  /// No description provided for @signInWithTsudev.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếp tục với tài khoản TsuDEV'**
-  String get signInWithTsudev;
-
-  /// No description provided for @signInGuest.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dùng tiếp không đăng nhập'**
-  String get signInGuest;
-
   /// No description provided for @xdScanTitle.
   ///
   /// In vi, this message translates to:
@@ -1439,25 +1403,25 @@ abstract class AppLocalizations {
   /// No description provided for @xdNotTsudev.
   ///
   /// In vi, this message translates to:
-  /// **'Mã QR này không phải của tsudev.'**
+  /// **'Mã QR này không phải của TsuMIND.'**
   String get xdNotTsudev;
 
   /// No description provided for @xdApproveElsewhere.
   ///
   /// In vi, this message translates to:
-  /// **'Mã này để cho phép một thiết bị mới. Hãy quét bằng app tsudev đã đăng nhập.'**
+  /// **'Mã này để cho phép một thiết bị mới. Hãy quét bằng app TsuMIND đã đăng nhập.'**
   String get xdApproveElsewhere;
 
   /// No description provided for @xdCameraDenied.
   ///
   /// In vi, this message translates to:
-  /// **'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể đăng nhập bằng nút \"Tiếp tục với tài khoản TsuDEV\".'**
+  /// **'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".'**
   String get xdCameraDenied;
 
   /// No description provided for @xdCameraError.
   ///
   /// In vi, this message translates to:
-  /// **'Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Tiếp tục với tài khoản TsuDEV\".'**
+  /// **'Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".'**
   String get xdCameraError;
 
   /// No description provided for @xdContinueTitle.

@@ -5,6 +5,16 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 ## [Chưa phát hành]
 
 - iOS chờ tài khoản Apple Developer.
+- App: mục Tài khoản trong Cài đặt thành mục thụ động "Chưa đăng nhập" với nút **Đăng nhập trên trình duyệt**, **Mở
+  trang tài khoản** và "Vì sao nên đăng nhập?"; bỏ màn chọn lối vào riêng; "Quét để đăng nhập" nằm ngay trong mục này
+  (điện thoại). Không còn thông báo Pro tự hiện; khởi động xoá khoá nhắc cũ. Thư viện giao diện `tsudev_ui` 0.4.0 ⇒
+  `tsumind_ui` 0.12.0 (phiếu UIF2, LG4).
+
+### Changed (en)
+- App: the Account entry in Settings is now passive ("Not signed in") with **Sign in with browser**, **Open account
+  page** and "Why sign in?"; the separate sign-in chooser screen is gone; "Scan to sign in" sits in this entry (phones).
+  No more self-shown Pro notice; old reminder keys are cleared at startup. UI library `tsudev_ui` 0.4.0 ⇒ `tsumind_ui`
+  0.12.0.
 
 ## 26.11.2501 - 25/11/2026
 

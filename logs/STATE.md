@@ -62,6 +62,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - phiên sound-db: **UIF2** - `tsudev_ui` 0.4.0 ⇒ `tsumind_ui` 0.12.0; bỏ ProNotice (7.3) + màn chọn lối
+  vào; Cài đặt › Tài khoản dùng `TsuAccountTile` + Quét để đăng nhập; `removeLegacyLocalKeys` lúc khởi động (LG4 phần
+  app chưa đăng nhập). analyze sạch, test 80/80. Phiếu `logs/handover/20261201-UIF2_*` mục 2.
+
 - 25/11/2026 trưa - `sound-db-ff`: **Nghiệm thu 26.11.2501** trên SM-M325FV (SHA256 + 2 chứng thực, cài đè giữ Lịch sử
   2/2, Cài đặt 26.11.2501; `cpu_rate` release Đo mức 29-31). **QA-11 bước 4** (PR #68): lọc A/C/Z theo khối trùng bit,
   `RealFft` cho phổ + NSDF, phân vị một lượt, `instantDb` ⇒ bench x86 189 ⇒ 72 ms/giây âm; máy thật profile Đo mức

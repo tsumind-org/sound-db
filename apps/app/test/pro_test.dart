@@ -12,6 +12,7 @@ import 'package:sound_db/services/settings.dart';
 import 'package:sound_db/sync/auth_service.dart';
 import 'package:sound_db/sync/sync_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:tsumind_ui/tsumind_ui.dart' show legacyProNoticeKey, legacySignInReminderKeys;
 
 /// Tài khoản giả đã đăng nhập: ghi lại mọi yêu cầu, trả phản hồi theo [reply].
 class _FakeAuth extends AuthService {
@@ -60,6 +61,17 @@ String _policyTerms(String lang) {
 }
 
 void main() {
+  test('khởi động xoá khoá cục bộ của thông báo Pro 7.3 + nhắc đăng nhập LG3 (AUTH 14.4.2 điểm 6)', () async {
+    final (store, settings, auth) = await _setup();
+    for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
+      await store.setValue(k, '1');
+    }
+    await ProService(store, auth, settings).load();
+    for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
+      expect(await store.getValue(k), isNull, reason: k);
+    }
+  });
+
   test('điều khoản Pro đúng NGUYÊN VĂN PRODUCT_POLICY 7.5 (vi + en)', () {
     expect(proTerms('{giá}'), _policyTerms('vi'));
     expect(proTerms('{price}', english: true), _policyTerms('en'));

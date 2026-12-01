@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app_scope.dart';
@@ -85,7 +85,6 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
   AppLifecycleListener? _lifecycle;
-  bool _noticeChecked = false;
 
   @override
   void initState() {
@@ -120,24 +119,14 @@ class _HomeShellState extends State<HomeShell> {
     }
   }
 
-  /// Hộp thoại Pro ở màn chính sau khi mở app (PRODUCT_POLICY 7.6 rồi 7.3) - không bao giờ giữa lúc nhập liệu
-  /// (`tsudev_ui` tự kiểm), mỗi lần tối đa một hộp thoại.
+  /// Nhắc gia hạn / báo hết kỳ Pro (PRODUCT_POLICY 7.6 - chỉ người đã mua Pro, ngoại lệ của mục 3.8) ở màn chính sau khi
+  /// mở app, không bao giờ giữa lúc nhập liệu (`tsumind_ui` tự kiểm). Không còn lời mời Pro tự hiện (7.3 đã bỏ, 3.8).
   Future<void> _proNotices() async {
     if (!mounted) return;
     final pro = AppScope.of(context).pro;
     final state = await pro.settled;
     if (!mounted) return;
-    final renewal = await maybeShowProRenewal(context, controller: pro.renewal, state: state, onRenew: _openPro);
-    if (renewal != null || _noticeChecked || !mounted) return;
-    _noticeChecked = true;
-    await maybeShowProNotice(
-      context,
-      controller: pro.notice,
-      state: state,
-      onSeePro: _openPro,
-      // Sao lưu ra tệp (miễn phí): xuất CSV/JSON từ màn Lịch sử.
-      onBackupToFile: () => setState(() => _index = 3),
-    );
+    await maybeShowProRenewal(context, controller: pro.renewal, state: state, onRenew: _openPro);
   }
 
   @override

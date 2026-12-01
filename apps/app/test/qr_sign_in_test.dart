@@ -1,5 +1,5 @@
-// QR3 (tsudev-standards CROSS_DEVICE_LOGIN v1.1.0, phiếu 20261124-QR1): màn đăng nhập thống nhất + "Quét để đăng nhập"
-// (Đ1). Bộ quét chỉ nhận đúng mã QR của tsudev (T9); mã Đ2 (cho phép thiết bị khác) không làm ở app này (ADR-0003).
+// QR3 (CROSS_DEVICE_LOGIN, phiếu 20261124-QR1) + LG4 (AUTH_AND_ACCOUNT 2.1/14.4): mục Tài khoản thụ động trong Cài đặt
+// (không màn chọn lối vào) + "Quét để đăng nhập" (Đ1). Bộ quét chỉ nhận đúng mã QR của tsudev (T9); mã Đ2 (cho phép thiết bị khác) không làm ở app này (ADR-0003).
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,10 +51,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cài đặt').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Đăng nhập tài khoản TsuDEV'));
-    await tester.pumpAndSettle();
-    expect(find.text('Chào mừng tới Sound Db'), findsOneWidget);
-    expect(find.text('Tiếp tục với tài khoản TsuDEV'), findsOneWidget);
+    expect(find.text('Chưa đăng nhập'), findsOneWidget);
+    expect(find.text('Đăng nhập trên trình duyệt'), findsOneWidget);
+    expect(find.text('Vì sao nên đăng nhập?'), findsOneWidget);
   }
 
   Future<void> close(WidgetTester tester) async {
@@ -62,7 +61,7 @@ void main() {
     await tester.pump(const Duration(seconds: 30));
   }
 
-  testWidgets('điện thoại (Android): màn đăng nhập có "Quét để đăng nhập"', (tester) async {
+  testWidgets('điện thoại (Android): mục Tài khoản có "Quét để đăng nhập"', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     await openSignIn(tester);
     expect(find.text('Quét để đăng nhập'), findsOneWidget);

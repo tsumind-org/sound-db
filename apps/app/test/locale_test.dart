@@ -153,8 +153,8 @@ void main() {
       for (final label in ['Analysis', 'Spectrogram', 'Octave bands', 'Tools', 'Signal generator', 'Pink noise', 'History', 'Settings']) {
         await go(label);
       }
-      expect(find.text('Sign in with TsuDEV account'), findsOneWidget);
-      final list = find.ancestor(of: find.text('Sign in with TsuDEV account'), matching: find.byType(Scrollable)).first;
+      expect(find.text('Sign in with browser'), findsOneWidget);
+      final list = find.ancestor(of: find.text('Sign in with browser'), matching: find.byType(Scrollable)).first;
       await tester.scrollUntilVisible(find.text('System default'), 100, scrollable: list);
       await tester.pumpAndSettle();
       expect(find.text('English'), findsOneWidget);

@@ -98,7 +98,10 @@ void main() {
       expect(find.textContaining('Chưa có phiên đo nào'), findsOneWidget);
       expect(find.text('/ trang'), findsOneWidget);
       await go('Cài đặt');
-      expect(find.textContaining('Đăng nhập tài khoản TsuDEV'), findsOneWidget);
+      expect(find.text('Đăng nhập trên trình duyệt'), findsOneWidget);
+      // Mục Tài khoản thụ động (LG4) cao hơn: trên điện thoại nút Sáng nằm ngoài phần ListView đã dựng ⇒ cuộn tới.
+      await tester.scrollUntilVisible(find.text('Sáng'), 200,
+          scrollable: find.ancestor(of: find.text('Đăng nhập trên trình duyệt'), matching: find.byType(Scrollable)).first);
       await go('Sáng');
       expect(s.settings.theme.name, 'light');
       // Danh sách Cài đặt dài (có ô TsuDEV Pro): cuộn ngược lên tới mục Hiệu chuẩn.

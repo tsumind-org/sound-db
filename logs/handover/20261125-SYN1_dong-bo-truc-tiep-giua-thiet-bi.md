@@ -59,3 +59,4 @@ công khai (grep toàn hệ).
 ## 5. Kết quả xử lý
 
 - 25/11/2026 - projects-05: mở phiếu; tsudev-standards v7.0.0 PR #85. Chủ dự án gộp #85; bản sao phát vào `logs/handover/` của các repo (chưa commit - phiên repo tự commit).
+- 01/12/2026 - phiên sound-db (Phase S0): chủ dự án nhắc lại hướng Pro tự nguyện (chỉ để tài khoản có chữ Pro + giao diện, 490.000 ₫/năm, màn mua nói rõ tự nguyện ủng hộ) ⇒ gộp PRO3 + SYN1: ADR-0009, `docs/PLAN.md` Phase S1-S7. Kế tiếp S1 (app).

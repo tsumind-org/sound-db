@@ -1,6 +1,6 @@
 # ADR-0006: Chuyển đồng bộ đám mây sang TsuDEV Sync (tsusync) - mã hoá đầu cuối
 
-- **Trạng thái**: ĐỀ XUẤT (chờ chủ dự án duyệt; điều kiện tiên quyết ở mục 4.1 chưa đủ)
+- **Trạng thái**: KHÔNG ÁP DỤNG - thay bằng [ADR-0009](0009-du-lieu-chi-o-thiet-bi-pro-chi-q1-q2.md) (01/12/2026; tsusync đã lưu trữ 26/11/2026)
 - **Ngày**: 20/11/2026
 - **Người đề xuất**: agent-sound (phiên `sound-db-67`)
 - **Thay thế khi chấp nhận**: phần lưu trữ của ADR-0004 (bản ghi bản rõ trên D1 Sound Db) và ADR-0005 mục 2 (gate

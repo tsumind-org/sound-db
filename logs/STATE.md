@@ -13,13 +13,9 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **PRO3** (25/11, từ `projects-d6`, chuẩn v6.1.0 PRODUCT_POLICY 3.7): Pro là gói TỰ NGUYỆN ủng hộ tác giả - rà lối
-  vào Pro, màn mua có câu định vị + ô xác nhận không chọn sẵn, giữ miễn phí tiếp cận/Sáng-Tối/xuất tệp, web không tự
-  nhận tiền, không logo BCT, không chữ "phi lợi nhuận/non-profit", README. Phiếu `logs/handover/20261125-PRO3_*`.
-- [ ] 👤 **Duyệt ADR-0006** (chuyển đồng bộ sang tsusync, mã hoá đầu cuối, mật khẩu đồng bộ riêng) + duyệt triển khai
-  tsusync với `NAMESPACES` gồm `sounddb`. Kế hoạch E1-E5 + điều kiện P1-P4: phiếu `logs/handover/20261120-E2E1_*`.
-  Chưa đủ P1-P3 ⇒ KHÔNG bắt đầu E1. Đo 20/11 23:10: ADR-0006 vẫn ĐỀ XUẤT; tsusync chưa deploy (`NAMESPACES` rỗng,
-  sync.tsudev.com không phân giải), thẻ v0.2.0 chưa có máy khách Dart/TS ⇒ đã gửi phiếu `tsusync/logs/handover/20261120-SDB1_*`.
+- [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
+  (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
+  Link. **Kế tiếp: Phase S1** (app). S2 cần 👤 xác nhận trước khi xoá dữ liệu thử trên D1 production.
 - [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
   `wrangler tail` không có `entitlements_unavailable`. (Khoá RP đã đăng ký - đo 20/11, phiếu PRO2 mục 5.) Đo 20/11 23:15:
   D1 có 1 tài khoản (tạo 23:01, 1 phiên web) nhưng bảng `entitlements` RỖNG ⇒ chưa từng gọi `/api/v1/me` thành công
@@ -61,6 +57,9 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - phiên sound-db: **Phase S0** - gộp PRO3 + SYN1 theo quyết định chủ dự án (Pro tự nguyện, chỉ Q1/Q2;
+  dữ liệu chỉ ở thiết bị). ADR-0009 thay 0004/0005/0006; `docs/PLAN.md` S0-S7.
 
 - 01/12/2026 - phiên sound-db: **UIF2** - `tsudev_ui` 0.4.0 ⇒ `tsumind_ui` 0.12.0; bỏ ProNotice (7.3) + màn chọn lối
   vào; Cài đặt › Tài khoản dùng `TsuAccountTile` + Quét để đăng nhập; `removeLegacyLocalKeys` lúc khởi động (LG4 phần

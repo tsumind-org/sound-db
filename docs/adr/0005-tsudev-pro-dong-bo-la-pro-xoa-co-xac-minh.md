@@ -1,6 +1,6 @@
 # ADR-0005: Đồng bộ đám mây là TsuDEV Pro - máy chủ kiểm quyền qua kênh RP, xoá có xác minh
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Trạng thái**: BỊ THAY THẾ bởi [ADR-0009](0009-du-lieu-chi-o-thiet-bi-pro-chi-q1-q2.md) (01/12/2026 - bỏ đồng bộ đám mây)
 - **Ngày**: 20/11/2026
 - **Người quyết định**: agent-sound, theo quyết định chủ dự án 19-20/11/2026 (phiếu `20261119-PRO1`, `20261120-PRO2`)
 - **Hợp đồng**: tsudev-standards v4.1.0 `docs/PRODUCT_POLICY.md` mục 3.3, 7.1-7.6, 8. Lệch ⇒ PRODUCT_POLICY thắng.

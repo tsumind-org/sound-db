@@ -1,0 +1,75 @@
+# PLAN.md - sound-db
+
+> Nguồn sự thật cho các Phase. Một ngữ cảnh làm MỘT Phase; xong Phase ⇒ đánh `[x]`, cập nhật `logs/STATE.md`, commit,
+> dừng. Quy trình: `~/.claude/CLAUDE.md` mục "Chu trình Phase", `.standards/docs/AGENT_PROTOCOL.md`.
+
+## Đợt PRO3 + SYN1 - Dữ liệu chỉ ở thiết bị, TsuMIND Pro tự nguyện (Q1 + Q2)
+
+Quyết định: [ADR-0009](adr/0009-du-lieu-chi-o-thiet-bi-pro-chi-q1-q2.md). Phiếu: `logs/handover/20261125-PRO3_*`,
+`logs/handover/20261125-SYN1_*`. Chuẩn: tsumind-standards `PRODUCT_POLICY.md` 3.7, 3.8, 7; `LOCAL_SYNC.md`.
+
+## Phase S0 - Lập kế hoạch + ADR
+
+- [x] Rà mã: đồng bộ ở `apps/app/lib/sync/sync_service.dart`, máy chủ `src/sync`, `src/me`, `src/pro/purge.ts`, web
+  `BangDieuKhien` (Lịch sử đám mây, xuất, xoá phiên).
+- [x] ADR-0009; ADR-0004/0005/0006 ghi "thay bằng ADR-0009".
+- [x] PLAN này + hàng đợi STATE + dòng kết quả ở phiếu PRO3/SYN1.
+
+Nghiệm thu: PR tài liệu merge, CI xanh.
+
+## Phase S1 - App: gỡ đồng bộ đám mây + màn mua Pro mới
+
+- [ ] Gỡ `SyncService` (`lib/sync/sync_service.dart`), cài đặt `autoSync`, mục/nút "Đồng bộ ngay" và chuỗi `sync*` ở
+  `app_{vi,en}.arb`; gỡ đánh dấu `dirty`/con trỏ `sync.cursor` khỏi luồng ghi (giữ cột CSDL nếu bỏ cần migration cục
+  bộ - xét lúc làm, không mất dữ liệu đo).
+- [ ] `AuthService` giữ: đăng nhập chỉ để định danh + huy hiệu (7.7). Kiểm không lệnh nào gửi bản ghi đo/hiệu chuẩn.
+- [ ] Màn Pro: dùng `ProPurchaseSheet` (`tsumind_ui` 0.12.0) với `benefits: {ProBenefit.badge}`; giá `490.000 ₫`;
+  liên kết `TsuMindEndpoints.paymentPolicy`/`terms`; mua ⇒ `proBuyUrl`; bản Play ⇒ không dẫn ra web. Giữ trạng thái
+  Pro/hạn + nút Ủng hộ. Bỏ `proTerms` tự viết (điều khoản cũ nói đồng bộ đám mây).
+- [ ] Lối vào Pro chỉ ở Cài đặt › Tài khoản, Giới thiệu, hộp thoại 7.6 (rà `_openPro`, không chỗ nào khác).
+- [ ] Chữ trong app: bỏ mọi "đồng bộ/sao lưu đám mây"; tên gói "TsuMIND Pro" trên màn Pro (khớp màn mua dùng chung).
+- [ ] Test: màn mua (câu định vị, ô xác nhận không chọn sẵn, nút vô hiệu tới khi đánh dấu), không còn `SyncService`,
+  3.8 (5 lần mở, chưa đăng nhập/chưa Pro ⇒ 0 lời mời). `flutter analyze --fatal-infos`, `flutter test`.
+
+Nghiệm thu: analyze sạch, test xanh, grep `lib/` không còn `sync/push|sync/pull|SyncService`.
+
+## Phase S2 - Máy chủ: bỏ API bản ghi, migration xoá bảng
+
+- [ ] Bỏ `src/sync/*`, `/api/v1/sessions*`, `/api/v1/me/export` bản ghi, `src/pro/purge.ts`, đếm phiên trong `/api/v1/me`.
+- [ ] Giữ: `/api/v1/auth/*`, `/api/v1/me` (người dùng + huy hiệu), thiết bị (90 ngày), nhật ký an ninh, `DELETE /api/v1/me`.
+- [ ] Migration mới `0004_*`: DROP bảng bản ghi + chỉ mục tìm kiếm (0001-0003 giữ nguyên).
+- [ ] Test vitest-pool-workers: route đã bỏ trả 404; xoá tài khoản xoá sạch; không route nào nhận dữ liệu đo.
+- [ ] 👤 Xác nhận rồi mới áp migration lên D1 production (dữ liệu thử nghiệm của chủ dự án).
+
+Nghiệm thu: `npm test` xanh, `wrangler d1 migrations list` production sạch sau khi 👤 duyệt.
+
+## Phase S3 - Web + tài liệu công khai
+
+- [ ] Bảng điều khiển ⇒ trang Tài khoản: huy hiệu Q1, thiết bị, hoạt động, đăng xuất, xoá tài khoản, liên kết
+  `tsudev.com/pro?app=sounddb` (lối vào thụ động). Bỏ Lịch sử đám mây/xuất/xoá phiên. vi + `/en/`.
+- [ ] Trang bảo mật/quyền riêng tư: bảng dữ liệu 7.7, quyền chủ thể (Luật 91/2025/QH15), dữ liệu đo không rời thiết bị.
+- [ ] Rà toàn web + README + `docs/`: không "đồng bộ đám mây", không "phi lợi nhuận/non-profit", không logo BCT, không
+  tự nhận tiền; README câu "Miễn phí, mã nguồn mở; TsuMIND Pro là tuỳ chọn để ủng hộ tác giả" (nhãn OPEN theo
+  `visibility` thật của repo, 3.7.7).
+- [ ] AGENTS.md B.4: bỏ dòng "bản ghi đồng bộ chưa mã hoá đầu cuối"; ARCHITECTURE/THREAT_MODEL cập nhật.
+
+Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai sạch.
+
+## Phase S4 - Xuất/nhập `.tsubak`
+
+- [ ] Đọc `LOCAL_SYNC.md` mục 9 + vector của `tsulink`; xuất/nhập Lịch sử + hiệu chuẩn ra `.tsubak` (mã hoá tuỳ chọn),
+  miễn phí; test bằng vector chuẩn.
+
+## Phase S5 - Q2 giao diện Pro
+
+- [ ] `TsuProThemePicker` ở Cài đặt › Giao diện, áp `tsuApplyProTheme` khi JWS có Pro; hết Pro giữ lựa chọn, tắt áp.
+- [ ] Thêm `ProBenefit.proTheme` vào màn mua (chỉ sau khi chạy thật). Test tương phản WCAG theo token.
+
+## Phase S6 - Tsu Link (chờ thư viện)
+
+- [ ] Khi `tsulink` có ràng buộc Flutter + màn chung trong `tsumind_ui`: đồng bộ Lịch sử giữa hai thiết bị qua mạng nội bộ.
+
+## Phase S7 - Phát hành + đóng phiếu
+
+- [ ] Bản phát hành kế tiếp (ghi chú: bỏ đồng bộ đám mây, Pro tự nguyện); máy thật: đo bằng proxy 0 byte dữ liệu đo ra
+  internet; cập nhật hàng sound-db ở phiếu gốc PRO3/SYN1; đóng bản sao phiếu.

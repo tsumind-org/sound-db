@@ -40,7 +40,8 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Stack**: Rust (lõi DSP + WASM), Dart/Flutter (app), Astro + TypeScript (web), Cloudflare Workers + D1 + Hono
   (máy chủ). Chi tiết và lý do: `docs/ARCHITECTURE.md`.
 - **Hạng xác thực**: B - app có kết nối (`AUTH_AND_ACCOUNT.md` mục 1); IdP là tsudev.com (OIDC).
-- **Mức phân loại dữ liệu cao nhất**: D2 (tài khoản + dữ liệu đo cá nhân). Không có âm thanh, không vị trí.
+- **Mức phân loại dữ liệu cao nhất**: D2 (tài khoản trên máy chủ; dữ liệu đo cá nhân CHỈ trên thiết bị - ADR-0009).
+  Không có âm thanh, không vị trí.
 - **Người liên hệ khi có sự cố**: chủ dự án tsudev (GitHub `tsudev-tsudev`).
 
 ### B.2. Chạy trong 5 phút
@@ -68,7 +69,6 @@ npx npm@11 install && npm test && npm run build
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
 | Logo vector (24/11/2026, phiếu LG2) lấy từ nhánh `feat/logo-vector-xoa-nen` của tsudev (commit 2ad4016, chưa merge lúc chép) - SHA-256 ghi ở `brand.json` | tsudev.com chưa phục vụ `/eco/sounddb*.svg` (404 lúc chép); nội dung sinh từ CHÍNH `source/logo-sound-db.png` | Khi tsudev merge + deploy: so SHA-256 ba tệp `/eco/sounddb*.svg` với `assets/brand/source/mark*.svg`, lệch ⇒ chép lại + chạy dây chuyền |
-| Bản ghi đồng bộ (chỉ người dùng TsuDEV Pro) chưa mã hoá đầu cuối (PRODUCT_POLICY 7.1 N3) | Bảng điều khiển web đọc dữ liệu ở máy chủ (ADR-0005 mục 3) | Chuyển sang TsuDEV Sync (`tsusync`) khi thư viện Dart ổn định |
 | Lời xin quyền micro iOS/macOS (`NSMicrophoneUsageDescription`) chỉ tiếng Việt; app/web đã vi + en (20/11/2026) | Bản dịch `InfoPlist.strings` cần thêm nhóm biến thể vào dự án Xcode, không làm được trên máy dev Linux | Thêm `en.lproj/InfoPlist.strings` khi có phiên trên macOS (cùng đợt nộp App Store) |
 | Tìm/lọc Lịch sử (24/11/2026, app + web) xếp theo thời gian, không theo điểm liên quan (`SEARCH_AND_FILTER.md` mục 5); không facet, không tìm gần đúng; API giữ `items/total` + thêm `meta.query_normalized` | Lịch sử là dữ liệu đo của chính người dùng, vài nghìn dòng; người dùng nhớ phiên theo thời điểm. Khớp = mọi từ (đã bỏ dấu) nằm trong `search_norm` (tính lúc ghi) | Xét lại khi có yêu cầu thật hoặc số phiên một người > 10.000 |
 | Đăng nhập QR (24/11/2026, ADR-0008): app chỉ làm vai thiết bị mới (Đ1); vai xác nhận Đ2 không có; Android quét cần Google Play Services (ML Kit unbundled) | App không giữ token tsudev (ADR-0003); ML Kit nhúng vượt ngân sách APK 25 MB | Đ2 khi tsudev_ui có route nhận access token OIDC cho app; máy không GMS vẫn đăng nhập bằng nút thường |
@@ -104,9 +104,10 @@ npx npm@11 install && npm test && npm run build
   trình duyệt áp cả hai CSP (WebAssembly bị chặn im lặng).
 - **Bộ test máy chủ chạy trên workerd của vitest-pool-workers**, `compatibility_date` của `wrangler.test.jsonc`
   không được mới hơn bản workerd đi kèm.
-- **TsuDEV Pro** (ADR-0005): đẩy dữ liệu = Pro, máy chủ kiểm qua kênh RP tsudev bằng secret `RP_PRIVATE_JWK` (khoá
-  ở `~/.config/tsudev/sounddb/`); JWK công khai phải nằm ở `OAuthClient.rpPublicJwk` của client `sounddb` trên tsudev.
-  Xoá dữ liệu đám mây vì hết Pro CHỈ qua `src/pro/purge.ts` (hỏi kênh trạng thái trước khi xoá).
+- **TsuMIND Pro** (ADR-0009): tự nguyện ủng hộ, chỉ huy hiệu (Q1) + giao diện thêm (Q2), KHÔNG mở chức năng đo.
+  Máy chủ hỏi quyền lợi qua kênh RP tsudev bằng secret `RP_PRIVATE_JWK` (khoá ở `~/.config/tsudev/sounddb/`); JWK
+  công khai phải nằm ở `OAuthClient.rpPublicJwk` của client `sounddb` trên tsudev. Dữ liệu đo KHÔNG lên máy chủ -
+  đừng thêm lại API/bảng nhận bản ghi (cổng `check-dist.mjs` chặn chữ đồng bộ đám mây trên web).
 - **Kiểm thử máy thật** (phiếu 06): `scripts/android/ui.sh` (adb.exe Windows). Bản profile có hậu tố `.profile`
   (`build.gradle.kts`) - đừng bỏ: profile ký khoá debug, cài đè bản release thì `flutter drive` GỠ app và mất dữ liệu
   thật. Hiệu năng: `integration_test/perf_test.dart`; quy mô Lịch sử: `integration_test/history_scale_test.dart`. Đo

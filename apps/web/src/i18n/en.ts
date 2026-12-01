@@ -35,7 +35,7 @@ export const en: Dict = {
     nhan: 'A TsuDEV product',
     tieuDe: 'Measure sound <span class="nhan-mau">accurately</span>, on every device',
     dan: `Sound Db measures sound level, frequency spectrum, octave bands and pitch right on your device. Audio never
-      leaves the device; the free version keeps all data on the device, syncing between devices is a TsuDEV Pro feature.`,
+      leaves the device, and measurement history stays on your device. Free, open source, no ads.`,
     doNgay: 'Measure in your browser',
     taiApp: 'Get the app',
     tanSoTroi: 'Dominant freq.',
@@ -53,7 +53,7 @@ export const en: Dict = {
       ['Noise exposure dose', 'Computed per NIOSH (85 dBA, 3 dB) and OSHA (90 dBA, 5 dB), with the 8-hour average level.'],
       ['Signal generator', 'Sine, square, sawtooth, triangle, white noise, pink noise, log sweep 20 Hz - 20 kHz.'],
       ['Calibration', 'With a 94/114 dB calibrator, against a reference meter, or by entering an offset; profiles stay on the device.'],
-      ['Multi-device sync', 'With TsuDEV Pro: your measurement history on phone, computer and web under one account. Optional.'],
+      ['Your data stays with you', 'Measurement history and calibration profiles stay on the device and are sent to no server. Every feature is free.'],
     ],
     chinhXac: 'Verified accuracy',
     chinhXacDan: `The weighting filters follow the IEC 61672-1 curves within 0.05 dB up to 12.5 kHz (the class 1
@@ -113,7 +113,7 @@ export const en: Dict = {
       <li>With a reference sound level meter: place both side by side in front of a steady noise source, measure for 10 seconds at the same time, enter the reference LAeq.</li>
       <li>If you already know the device offset: enter it manually.</li>
     </ol>
-    <p>Calibration profiles are stored on the device (synced with TsuDEV Pro), but they are only valid for that exact device.</p>
+    <p>Calibration profiles are stored on the device and are only valid for that exact device.</p>
     <h2>4. Reading the results</h2>
     <ul>
       <li><strong>Leq</strong>: the average energy level of the whole session, the number to compare against regulations.</li>
@@ -164,11 +164,11 @@ export const en: Dict = {
     <ul>
       <li><strong>Audio: none.</strong> Audio is only processed in the device memory, never recorded, never sent.</li>
       <li><strong>When signed out:</strong> the app makes no network requests at all.</li>
-      <li><strong>Signed in on the free version:</strong> only to check your TsuDEV Pro plan and manage devices; measurement
-        data stays on the device and is not sent to the internet.</li>
-      <li><strong>With TsuDEV Pro:</strong> only the numbers you choose to save are synced (session summaries, per-second LAeq
-        series, 1/3 octave spectra, calibration profiles), plus device names so you can manage them. When Pro ends: syncing stops,
-        your cloud copy can be downloaded for 90 days before it is deleted; data on your device stays intact.</li>
+      <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device,
+        even when you are signed in or have TsuMIND Pro. The Sound Db server has no endpoint that accepts measurement data.</li>
+      <li><strong>When signed in (optional):</strong> the server only keeps your name, email and avatar from the account portal
+        (until you delete your account), your TsuMIND Pro plan to show the badge, name/platform/last seen of signed-in devices
+        (deleted after 90 days unused) and a security log such as sign-ins and device revocations (at most 12 months).</li>
       <li>No ad tracking, no location, no selling of data.</li>
     </ul>
     <h2>Sign-in</h2>
@@ -177,7 +177,7 @@ export const en: Dict = {
       use; if a used token is replayed, that device is signed out immediately.</p>
     <h2>Your rights</h2>
     <ul>
-      <li>See and revoke each device, download all your data as JSON, and delete all your data on the <a href="/en/bang-dieu-khien/">Account page</a>.</li>
+      <li>See, download (JSON), revoke devices and delete your account on the <a href="/en/bang-dieu-khien/">Account page</a> - your rights to access, correct, delete and withdraw consent under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
       <li>Turn on <em>Fully offline mode</em> in the app to block every connection.</li>
       <li>The <em>Sign out and delete local data</em> button wipes all data on the device.</li>
     </ul>
@@ -187,9 +187,9 @@ export const en: Dict = {
   },
   dangNhap: {
     tieuDe: 'Sign in',
-    moTa: 'Sign in to Sound Db with your TsuDEV account (Google, GitHub or email) to view your measurement history, manage devices and synced data.',
+    moTa: 'Sign in to Sound Db with your TsuDEV account (Google, GitHub or email) to show your Pro badge and manage devices. Optional: measuring needs no sign-in.',
     loi: 'Sign-in failed or was cancelled. Please try again.',
-    dan: `Use your TsuDEV account to view your measurement history, manage devices and synced data. The tsudev.com sign-in
+    dan: `Signing in is optional: it shows your TsuMIND Pro badge and lets you manage devices. Measurement history stays on your device. The tsudev.com sign-in
       page lets you choose <strong>Google</strong>, <strong>GitHub</strong> or a <strong>TsuDEV account</strong>.`,
     tiepTuc: 'Continue with TsuDEV account',
     chuaCo: 'No account yet? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Register at tsudev.com</a>.',
@@ -220,54 +220,34 @@ export const en: Dict = {
   },
   bang: {
     tieuDe: 'Account',
-    moTa: 'Sound Db dashboard: view your synced measurement history, manage and revoke devices, download or delete all the data of your TsuDEV account.',
+    moTa: 'Your Sound Db account: TsuMIND Pro plan, signed-in devices, security activity; download or delete account data. Measurements stay on your devices.',
     h1: 'Sound Db account',
     dangTai: 'Loading...',
     chuaDangNhap: 'You are not signed in.',
     dangNhap: 'Sign in',
-    goi: 'Plan and cloud sync',
-    dangKiemPro: 'Checking your TsuDEV Pro plan...',
-    mienPhi: `The free version includes every measuring feature; data is stored only on the device and never sent to the
-          internet. Cloud sync and backup across devices is a TsuDEV Pro feature.`,
-    // VERBATIM PRODUCT_POLICY 7.5 (en), {price} = 490.000 ₫ (7.2).
-    dieuKhoan: 'TsuDEV Pro 490.000 ₫ for 1 year, does NOT renew automatically. Renewing early adds 1 year to your remaining time. If it expires without renewal, the app returns to the free version and stops syncing to the cloud; data on your device stays intact, and your cloud copy can be downloaded for 90 days before it is deleted.',
+    goi: 'TsuMIND Pro plan',
+    dangKiemPro: 'Checking your TsuMIND Pro plan...',
+    mienPhi: `Sound Db is free, with every feature; measurement history stays on your device and is never sent to the
+          internet. TsuMIND Pro is an optional way to support the author, and your account gets the Pro badge. Buy on tsudev.com.`,
     xemPro: 'See Pro plan',
-    ungHo: 'Support TsuDEV',
-    taiJson: 'Download all data (JSON)',
+    ungHo: 'Support the author',
+    taiJson: 'Download account data (JSON)',
     dangXuat: 'Sign out',
-    phienDo: 'Measurement sessions',
-    timTheoTen: 'Search label, note, device',
-    khoangThoiGian: 'Time range',
-    khoang: ['Any time', 'Last 7 days', 'Last month', 'Last year', 'Custom'],
-    tuNgay: 'From',
-    denNgay: 'To',
-    bangPhien: 'Session table',
-    cotPhien: ['Name', 'Started', 'Duration'],
     thaoTac: 'Actions',
-    soDong: 'Rows per page',
-    moiTrang: '/ page',
-    truoc: 'Previous page',
-    sau: 'Next page',
     thietBi: 'Signed-in devices',
     bangThietBi: 'Device table',
     cotThietBi: ['Device', 'Platform', 'Last seen'],
     hoatDong: 'Recent security activity',
     bangHoatDong: 'Security activity table',
     cotHoatDong: ['Event', 'Time'],
-    xoaDuLieu: 'Delete data',
-    xoaDan: 'Permanently delete all your measurement sessions, calibration profiles and devices on the Sound Db server. Your TsuDEV account is not affected.',
-    nutXoa: 'Delete all Sound Db data',
+    xoaDuLieu: 'Delete account',
+    xoaDan: 'Permanently delete your Sound Db account with its devices and security log on the server. Measurement history on your devices is not affected; your shared sign-in account stays as is.',
+    nutXoa: 'Delete Sound Db account',
   },
   js: {
     loiHttp: 'HTTP error {x}',
     loi: 'Error',
     thatBai: 'The action failed. Please try again.',
-    phienDo: 'Measurement session',
-    xoa: 'Delete',
-    xacNhanXoaPhien: 'Delete session "{x}" on every device?',
-    khongKhop: 'No measurement sessions in this time range. Try widening the range.',
-    khongKhopTu: 'No measurement sessions match "{x}". Check the spelling, try other words or widen the time range.',
-    chuaCoPhien: 'No measurement sessions have been synced yet.',
     dangXuatThietBi: 'Sign out device',
     xacNhanDangXuat: 'Sign "{x}" out of your account?',
     suKien: {
@@ -277,12 +257,10 @@ export const en: Dict = {
       logout: 'Device signed out',
       refresh_reuse_revoked: 'Token reuse detected - device revoked',
     },
-    proLoi: 'Could not check your TsuDEV Pro plan right now. Data on your devices is not affected.',
-    proToi: 'TsuDEV Pro until {x}: cloud sync and backup are on.',
+    proLoi: 'Could not check your TsuMIND Pro plan right now. Data on your devices is not affected.',
+    proToi: 'TsuMIND Pro until {x}. Thank you for supporting the author.',
     giaHan: 'Renew',
-    proMienPhi: 'Free version: syncing to the cloud is off. You can still view, download and delete the data already in the cloud.',
-    hanXoa: 'Your cloud copy can be downloaded until {x}.',
-    thongKe: '{a} sessions · {b} calibration profiles · {c} measured',
+    proMienPhi: 'Free version, with every feature.',
     khongTai: 'Could not load data: {x}',
     nhapXacNhan: 'Type "xoa-vinh-vien" to confirm deleting all Sound Db data:',
     sai: 'The confirmation text does not match - nothing was deleted.',

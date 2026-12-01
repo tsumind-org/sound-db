@@ -18,14 +18,11 @@ import DauTsuDev from '../components/DauTsuDev.astro';
     </div>
     <div id="da-dang-nhap" hidden>
       <p><strong id="ten"></strong> · <span id="email"></span></p>
-      <p id="thong-ke"></p>
 
       <section class="goi-pro" aria-labelledby="tieu-de-pro">
         <h2 id="tieu-de-pro">{v.goi}</h2>
         <p id="trang-thai-pro" role="status">{v.dangKiemPro}</p>
-        <p id="han-xoa" hidden></p>
         <p class="mo">{v.mienPhi}</p>
-        <p class="dieu-khoan" id="dieu-khoan-pro">{v.dieuKhoan}</p>
         <p class="hang-nut">
           <a id="nut-pro" class="nut nut--chinh nut--nho" href="https://tsudev.com/pro?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuDev />{v.xemPro}</a>
           <a class="nut nut--phu nut--nho" href="https://tsudev.com/ung-ho?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuDev />{v.ungHo}</a>
@@ -35,39 +32,6 @@ import DauTsuDev from '../components/DauTsuDev.astro';
         <button id="nut-xuat" class="nut nut--phu nut--nho" type="button">{v.taiJson}</button>
         <button id="nut-dang-xuat" class="nut nut--phu nut--nho" type="button">{v.dangXuat}</button>
       </p>
-
-      <h2>{v.phienDo}</h2>
-      <div class="loc-phien" role="search">
-        <label class="an-di" for="tim">{v.timTheoTen}</label>
-        <input id="tim" class="o-tim" type="search" placeholder={v.timTheoTen} maxlength="100">
-        <label class="loc-phien__muc">{v.khoangThoiGian}
-          <select id="khoang" class="o-chon">
-            {v.khoang.map((t, i) => <option value={['tat-ca', '7n', '30n', '1y', 'tuy-chon'][i]}>{t}</option>)}
-          </select></label>
-        <span id="khoang-tuy-chon" class="loc-phien__muc" hidden>
-          <label>{v.tuNgay} <input id="tu-ngay" class="o-chon" type="date"></label>
-          <label>{v.denNgay} <input id="den-ngay" class="o-chon" type="date"></label>
-        </span>
-      </div>
-      <div class="vung-ban-ghi">
-        <div class="cuon-ngang" tabindex="0" role="region" aria-label={v.bangPhien}>
-        <table class="bang">
-          <thead><tr><th scope="col">{v.cotPhien[0]}</th><th scope="col">{v.cotPhien[1]}</th><th scope="col" class="so">{v.cotPhien[2]}</th><th scope="col" class="so">LAeq</th><th scope="col" class="so">LAFmax</th><th scope="col"><span class="an-di">{v.thaoTac}</span></th></tr></thead>
-          <tbody id="dong-phien"></tbody>
-        </table>
-        </div>
-        <div class="chan-ban-ghi">
-          <label class="an-di" for="so-dong">{v.soDong}</label>
-          <select id="so-dong">
-            <option>10</option><option>20</option><option>50</option><option>100</option><option>200</option>
-          </select>
-          <span class="mo">{v.moiTrang}</span>
-          <span class="mo giua" id="tom-tat">0-0 / 0</span>
-          <button id="truoc" class="nut nut--phu nut--nho" type="button" aria-label={v.truoc}>‹</button>
-          <span class="mo" id="so-trang">1 / 1</span>
-          <button id="sau" class="nut nut--phu nut--nho" type="button" aria-label={v.sau}>›</button>
-        </div>
-      </div>
 
       <h2>{v.thietBi}</h2>
       <div class="cuon-ngang" tabindex="0" role="region" aria-label={v.bangThietBi}>

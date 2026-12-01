@@ -8,7 +8,7 @@ cho lỗi nghiêm trọng trong 30 ngày. Quy trình chung: [`.standards/SECURIT
 
 ## Phạm vi và biện pháp chính
 
-- **Âm thanh không rời thiết bị**: chỉ xử lý trong bộ nhớ, không ghi âm; đồng bộ chỉ chở con số đo.
+- **Âm thanh không rời thiết bị**: chỉ xử lý trong bộ nhớ, không ghi âm. Số đo và lịch sử cũng chỉ ở trên thiết bị, không lên máy chủ.
 - **Không gọi mạng khi chưa đăng nhập**; công tắc *Chế độ ngoại tuyến hoàn toàn* chặn mọi kết nối.
 - **Đăng nhập**: OIDC Authorization Code + PKCE S256 tới tsudev.com qua trình duyệt hệ thống (không WebView);
   `state` gắn với trình duyệt bằng cookie `__Host-`, `nonce` kiểm trong `id_token` (ES256, JWKS theo `kid`).
@@ -37,8 +37,8 @@ Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) ma
   [private vulnerability reporting](https://github.com/tsumind-org/sound-db/security/advisories/new) with the affected
   component (app, web or server), version, steps to reproduce and impact. We reply within 7 days and ship a fix for
   serious issues within 30 days; fixed vulnerabilities are named in [CHANGELOG.md](CHANGELOG.md).
-- **Audio never leaves the device**: samples are processed in memory only and never recorded; sync carries only
-  the measured numbers. Without sign-in the app makes no network request, and a *fully offline* switch blocks all
+- **Audio never leaves the device**: samples are processed in memory only and never recorded. Measurements and
+  history also stay on the device; nothing is uploaded to the server. Without sign-in the app makes no network request, and a *fully offline* switch blocks all
   connections.
 - **Sign-in**: OIDC Authorization Code + PKCE S256 against tsudev.com in the system browser (no WebView); `state`
   bound to the browser with a `__Host-` cookie, `nonce` checked in the ES256 `id_token` (JWKS by `kid`, only `ES256`).

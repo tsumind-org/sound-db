@@ -22,9 +22,25 @@ function duyet(thuMuc) {
     else if (e.name.endsWith('.html')) kiemTra(p, readFileSync(p, 'utf8'));
   }
 }
+/** Bỏ mọi khối <script>...</script> (không phân biệt hoa thường) để chỉ kiểm chữ hiển thị. Cắt theo vị trí, không regex. */
+function boScript(html) {
+  const thap = html.toLowerCase();
+  let ra = '';
+  let i = 0;
+  for (;;) {
+    const dau = thap.indexOf('<script', i);
+    if (dau < 0) return ra + html.slice(i);
+    ra += html.slice(i, dau);
+    const cuoi = thap.indexOf('</script', dau);
+    if (cuoi < 0) return ra;
+    const dong = thap.indexOf('>', cuoi);
+    if (dong < 0) return ra;
+    i = dong + 1;
+  }
+}
 function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
-  const chuHienThi = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  const chuHienThi = boScript(html);
   for (const [mau, ly] of CAM) if (mau.test(chuHienThi)) loi.push(`${ten}: ${ly}`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Sound Db \| TsuDEV$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);

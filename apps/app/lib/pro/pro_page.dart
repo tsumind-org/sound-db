@@ -13,9 +13,9 @@ import 'pro_service.dart';
 /// Giá TsuMIND Pro trên web (VNĐ đã gồm thuế, PRODUCT_POLICY 7.2). Bản cửa hàng hiện giá cửa hàng trả về.
 const proPriceVnd = '490.000 ₫';
 
-/// Quyền lợi Pro ĐANG CHẠY THẬT trong Sound Db (PRODUCT_POLICY 3.7.3 điểm 2, ADR-0009): chỉ Q1 huy hiệu. Q2 giao diện
-/// Pro chỉ thêm vào đây khi bộ chọn chủ đề Pro đã chạy trong app (Phase S5).
-const soundDbProBenefits = {ProBenefit.badge};
+/// Quyền lợi Pro ĐANG CHẠY THẬT trong Sound Db (PRODUCT_POLICY 3.7.3 điểm 2, ADR-0009): Q1 huy hiệu + Q2 chủ đề màu
+/// (bộ chọn ở Cài đặt › Giao diện). Không mở khoá chức năng đo nào.
+const soundDbProBenefits = {ProBenefit.badge, ProBenefit.proTheme};
 
 String _date(DateTime d) => formatDate(d.toLocal());
 

@@ -58,6 +58,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - phiên sound-db: **Phase S5** - Q2 chủ đề màu Pro: `TsuProThemePicker` ở Cài đặt › Giao diện, `withProTheme`
+  chỉ đổi 16 vai trò nền/nhấn, `highContrastTheme` = bảng mặc định, lưu `setting.pro_theme`; màn mua thêm
+  `ProBenefit.proTheme`. Test `pro_theme_test.dart` (10 chủ đề × chế độ, tương phản ≥ 4,5:1). analyze sạch, 93/93.
+  S4 `.tsubak` CHỜ tsulink mở API Dart (phiếu `~/projects/tsulink/logs/handover/20261201-TB1_*`, điều phối đã nhận).
+
 - 01/12/2026 - phiên sound-db: **Phase S1** - app gỡ `SyncService` + chuỗi đồng bộ, màn TsuMIND Pro dùng
   `ProPurchaseSheet` (chỉ Q1), test 3.8 + N2. analyze sạch, test 81/81.
 - 01/12/2026 - phiên sound-db: **Phase S0** - gộp PRO3 + SYN1 theo quyết định chủ dự án (Pro tự nguyện, chỉ Q1/Q2;

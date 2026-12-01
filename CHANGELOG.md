@@ -12,6 +12,9 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 - App: lịch sử đo và hiệu chuẩn **chỉ lưu trên thiết bị**, không còn đồng bộ lên đám mây (bỏ "Đồng bộ ngay", "Tự đồng
   bộ"). Màn **TsuMIND Pro** viết lại: Pro là gói tự nguyện để ủng hộ tác giả, quyền lợi là huy hiệu Pro; câu định vị,
   điều khoản và ô xác nhận phải tự đánh dấu trước khi mua (ADR-0009, phiếu PRO3 + SYN1).
+- App: **Chủ đề màu** ở Cài đặt › Giao diện - 5 chủ đề của TsuMIND Pro (quyền lợi Q2, chỉ đổi nền và màu nhấn; màu
+  ngưỡng mức đo giữ nguyên). Chưa có Pro vẫn xem được mẫu màu, "Mặc định" luôn miễn phí; bật tương phản cao của hệ
+  điều hành thì dùng bảng mặc định.
 
 ### Changed (en)
 - App: the Account entry in Settings is now passive ("Not signed in") with **Sign in with browser**, **Open account
@@ -21,6 +24,9 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 - App: measurement history and calibration now **stay on the device**; cloud sync is removed ("Sync now", "Sync
   automatically" are gone). The **TsuMIND Pro** screen is rewritten: Pro is an optional plan to support the author,
   its benefit is the Pro badge; the positioning text, terms and an unticked confirmation box come before buying.
+- App: **Colour theme** in Settings › Appearance - 5 TsuMIND Pro themes (benefit Q2; only backgrounds and accent
+  change, level-threshold colours stay). Without Pro you can still preview them and "Default" is always free; the OS
+  high-contrast setting uses the default palette.
 
 ## 26.11.2501 - 25/11/2026
 

@@ -24,7 +24,9 @@ class SoundDbApp extends StatelessWidget {
     return AppScope(
       services: services,
       child: ListenableBuilder(
-        listenable: services.settings,
+        listenable: Listenable.merge([services.settings, services.pro]),
+        // Q2 (ADR-0009): chủ đề Pro chỉ áp khi JWS còn Pro; tương phản cao của hệ điều hành dùng bảng mặc định
+        // (highContrastTheme); hết Pro vẫn giữ lựa chọn đã lưu.
         builder: (context, _) => MaterialApp(
           title: 'Sound Db',
           debugShowCheckedModeBanner: false,
@@ -33,8 +35,10 @@ class SoundDbApp extends StatelessWidget {
             setActiveLocale(Localizations.localeOf(context));
             return child!;
           },
-          theme: buildTheme(Brightness.light),
-          darkTheme: buildTheme(Brightness.dark),
+          theme: buildTheme(Brightness.light, pro: _proTheme(services)),
+          darkTheme: buildTheme(Brightness.dark, pro: _proTheme(services)),
+          highContrastTheme: buildTheme(Brightness.light),
+          highContrastDarkTheme: buildTheme(Brightness.dark),
           themeMode: services.settings.theme.mode,
           // null = theo hệ thống; hệ thống dùng ngôn ngữ chưa hỗ trợ ⇒ tiếng Anh (PRODUCT_POLICY mục 1.1).
           locale: services.settings.locale,
@@ -52,6 +56,9 @@ class SoundDbApp extends StatelessWidget {
     );
   }
 }
+
+TsuProTheme? _proTheme(AppServices s) =>
+    tsuResolveProTheme(selectedId: s.settings.proThemeId, hasPro: s.pro.isPro, highContrast: false);
 
 class _Destination {
   const _Destination(this.label, this.icon, this.selectedIcon, this.page);

@@ -69,8 +69,8 @@ void main() {
     expect(isPlayBuild, isFalse);
   });
 
-  test('quyền lợi Pro chỉ cái đang chạy thật: Q1 huy hiệu (Q2 chờ Phase S5)', () {
-    expect(soundDbProBenefits, {ProBenefit.badge});
+  test('quyền lợi Pro chỉ cái đang chạy thật: Q1 huy hiệu + Q2 chủ đề màu (Phase S5)', () {
+    expect(soundDbProBenefits, {ProBenefit.badge, ProBenefit.proTheme});
   });
 
   for (final (locale, strings) in [
@@ -89,7 +89,7 @@ void main() {
 
       expect(find.text(strings.positioning), findsOneWidget);
       expect(find.byKey(const ValueKey('tsu-pro-benefit-badge')), findsOneWidget);
-      expect(find.byKey(const ValueKey('tsu-pro-benefit-proTheme')), findsNothing);
+      expect(find.byKey(const ValueKey('tsu-pro-benefit-proTheme')), findsOneWidget);
       expect(find.text(strings.termsFor(proPriceVnd)), findsOneWidget);
       // Thứ tự bắt buộc 3.7.3: định vị trên điều khoản, điều khoản trên ô xác nhận, ô xác nhận trên nút mua.
       final y = [

@@ -58,6 +58,18 @@ class SettingsPage extends StatelessWidget {
                 onSelectionChanged: (v) => settings.setTheme(v.first),
               ),
             ),
+            // Q2 (ADR-0009, PRODUCT_POLICY 3.7.3): chưa Pro vẫn thấy đủ mẫu màu, chỉ "Mặc định" chọn được.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(SdbSpacing.s4, SdbSpacing.s4, SdbSpacing.s4, 0),
+              child: TsuProThemePicker(
+                key: const Key('pro-theme-picker'),
+                selectedId: settings.proThemeId,
+                hasPro: services.pro.isPro,
+                highContrast: MediaQuery.highContrastOf(context),
+                onChanged: settings.setProThemeId,
+                onLearnMore: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ProPage())),
+              ),
+            ),
             header(l.sectionLanguage),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: SdbSpacing.s4),

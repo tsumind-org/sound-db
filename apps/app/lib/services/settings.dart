@@ -29,6 +29,9 @@ class Settings extends ChangeNotifier {
   double a4Hz = 440;
   bool keepScreenOn = true;
 
+  /// Chủ đề màu Pro đã chọn (quyền lợi Q2, ADR-0009); null = Mặc định. Hết Pro vẫn giữ để dùng lại khi gia hạn.
+  String? proThemeId;
+
   /// AUTH_AND_ACCOUNT.md mục 14.1: chặn MỌI kết nối ra, kể cả đăng nhập và kiểm quyền lợi.
   bool offlineMode = false;
 
@@ -40,7 +43,7 @@ class Settings extends ChangeNotifier {
     final values = <String, String?>{};
     for (final key in const [
       'theme', 'locale', 'weighting', 'time_weighting', 'calibration_offset_db', 'calibrated', 'fft_size', 'window', //
-      'spectrum_min_db', 'spectrum_max_db', 'a4_hz', 'keep_screen_on', 'offline_mode', 'auto_sync',
+      'spectrum_min_db', 'spectrum_max_db', 'a4_hz', 'keep_screen_on', 'offline_mode', 'pro_theme',
     ]) {
       values[key] = await _store.getValue('setting.$key');
     }
@@ -60,6 +63,7 @@ class Settings extends ChangeNotifier {
     a4Hz = double.tryParse(values['a4_hz'] ?? '') ?? 440;
     keepScreenOn = values['keep_screen_on'] != 'false';
     offlineMode = values['offline_mode'] == 'true';
+    proThemeId = values['pro_theme'];
     notifyListeners();
   }
 
@@ -92,6 +96,17 @@ class Settings extends ChangeNotifier {
   Future<void> _save(String key, Object value) async {
     await _store.setValue('setting.$key', value is Enum ? value.name : '$value');
     notifyListeners();
+  }
+
+  /// null = Mặc định (xoá khoá).
+  Future<void> setProThemeId(String? id) async {
+    proThemeId = id;
+    if (id == null) {
+      await _store.removeValue('setting.pro_theme');
+      notifyListeners();
+      return;
+    }
+    return _save('pro_theme', id);
   }
 
   Future<void> setTheme(ThemeChoice v) {

@@ -61,6 +61,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - phiên sound-db: **XK4 + S7 chuẩn bị** - sinh lại `.dev.vars` (XK4 phần dev); bản 26.12.0101 (pubspec
+  26.12.0101+26120101, versionCode arm64 26122101 > 26114501). Xoay `SESSION_SECRET` production, huỷ lượt Deploy cũ
+  46446601874, duyệt Deploy, đẩy thẻ phát hành: bộ phân loại quyền của Claude Code chặn ⇒ 👤 (lệnh ở phiếu XK4 mục 4).
+
 - 01/12/2026 - phiên sound-db: **Phase S5** - Q2 chủ đề màu Pro: `TsuProThemePicker` ở Cài đặt › Giao diện, `withProTheme`
   chỉ đổi 16 vai trò nền/nhấn, `highContrastTheme` = bảng mặc định, lưu `setting.pro_theme`; màn mua thêm
   `ProBenefit.proTheme`. Test `pro_theme_test.dart` (5 chủ đề × Sáng/Tối, tương phản ≥ 4,5:1). analyze sạch, 93/93.

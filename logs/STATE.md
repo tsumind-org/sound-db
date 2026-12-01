@@ -64,7 +64,7 @@
 
 - 01/12/2026 - phiên sound-db: **UIF2** - `tsudev_ui` 0.4.0 ⇒ `tsumind_ui` 0.12.0; bỏ ProNotice (7.3) + màn chọn lối
   vào; Cài đặt › Tài khoản dùng `TsuAccountTile` + Quét để đăng nhập; `removeLegacyLocalKeys` lúc khởi động (LG4 phần
-  app chưa đăng nhập). analyze sạch, test 80/80. Phiếu `logs/handover/20261201-UIF2_*` mục 2.
+  app chưa đăng nhập). analyze sạch, test 80/80. Phiếu `logs/handover/20261201-UIF2_*` mục 2. PR #75 tự merge theo ADR-0002 (AM1) - mọi check xanh, `a66d556`; đã báo phiên `tsudev-ui-flutter-4c`.
 
 - 25/11/2026 trưa - `sound-db-ff`: **Nghiệm thu 26.11.2501** trên SM-M325FV (SHA256 + 2 chứng thực, cài đè giữ Lịch sử
   2/2, Cài đặt 26.11.2501; `cpu_rate` release Đo mức 29-31). **QA-11 bước 4** (PR #68): lọc A/C/Z theo khối trùng bit,

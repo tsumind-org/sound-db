@@ -38,5 +38,4 @@ Future<void> saveCurrentSession(BuildContext context) async {
   await services.store.saveSession(session);
   if (!context.mounted) return;
   showMessage(context, l.savedLabel(session.label));
-  await services.sync.syncNow(onlyIfAuto: true);
 }

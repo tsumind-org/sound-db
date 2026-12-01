@@ -45,7 +45,6 @@ class _HistoryPageState extends State<HistoryPage> {
     if (_initialised) return;
     _initialised = true;
     final services = _services = AppScope.of(context);
-    services.sync.addListener(_reload);
     services.store.changes.addListener(_reload);
     () async {
       _pageSize = PaginationFooter.sanitize(int.tryParse(await services.store.getValue(_pageSizeKey) ?? ''));
@@ -55,7 +54,6 @@ class _HistoryPageState extends State<HistoryPage> {
 
   @override
   void dispose() {
-    _services.sync.removeListener(_reload);
     _services.store.changes.removeListener(_reload);
     _debounce?.cancel();
     _search.dispose();
@@ -208,8 +206,7 @@ class _HistoryPageState extends State<HistoryPage> {
     return ListTile(
       title: Text(s.label, maxLines: 2, overflow: TextOverflow.ellipsis), // chữ cỡ lớn: còn thấy giờ trong nhãn mặc định
       subtitle: Text(
-        '${formatDateTime(s.startedAt)} · ${formatDuration(s.durationSeconds)}'
-        '${s.dirty && services.auth.signedIn ? context.l10n.notSynced : ''}',
+        '${formatDateTime(s.startedAt)} · ${formatDuration(s.durationSeconds)}',
         style: TextStyle(color: p.textMuted),
       ),
       trailing: Text(

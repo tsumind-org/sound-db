@@ -10,22 +10,20 @@ import '../theme/tokens.g.dart';
 import '../widgets/common.dart';
 import 'pro_service.dart';
 
-/// Giá TsuDEV Pro trên web (VNĐ đã gồm thuế, PRODUCT_POLICY 7.2). Bản cửa hàng hiện giá cửa hàng trả về.
+/// Giá TsuMIND Pro trên web (VNĐ đã gồm thuế, PRODUCT_POLICY 7.2). Bản cửa hàng hiện giá cửa hàng trả về.
 const proPriceVnd = '490.000 ₫';
 
-/// Điều khoản đứng TRƯỚC nút mua - NGUYÊN VĂN PRODUCT_POLICY mục 7.5 (test so với `.standards`).
-String proTerms(String price, {bool english = false}) => english
-    ? 'TsuDEV Pro $price for 1 year, does NOT renew automatically. Renewing early adds 1 year to your remaining '
-        'time. If it expires without renewal, the app returns to the free version and stops syncing to the cloud; data on your '
-        'device stays intact, and your cloud copy can be downloaded for 90 days before it is deleted.'
-    : 'TsuDEV Pro $price cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà '
-        'chưa gia hạn, ứng dụng trở về bản miễn phí và ngừng đồng bộ lên đám mây; dữ liệu trên thiết bị vẫn giữ nguyên, bản sao '
-        'trên đám mây còn tải về được 90 ngày rồi bị xoá.';
+/// Quyền lợi Pro ĐANG CHẠY THẬT trong Sound Db (PRODUCT_POLICY 3.7.3 điểm 2, ADR-0009): chỉ Q1 huy hiệu. Q2 giao diện
+/// Pro chỉ thêm vào đây khi bộ chọn chủ đề Pro đã chạy trong app (Phase S5).
+const soundDbProBenefits = {ProBenefit.badge};
 
 String _date(DateTime d) => formatDate(d.toLocal());
 
-/// Màn Pro / Ủng hộ (PRODUCT_POLICY 3.3, 7.2, 7.5). Ngoài cửa hàng ⇒ mua trên tsudev.com (không nhúng thanh toán vào
-/// app). Bản Play ⇒ không dẫn ra web (Play Billing nối sau, B2).
+/// Màn Pro / Ủng hộ - lối vào thụ động từ Cài đặt › Tài khoản (PRODUCT_POLICY 3.7.2), không bao giờ tự hiện.
+///
+/// Trạng thái gói của tài khoản ở trên; phần mua là `ProPurchaseSheet` dùng chung (câu định vị → quyền lợi đang chạy
+/// thật → điều khoản 7.5 + liên kết → ô xác nhận không chọn sẵn → nút mua vô hiệu tới khi đánh dấu). Ngoài cửa hàng ⇒
+/// thanh toán trên tsudev.com (không nhúng thanh toán vào app). Bản Play ⇒ không dẫn ra web (Play Billing nối sau, B2).
 class ProPage extends StatelessWidget {
   const ProPage({super.key});
 
@@ -35,61 +33,91 @@ class ProPage extends StatelessWidget {
     final pro = services.pro;
     final p = context.palette;
     final l = context.l10n;
+    void open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
     return Scaffold(
-      appBar: AppBar(title: const Text('TsuDEV Pro')),
+      appBar: AppBar(title: const Text('TsuMIND Pro')),
       body: ListenableBuilder(
         listenable: pro,
         builder: (context, _) {
           final until = pro.proUntil;
           final active = pro.isPro;
-          return ListView(padding: const EdgeInsets.all(SdbSpacing.s4), children: [
-            Row(children: [
-              Expanded(child: Text(l.proStatus, style: const TextStyle(fontWeight: FontWeight.w600))),
-              TsuBadge(kind: pro.state.badge),
-            ]),
-            const SizedBox(height: SdbSpacing.s2),
-            Text(
-              active
-                  ? l.proActiveLine(_date(until!))
-                  : until != null && until.millisecondsSinceEpoch > 0
-                      ? l.proExpiredLine(_date(until), _date(until.add(const Duration(days: 90))))
+          // Màn mua dùng chung tự cuộn (SingleChildScrollView) ⇒ KHÔNG lồng trong ListView: phần trạng thái ở trên (tối đa
+          // 40 % chiều cao, tự cuộn khi chữ cỡ lớn), màn mua chiếm phần còn lại.
+          final status = Padding(
+            padding: const EdgeInsets.fromLTRB(SdbSpacing.s6, SdbSpacing.s4, SdbSpacing.s6, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(l.proStatus, style: const TextStyle(fontWeight: FontWeight.w600)),
+                    ),
+                    TsuBadge(kind: pro.state.badge),
+                  ],
+                ),
+                const SizedBox(height: SdbSpacing.s2),
+                Text(
+                  key: const Key('pro-status-line'),
+                  active
+                      ? l.proActiveLine(_date(until!))
+                      : until != null && until.millisecondsSinceEpoch > 0
+                      ? l.proExpiredLine(_date(until))
                       : l.proFreeLine,
-              style: TextStyle(color: p.textSecondary),
+                  style: TextStyle(color: p.textSecondary),
+                ),
+                if (!isPlayBuild) ...[
+                  const SizedBox(height: SdbSpacing.s2),
+                  Text(l.proPayNote, style: TextStyle(color: p.textMuted, fontSize: 12)),
+                ],
+                Wrap(
+                  spacing: SdbSpacing.s2,
+                  children: [
+                    if (services.auth.signedIn)
+                      TextButton.icon(
+                        onPressed: () => pro.refresh(),
+                        icon: const Icon(Icons.refresh),
+                        label: Text(l.proCheckAgain),
+                      ),
+                    // Ủng hộ 20.000-200.000 ₫ (3.7.4): đóng góp tự nguyện, chỉ có huy hiệu Ủng hộ, không mở khoá gì.
+                    if (!isPlayBuild)
+                      TextButton.icon(
+                        key: const Key('pro-donate'),
+                        onPressed: () => launchUrl(donateUrl, mode: LaunchMode.externalApplication),
+                        icon: const TsuDevMark(),
+                        label: Text(l.supportTsudev),
+                      ),
+                  ],
+                ),
+              ],
             ),
-            const SizedBox(height: SdbSpacing.s6),
-            Text(l.proFeaturesTitle, style: const TextStyle(fontWeight: FontWeight.w600)),
-            const SizedBox(height: SdbSpacing.s2),
-            Text(l.proFeatures),
-            const SizedBox(height: SdbSpacing.s6),
-            Text(proTerms(proPriceVnd, english: l.localeName == 'en'), key: const Key('pro-terms'), style: TextStyle(color: p.textSecondary, fontSize: 13)),
-            const SizedBox(height: SdbSpacing.s4),
-            if (isPlayBuild)
-              Text(l.proPlaySoon, style: TextStyle(color: p.textMuted))
-            else ...[
-              FilledButton.icon(
-                key: const Key('pro-buy'),
-                onPressed: () => launchUrl(proBuyUrl, mode: LaunchMode.externalApplication),
-                icon: const TsuDevMark(),
-                label: Text(active ? l.proRenewWeb : l.proBuyWeb),
-              ),
-              const SizedBox(height: SdbSpacing.s2),
-              OutlinedButton.icon(
-                onPressed: () => launchUrl(donateUrl, mode: LaunchMode.externalApplication),
-                icon: const TsuDevMark(),
-                label: Text(l.supportTsudev),
-              ),
-              const SizedBox(height: SdbSpacing.s2),
-              Text(l.proPayNote,
-                  style: TextStyle(color: p.textMuted, fontSize: 12)),
-            ],
-            const SizedBox(height: SdbSpacing.s4),
-            if (services.auth.signedIn)
-              TextButton.icon(
-                onPressed: () => pro.refresh(),
-                icon: const Icon(Icons.refresh),
-                label: Text(l.proCheckAgain),
-              ),
-          ]);
+          );
+          return LayoutBuilder(
+            builder: (context, box) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: box.maxHeight * 0.4),
+                  child: SingleChildScrollView(child: status),
+                ),
+                Expanded(
+                  child: isPlayBuild
+                      ? Padding(
+                          padding: const EdgeInsets.all(SdbSpacing.s6),
+                          child: Text(l.proPlaySoon, style: TextStyle(color: p.textMuted)),
+                        )
+                      : ProPurchaseSheet(
+                          key: const Key('pro-purchase'),
+                          benefits: soundDbProBenefits,
+                          price: proPriceVnd,
+                          onOpenPaymentPolicy: () => open(TsuMindEndpoints.paymentPolicy),
+                          onOpenTerms: () => open(TsuMindEndpoints.terms),
+                          onPurchase: () => launchUrl(proBuyUrl, mode: LaunchMode.externalApplication),
+                        ),
+                ),
+              ],
+            ),
+          );
         },
       ),
     );

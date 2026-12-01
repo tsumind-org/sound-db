@@ -1,80 +1,66 @@
-// PRO1/PRO2 (PRODUCT_POLICY 7): điều khoản nguyên văn, bản miễn phí không gửi dữ liệu đo lên mạng, 402 dừng đẩy.
-import 'dart:convert';
+// PRO3 + SYN1 (ADR-0009, PRODUCT_POLICY 3.7, 7): màn mua TsuMIND Pro tự nguyện, quyền lợi chỉ cái đang chạy thật,
+// ô xác nhận không chọn sẵn, và app không còn đường gửi dữ liệu đo lên mạng.
 import 'dart:io';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
+import 'package:sound_db/app.dart';
+import 'package:sound_db/app_scope.dart';
 import 'package:sound_db/data/database.dart';
-import 'package:sound_db/data/models.dart';
+import 'package:sound_db/l10n/app_localizations.dart';
 import 'package:sound_db/pro/pro_page.dart';
 import 'package:sound_db/pro/pro_service.dart';
+import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
 import 'package:sound_db/sync/auth_service.dart';
-import 'package:sound_db/sync/sync_service.dart';
+import 'package:sound_db/theme/app_theme.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:tsumind_ui/tsumind_ui.dart' show legacyProNoticeKey, legacySignInReminderKeys;
+import 'package:tsumind_ui/tsumind_ui.dart';
 
-/// Tài khoản giả đã đăng nhập: ghi lại mọi yêu cầu, trả phản hồi theo [reply].
-class _FakeAuth extends AuthService {
-  _FakeAuth(super.settings);
-  final calls = <String>[];
-  int pushStatus = 200;
-
-  @override
-  bool get signedIn => true;
-
-  @override
-  Future<http.Response> authorized(String method, String path, {Object? body, Map<String, String>? headers}) async {
-    calls.add('$method ${path.split('?').first}');
-    if (path.startsWith('/api/v1/sync/push')) {
-      if (pushStatus != 200) return http.Response.bytes(utf8.encode(jsonEncode({'error': 'pro_required', 'message': 'Cần Pro'})), pushStatus);
-      final changes = ((body as Map)['changes'] as List).cast<Map<String, Object?>>();
-      return http.Response(
-          jsonEncode({'results': [for (final c in changes) {'kind': c['kind'], 'id': c['id'], 'status': 'applied', 'rev': 1}]}), 200);
-    }
-    return http.Response(jsonEncode({'changes': [], 'cursor': 0, 'has_more': false}), 200);
-  }
-}
-
-class _FakePro extends ProService {
-  _FakePro(super.store, super.auth, super.settings, {required this.pro});
-  bool pro;
-  @override
-  bool get isPro => pro;
-}
-
-Future<(LocalStore, Settings, _FakeAuth)> _setup() async {
+Future<AppServices> _services() async {
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
   final store = await LocalStore.openAt('${Directory.systemTemp.createTempSync('sounddb-pro').path}/db.sqlite');
   final settings = Settings(store);
   await settings.load();
-  await store.saveCalibration(CalibrationProfile(id: 'c1', name: 'Máy hiệu chuẩn', offsetDb: 118.2, method: 'manual', updatedAt: DateTime.now()));
-  return (store, settings, _FakeAuth(settings));
+  final auth = AuthService(settings);
+  return AppServices(
+    store: store,
+    settings: settings,
+    measurement: MeasurementController(settings),
+    auth: auth,
+    pro: ProService(store, auth, settings),
+    deviceModel: 'Máy thử',
+  );
 }
 
-/// Lấy câu nguyên văn trong `.standards/docs/PRODUCT_POLICY.md` mục 7.5.
-String _policyTerms(String lang) {
-  final text = File('../../.standards/docs/PRODUCT_POLICY.md').readAsStringSync();
-  final m = RegExp(lang == 'vi' ? r'nguyên văn \(vi\): "([^"]+)"' : r'- \(en\): "([^"]+)"').firstMatch(text)!;
-  return m.group(1)!.replaceAll(RegExp(r'\s*\n\s*'), ' ');
-}
+Widget _app(AppServices s, {Locale locale = const Locale('vi')}) => AppScope(
+  services: s,
+  child: MaterialApp(
+    theme: buildTheme(Brightness.light),
+    locale: locale,
+    supportedLocales: AppLocalizations.supportedLocales,
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    home: const ProPage(),
+  ),
+);
 
 void main() {
   test('khởi động xoá khoá cục bộ của thông báo Pro 7.3 + nhắc đăng nhập LG3 (AUTH 14.4.2 điểm 6)', () async {
-    final (store, settings, auth) = await _setup();
+    final s = await _services();
     for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
-      await store.setValue(k, '1');
+      await s.store.setValue(k, '1');
     }
-    await ProService(store, auth, settings).load();
+    await s.pro.load();
     for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
-      expect(await store.getValue(k), isNull, reason: k);
+      expect(await s.store.getValue(k), isNull, reason: k);
     }
-  });
-
-  test('điều khoản Pro đúng NGUYÊN VĂN PRODUCT_POLICY 7.5 (vi + en)', () {
-    expect(proTerms('{giá}'), _policyTerms('vi'));
-    expect(proTerms('{price}', english: true), _policyTerms('en'));
   });
 
   test('trang Pro/Ủng hộ ngoài cửa hàng dẫn đúng hợp đồng 7.4', () {
@@ -83,34 +69,79 @@ void main() {
     expect(isPlayBuild, isFalse);
   });
 
-  test('bản miễn phí: KHÔNG đẩy dữ liệu đo lên máy chủ (N2), vẫn kéo được', () async {
-    final (store, settings, auth) = await _setup();
-    final pro = _FakePro(store, auth, settings, pro: false);
-    final sync = SyncService(store, auth, settings, pro);
-    expect(await sync.syncNow(), isTrue);
-    expect(auth.calls, ['GET /api/v1/sync/pull']);
-    expect(sync.statusText, contains('TsuDEV Pro'));
-    expect(await store.dirtyRecords(limit: 10), hasLength(1));
+  test('quyền lợi Pro chỉ cái đang chạy thật: Q1 huy hiệu (Q2 chờ Phase S5)', () {
+    expect(soundDbProBenefits, {ProBenefit.badge});
   });
 
-  test('có Pro: đẩy rồi kéo', () async {
-    final (store, settings, auth) = await _setup();
-    final sync = SyncService(store, auth, settings, _FakePro(store, auth, settings, pro: true));
-    expect(await sync.syncNow(), isTrue);
-    expect(auth.calls, ['POST /api/v1/sync/push', 'GET /api/v1/sync/pull']);
-    expect(await store.dirtyRecords(limit: 10), isEmpty);
+  for (final (locale, strings) in [
+    (const Locale('vi'), ProPurchaseStrings.vi),
+    (const Locale('en'), ProPurchaseStrings.en),
+  ]) {
+    testWidgets('màn mua ${locale.languageCode}: câu định vị → quyền lợi → điều khoản → ô xác nhận không chọn sẵn', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.5;
+      addTearDown(tester.view.reset);
+      final s = (await tester.runAsync(_services))!;
+      await tester.pumpWidget(_app(s, locale: locale));
+      await tester.pumpAndSettle();
+
+      expect(find.text(strings.positioning), findsOneWidget);
+      expect(find.byKey(const ValueKey('tsu-pro-benefit-badge')), findsOneWidget);
+      expect(find.byKey(const ValueKey('tsu-pro-benefit-proTheme')), findsNothing);
+      expect(find.text(strings.termsFor(proPriceVnd)), findsOneWidget);
+      // Thứ tự bắt buộc 3.7.3: định vị trên điều khoản, điều khoản trên ô xác nhận, ô xác nhận trên nút mua.
+      final y = [
+        find.byKey(const ValueKey('tsu-pro-positioning')),
+        find.byKey(const ValueKey('tsu-pro-terms')),
+        find.byKey(const ValueKey('tsu-pro-confirm')),
+        find.byKey(const ValueKey('tsu-pro-buy')),
+      ].map((f) => tester.getTopLeft(f).dy).toList();
+      expect(y, orderedEquals([...y]..sort()));
+
+      final buy = find.byKey(const ValueKey('tsu-pro-buy'));
+      expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('tsu-pro-confirm'))).value, isFalse);
+      expect(tester.widget<FilledButton>(buy).onPressed, isNull, reason: 'nút mua vô hiệu tới khi đánh dấu');
+      await tester.ensureVisible(find.byKey(const ValueKey('tsu-pro-confirm')));
+      await tester.tap(find.byKey(const ValueKey('tsu-pro-confirm')));
+      await tester.pump();
+      expect(tester.widget<FilledButton>(buy).onPressed, isNotNull);
+      // Ủng hộ là lựa chọn riêng, có mặt nhưng không thay nút mua.
+      expect(find.byKey(const Key('pro-donate')), findsOneWidget);
+    });
+  }
+
+  testWidgets('3.8: mở app 5 lần, chưa đăng nhập, chưa Pro ⇒ 0 lời mời Pro/đăng nhập tự hiện', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final s = (await tester.runAsync(_services))!;
+    for (var i = 0; i < 5; i++) {
+      await tester.pumpWidget(SoundDbApp(key: ValueKey(i), services: s));
+      // SQLite ffi chạy trên luồng thật: chờ ngoài fake async để lượt xét nhắc (7.6) chạy hết rồi mới kiểm.
+      for (var k = 0; k < 3; k++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byType(Dialog), findsNothing, reason: 'lần mở ${i + 1}');
+      expect(find.byType(BottomSheet), findsNothing, reason: 'lần mở ${i + 1}');
+      expect(find.byType(SnackBar), findsNothing, reason: 'lần mở ${i + 1}');
+      expect(find.byType(ProPurchaseSheet), findsNothing, reason: 'lần mở ${i + 1}');
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    s.measurement.dispose();
   });
 
-  test('máy chủ trả 402 pro_required ⇒ dừng đẩy, không thử lại, dữ liệu giữ trên thiết bị', () async {
-    final (store, settings, auth) = await _setup();
-    auth.pushStatus = 402;
-    final pro = _FakePro(store, auth, settings, pro: true);
-    final sync = SyncService(store, auth, settings, pro);
-    await sync.syncNow();
-    expect(pro.serverSaysProRequired, isTrue);
-    expect(await store.dirtyRecords(limit: 10), hasLength(1));
-    auth.calls.clear();
-    await sync.syncNow();
-    expect(auth.calls, ['GET /api/v1/sync/pull']);
+  test('app không còn đường gửi dữ liệu đo lên mạng (N2, ADR-0009)', () {
+    final offenders = <String>[];
+    for (final f in Directory(
+      'lib',
+    ).listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))) {
+      final text = f.readAsStringSync();
+      if (RegExp(r"/api/v1/(sync|sessions)|SyncService|dirtyRecords").hasMatch(text)) offenders.add(f.path);
+    }
+    expect(offenders, isEmpty);
   });
 }

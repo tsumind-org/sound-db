@@ -15,7 +15,7 @@
 
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
-  Link. S1 (app, PR #78) + S2/S3 (máy chủ + web) xong mã. **Migration 0004 xoá bảng `records` trên D1 production
+  Link. S1 (app, PR #78 đã merge) + S2/S3 (PR #79) (máy chủ + web) xong mã. **Migration 0004 xoá bảng `records` trên D1 production
   chạy ở lượt Deploy sau khi 👤 duyệt Environment `production`** (đó là bước xác nhận xoá dữ liệu thử). Kế tiếp: S4 `.tsubak`.
 - [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
   `wrangler tail` không có `entitlements_unavailable`. (Khoá RP đã đăng ký - đo 20/11, phiếu PRO2 mục 5.) Đo 20/11 23:15:
@@ -64,8 +64,10 @@
   trang Bảo mật theo 7.7 + Luật 91/2025; `check-dist` thêm cổng chặn chữ đồng bộ đám mây/phi lợi nhuận/BCT. README,
   ARCHITECTURE, THREAT_MODEL, SECURITY, AGENTS.md B.4/B.5 cập nhật.
 
+- 01/12/2026 - phiên sound-db: **Phase S1** - app gỡ `SyncService` + chuỗi đồng bộ, màn TsuMIND Pro dùng
+  `ProPurchaseSheet` (chỉ Q1), test 3.8 + N2. analyze sạch, test 81/81.
 - 01/12/2026 - phiên sound-db: **Phase S0** - gộp PRO3 + SYN1 theo quyết định chủ dự án (Pro tự nguyện, chỉ Q1/Q2;
-  dữ liệu chỉ ở thiết bị). ADR-0009 thay 0004/0005/0006; `docs/PLAN.md` S0-S7.
+  dữ liệu chỉ ở thiết bị). ADR-0009 thay 0004/0005/0006; `docs/PLAN.md` S0-S7. PR #77 tự merge theo ADR-0002.
 
 - 01/12/2026 - phiên sound-db: **UIF2** - `tsudev_ui` 0.4.0 ⇒ `tsumind_ui` 0.12.0; bỏ ProNotice (7.3) + màn chọn lối
   vào; Cài đặt › Tài khoản dùng `TsuAccountTile` + Quét để đăng nhập; `removeLegacyLocalKeys` lúc khởi động (LG4 phần

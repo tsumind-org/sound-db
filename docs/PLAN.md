@@ -19,17 +19,20 @@ Nghiệm thu: PR tài liệu merge, CI xanh.
 
 ## Phase S1 - App: gỡ đồng bộ đám mây + màn mua Pro mới
 
-- [ ] Gỡ `SyncService` (`lib/sync/sync_service.dart`), cài đặt `autoSync`, mục/nút "Đồng bộ ngay" và chuỗi `sync*` ở
+- [x] Gỡ `SyncService` (`lib/sync/sync_service.dart`), cài đặt `autoSync`, mục/nút "Đồng bộ ngay" và chuỗi `sync*` ở
   `app_{vi,en}.arb`; gỡ đánh dấu `dirty`/con trỏ `sync.cursor` khỏi luồng ghi (giữ cột CSDL nếu bỏ cần migration cục
   bộ - xét lúc làm, không mất dữ liệu đo).
-- [ ] `AuthService` giữ: đăng nhập chỉ để định danh + huy hiệu (7.7). Kiểm không lệnh nào gửi bản ghi đo/hiệu chuẩn.
-- [ ] Màn Pro: dùng `ProPurchaseSheet` (`tsumind_ui` 0.12.0) với `benefits: {ProBenefit.badge}`; giá `490.000 ₫`;
+- [x] `AuthService` giữ: đăng nhập chỉ để định danh + huy hiệu (7.7). Kiểm không lệnh nào gửi bản ghi đo/hiệu chuẩn.
+- [x] Màn Pro: dùng `ProPurchaseSheet` (`tsumind_ui` 0.12.0) với `benefits: {ProBenefit.badge}`; giá `490.000 ₫`;
   liên kết `TsuMindEndpoints.paymentPolicy`/`terms`; mua ⇒ `proBuyUrl`; bản Play ⇒ không dẫn ra web. Giữ trạng thái
   Pro/hạn + nút Ủng hộ. Bỏ `proTerms` tự viết (điều khoản cũ nói đồng bộ đám mây).
-- [ ] Lối vào Pro chỉ ở Cài đặt › Tài khoản, Giới thiệu, hộp thoại 7.6 (rà `_openPro`, không chỗ nào khác).
-- [ ] Chữ trong app: bỏ mọi "đồng bộ/sao lưu đám mây"; tên gói "TsuMIND Pro" trên màn Pro (khớp màn mua dùng chung).
-- [ ] Test: màn mua (câu định vị, ô xác nhận không chọn sẵn, nút vô hiệu tới khi đánh dấu), không còn `SyncService`,
+- [x] Lối vào Pro chỉ ở Cài đặt › Tài khoản, Giới thiệu, hộp thoại 7.6 (rà `_openPro`, không chỗ nào khác).
+- [x] Chữ trong app: bỏ mọi "đồng bộ/sao lưu đám mây"; tên gói "TsuMIND Pro" trên màn Pro (khớp màn mua dùng chung).
+- [x] Test: màn mua (câu định vị, ô xác nhận không chọn sẵn, nút vô hiệu tới khi đánh dấu), không còn `SyncService`,
   3.8 (5 lần mở, chưa đăng nhập/chưa Pro ⇒ 0 lời mời). `flutter analyze --fatal-infos`, `flutter test`.
+
+Kết quả 01/12: `dirty`/cột CSDL giữ nguyên (không migration cục bộ), `applyRemote` giữ cho nhập `.tsubak`/Tsu Link;
+màn Pro không lồng cuộn (trạng thái ≤ 40 % + `ProPurchaseSheet`). analyze sạch, test 81/81.
 
 Nghiệm thu: analyze sạch, test xanh, grep `lib/` không còn `sync/push|sync/pull|SyncService`.
 

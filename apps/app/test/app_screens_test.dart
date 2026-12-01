@@ -13,7 +13,6 @@ import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
 import 'package:sound_db/sync/auth_service.dart';
-import 'package:sound_db/sync/sync_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Float32List tone(double hz, double amp, int n, {double fs = 48000}) =>
@@ -28,13 +27,11 @@ Future<AppServices> services() async {
   await settings.load();
   final auth = AuthService(settings);
   final pro = ProService(store, auth, settings);
-  final sync = SyncService(store, auth, settings, pro);
   return AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
     auth: auth,
-    sync: sync,
     pro: pro,
     deviceModel: 'Máy thử',
   );

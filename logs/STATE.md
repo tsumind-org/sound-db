@@ -17,7 +17,6 @@
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
   Link. ĐÃ PHÁT HÀNH 26.12.0101 (S1 #78, S2/S3 #79, S5 #80, #83); production chạy migration 0004 (01/12 11:32 UTC).
   Còn: S4 `.tsubak` + S6 Tsu Link CHỜ tsulink (phiếu TB1); S7 đo proxy trên máy thật (0 byte dữ liệu đo ra internet).
-- [ ] 👤 XK4: xoay `SESSION_SECRET` production (lệnh ở phiếu XK4 mục 4 - bộ phân loại quyền chặn agent chạy). Dev đã xoay.
 - [ ] MH1 mã hoá bí mật lúc lưu trữ: làm SAU bản 26.12.0101 theo mẫu tsufiles #165/#167; tách `upload.jks` khỏi thư mục
   `sound-db-upload.env`; mã hoá `age` chờ 👤 cài age. KHÔNG xoay khoá ký. Kiểm kê 01/12: 4 tệp đều 600/KEY=VALUE|json.
 - [ ] DL1 (mức CAO, ràng buộc): KHÔNG đổi `CompanyName` Windows (`TsuDEV`), `APPLICATION_ID` Linux `com.tsudev.sounddb`,
@@ -62,6 +61,9 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - phiên sound-db: **XK4 ĐÓNG** - dev sinh lại `.dev.vars`; production chủ dự án chạy `wrangler secret put
+  SESSION_SECRET` (01/12), kiểm `/api/v1/auth/status` 200. Phiếu nằm ngoài git (`.gitignore` mẫu `*secret*`).
 
 - 01/12/2026 - phiên sound-db: **Phát hành 26.12.0101** (chủ dự án uỷ quyền duyệt): Release run 46636150928 - 13 tệp +
   `.intoto.jsonl`; Deploy 46446601874 (lượt cũ trong hàng đợi) rồi 46636041289 áp 0004 ✅, version 0e31d6b1. Kiểm

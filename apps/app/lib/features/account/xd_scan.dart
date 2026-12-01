@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import '../../l10n/l10n.dart';
 import '../../services/system_settings.dart';

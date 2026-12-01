@@ -3,7 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import '../data/database.dart';
 import '../services/settings.dart';
@@ -17,10 +17,11 @@ const sounddbClientId = 'sounddb';
 const storeChannel = String.fromEnvironment('SOUNDDB_STORE', defaultValue: 'direct');
 bool get isPlayBuild => storeChannel == 'play';
 
-Uri get proBuyUrl => proWebUrl(sounddbClientId);
-Uri get donateUrl => Uri.https('tsudev.com', '/ung-ho', {'app': sounddbClientId});
+/// Trang Pro / Ủng hộ trên cổng (tên miền gom ở `TsuMindEndpoints`; `proWebUrl` của thư viện đã gỡ ở 0.9.0).
+Uri get proBuyUrl => Uri.https(TsuMindEndpoints.domain, '/pro', {'app': sounddbClientId});
+Uri get donateUrl => Uri.https(TsuMindEndpoints.domain, '/ung-ho', {'app': sounddbClientId});
 
-/// Nối kho `kv` của SQLite cục bộ vào giao diện lưu trữ của `tsudev_ui`.
+/// Nối kho `kv` của SQLite cục bộ vào giao diện lưu trữ của `tsumind_ui`.
 class LocalKeyValueStore implements TsuKeyValueStore {
   LocalKeyValueStore(this._store);
   final LocalStore _store;
@@ -69,9 +70,6 @@ class ProService extends ChangeNotifier {
   /// Nhắc gia hạn 7 ngày cuối / báo hết kỳ (7.6) - MỘT controller cho cả tiến trình (nối vòng đời app).
   late final ProRenewalController renewal = ProRenewalController(store: kv);
 
-  /// Thông báo "nhiều thiết bị chưa có Pro" (7.3), chu kỳ 30 ngày.
-  late final ProNoticeController notice = ProNoticeController(store: kv);
-
   Future<EntitlementState>? _refreshing;
 
   /// Lượt làm mới đang chạy (hoặc trạng thái hiện tại) - để màn chính chờ trước khi quyết định nhắc.
@@ -97,8 +95,10 @@ class ProService extends ChangeNotifier {
     return jws;
   }
 
-  /// Đọc đệm lúc mở app (không gọi mạng).
+  /// Đọc đệm lúc mở app (không gọi mạng). Mỗi lần khởi động xoá khoá cục bộ của thông báo Pro 7.3 (đã bỏ) và nhắc
+  /// đăng nhập LG3 (`tsu.signin_reminder.*`, AUTH_AND_ACCOUNT 14.4.2 điểm 6) - vô hại khi gọi lại.
   Future<void> load() async {
+    await removeLegacyLocalKeys(kv);
     state = await repo.current();
     notifyListeners();
   }

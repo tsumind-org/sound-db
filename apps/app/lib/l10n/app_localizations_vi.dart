@@ -251,13 +251,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get signInButton => 'Đăng nhập tài khoản TsuDEV';
-
-  @override
-  String get signInHint =>
-      'Mở trình duyệt hệ thống tới tsudev.com (Google, GitHub hoặc tài khoản TsuDEV). Đăng nhập để dùng gói TsuDEV Pro (đồng bộ và sao lưu đám mây) và huy hiệu; bản miễn phí không cần đăng nhập.';
-
-  @override
   String get syncNow => 'Đồng bộ ngay';
 
   @override
@@ -760,19 +753,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get openSettings => 'Mở cài đặt';
 
   @override
-  String get signInWelcome => 'Chào mừng tới Sound Db';
-
-  @override
-  String get signInTagline =>
-      'Đăng nhập để đồng bộ giữa các thiết bị (TsuDEV Pro) và nhận huy hiệu. Mọi chức năng đo vẫn dùng được khi không đăng nhập.';
-
-  @override
-  String get signInWithTsudev => 'Tiếp tục với tài khoản TsuDEV';
-
-  @override
-  String get signInGuest => 'Dùng tiếp không đăng nhập';
-
-  @override
   String get xdScanTitle => 'Quét để đăng nhập';
 
   @override
@@ -780,19 +760,19 @@ class AppLocalizationsVi extends AppLocalizations {
       'Trên máy tính đã đăng nhập, mở tsudev.com ⇒ Tài khoản ⇒ Đăng nhập trên điện thoại.';
 
   @override
-  String get xdNotTsudev => 'Mã QR này không phải của tsudev.';
+  String get xdNotTsudev => 'Mã QR này không phải của TsuMIND.';
 
   @override
   String get xdApproveElsewhere =>
-      'Mã này để cho phép một thiết bị mới. Hãy quét bằng app tsudev đã đăng nhập.';
+      'Mã này để cho phép một thiết bị mới. Hãy quét bằng app TsuMIND đã đăng nhập.';
 
   @override
   String get xdCameraDenied =>
-      'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể đăng nhập bằng nút \"Tiếp tục với tài khoản TsuDEV\".';
+      'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".';
 
   @override
   String get xdCameraError =>
-      'Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Tiếp tục với tài khoản TsuDEV\".';
+      'Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".';
 
   @override
   String get xdContinueTitle => 'Xác nhận trên trang vừa mở';

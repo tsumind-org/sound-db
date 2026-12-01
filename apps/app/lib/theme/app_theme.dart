@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'tokens.g.dart';
 
@@ -119,7 +119,7 @@ ThemeData buildTheme(Brightness brightness) {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SdbRadius.control)),
       ),
     ),
-    // UI1 + DESIGN_SYSTEM mục 1: theme dùng chung của tsudev_ui (TsuNavColors ném lỗi khi biểu tượng/nền < 3:1);
+    // UI1 + DESIGN_SYSTEM mục 1: theme dùng chung của tsumind_ui (TsuNavColors ném lỗi khi biểu tượng/nền < 3:1);
     // test/icon_contrast_test.dart đo lại tại IconTheme thật, Sáng/Tối.
     navigationBarTheme: tsuNavigationBarTheme(nav),
     navigationRailTheme: tsuNavigationRailTheme(nav),

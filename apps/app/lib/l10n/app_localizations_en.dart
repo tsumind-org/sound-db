@@ -252,13 +252,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get signInButton => 'Sign in with TsuDEV account';
-
-  @override
-  String get signInHint =>
-      'Opens the system browser at tsudev.com (Google, GitHub or TsuDEV account). Sign in to use the TsuDEV Pro plan (cloud sync and backup) and badges; the free version needs no sign-in.';
-
-  @override
   String get syncNow => 'Sync now';
 
   @override
@@ -770,19 +763,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openSettings => 'Open settings';
 
   @override
-  String get signInWelcome => 'Welcome to Sound Db';
-
-  @override
-  String get signInTagline =>
-      'Sign in to sync across devices (TsuDEV Pro) and get badges. Every measuring feature works without signing in.';
-
-  @override
-  String get signInWithTsudev => 'Continue with TsuDEV account';
-
-  @override
-  String get signInGuest => 'Continue without signing in';
-
-  @override
   String get xdScanTitle => 'Scan to sign in';
 
   @override
@@ -790,19 +770,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'On a computer that is signed in, open tsudev.com ⇒ Account ⇒ Sign in on phone.';
 
   @override
-  String get xdNotTsudev => 'This QR code is not from tsudev.';
+  String get xdNotTsudev => 'This QR code is not from TsuMIND.';
 
   @override
   String get xdApproveElsewhere =>
-      'This code is for approving a new device. Scan it with a tsudev app that is signed in.';
+      'This code is for approving a new device. Scan it with a TsuMIND app that is signed in.';
 
   @override
   String get xdCameraDenied =>
-      'Sound Db needs camera access to scan the code. You can still sign in with \"Continue with TsuDEV account\".';
+      'Sound Db needs camera access to scan the code. You can still sign in with \"Sign in with browser\".';
 
   @override
   String get xdCameraError =>
-      'Could not open the camera. You can still sign in with \"Continue with TsuDEV account\".';
+      'Could not open the camera. You can still sign in with \"Sign in with browser\".';
 
   @override
   String get xdContinueTitle => 'Confirm on the page that just opened';

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_scope.dart';
@@ -10,7 +10,7 @@ import '../../sync/api_config.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/common.dart';
-import '../account/sign_in_page.dart';
+import '../account/account_actions.dart';
 import 'calibration.dart';
 
 const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.11.2501');
@@ -156,26 +156,29 @@ class _AccountSection extends StatelessWidget {
     final p = context.palette;
     final l = context.l10n;
     if (!auth.signedIn) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: SdbSpacing.s4),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.guestMode, style: TextStyle(color: p.textSecondary)),
-          const SizedBox(height: SdbSpacing.s3),
-          FilledButton.icon(
-            // Màn đăng nhập thống nhất (AUTH_AND_ACCOUNT 13.2) + Quét để đăng nhập (CROSS_DEVICE_LOGIN Đ1).
-            onPressed: auth.busy
-                ? null
-                : () => Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => const SignInPage())),
-            icon: const Icon(Icons.login),
-            label: Text(l.signInButton),
+      // Mục Tài khoản THỤ ĐỘNG (AUTH_AND_ACCOUNT 2.1 + 14.4, phiếu LG4): không màn chọn lối vào, không tự hiện.
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        TsuAccountTile(
+          state: TsuAccountState.signedOut,
+          locale: Localizations.localeOf(context),
+          onSignIn: () => AccountActions.signIn(context),
+          onOpenAccountPage: () =>
+              launchUrl(Uri.parse('${TsuMindEndpoints.origin}/tai-khoan'), mode: LaunchMode.externalApplication),
+          onOpenWhy: () => launchUrl(TsuAccountStrings.whyUrl, mode: LaunchMode.externalApplication),
+        ),
+        if (AccountActions.scanSupported)
+          ListTile(
+            // Quét để đăng nhập (CROSS_DEVICE_LOGIN Đ1) - chức năng tự bản chất cần tài khoản, chỉ mở khi bấm.
+            leading: const Icon(Icons.qr_code_scanner),
+            title: Text(l.xdScanTitle),
+            onTap: auth.busy ? null : () => AccountActions.scanToSignIn(context),
           ),
-          const SizedBox(height: SdbSpacing.s2),
-          Text(l.signInHint,
-              style: TextStyle(color: p.textMuted, fontSize: 12)),
-          const SizedBox(height: SdbSpacing.s2),
-          const _ProTile(),
-        ]),
-      );
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: SdbSpacing.s4),
+          child: Text(l.guestMode, style: TextStyle(color: p.textMuted, fontSize: 12)),
+        ),
+        const _ProTile(),
+      ]);
     }
     final user = auth.user!;
     return Column(children: [

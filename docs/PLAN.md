@@ -42,7 +42,7 @@ Nghiệm thu: analyze sạch, test xanh, grep `lib/` không còn `sync/push|sync
 - [x] Giữ: `/api/v1/auth/*`, `/api/v1/me` (người dùng + huy hiệu), thiết bị (90 ngày), nhật ký an ninh, `DELETE /api/v1/me`.
 - [x] Migration mới `0004_*`: DROP bảng bản ghi + chỉ mục tìm kiếm (0001-0003 giữ nguyên).
 - [x] Test vitest-pool-workers: route đã bỏ trả 404; xoá tài khoản xoá sạch; không route nào nhận dữ liệu đo.
-- [ ] 👤 Xác nhận rồi mới áp migration lên D1 production (dữ liệu thử nghiệm của chủ dự án).
+- [x] 👤 Xác nhận rồi mới áp migration lên D1 production (dữ liệu thử nghiệm của chủ dự án) - chủ dự án uỷ quyền, áp 01/12/2026 (Deploy 46636041289).
 
 Nghiệm thu: `npm test` xanh, `wrangler d1 migrations list` production sạch sau khi 👤 duyệt.
 

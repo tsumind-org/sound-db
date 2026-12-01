@@ -72,7 +72,7 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 25 MB ⇒ bật `jniLibs.useLegacyPackaging = true` (nén; đánh đổi: giải nén lúc cài). Đo bằng đóng gói lại APK
 26.12.0101 + `.so` tsulink arm64, nén thư viện: 13,0 MB (dựng gradle tại máy bị OOM - WSL 7,8 GB; cổng thật ở release.yml). Test: `backup_test.dart` (bản giả),
 `backup_dialog_test.dart`, `tsubak_native_test.dart` (thư viện thật + vector `tsubak-vectors-v1.json`, CI chạy sau
-`flutter build linux`). **CHẶN (phiếu tsulink TB2)**: cargokit không đóng gói `libtsulink_dart` vào app (tên gói Rust
+`flutter build linux`). **Từng chặn (phiếu tsulink TB2, ĐÃ SỬA ở `f245a3b`)**: cargokit không đóng gói `libtsulink_dart` vào app (tên gói Rust
 `tsulink-dart` có gạch ngang ⇒ tìm `libtsulink-dart.*`) - CI #88 đỏ Linux + iOS; sửa (đổi `package.name` thành
 `tsulink_dart`) đã kiểm chứng tại máy, chờ repo tsulink sửa + gắn thẻ. Còn: đổi ghim tsulink từ commit sang thẻ `v0.7.0` khi chủ dự án duyệt phát hành tsulink (PR #13 đã merge, đang ghim `f245a3b` - main sau TB2).
 

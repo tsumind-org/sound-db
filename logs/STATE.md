@@ -65,8 +65,10 @@
 - 01/12/2026 - phiên sound-db-77: **S4 `.tsubak`** (nhánh `feat/s4-tsubak`) - Cài đặt › Sao lưu và chuyển máy: xuất/nhập
   Lịch sử + hiệu chuẩn qua tsulink (ghim `91fa03e`, CHỜ thẻ `v0.7.0` để đổi ghim); mã hoá mặc định bật; nhập gộp "ghi sau
   thắng" một giao dịch. Android nén thư viện gốc (APK arm64 ước 13,0 MB). Test: 110 đạt + 4 test thư viện thật (CI).
-  PR nháp #88 CHẶN bởi phiếu tsulink TB2 (cargokit không chép `libtsulink_dart` vào app; sửa đã kiểm chứng, chờ tsulink
-  sửa + thẻ) ⇒ đổi ghim tsulink, CI xanh, bỏ draft, merge.
+  PR nháp #88: TB2 đã sửa (tsulink #17, `f245a3b`), CI xanh hết (Linux + iOS/macOS + 4 test thư viện thật) TRỪ
+  GitGuardian (8 cảnh báo cũ ở commit `441d09d` - chuỗi giả trong test, đã thay ở commit sau). Còn: 👤 tạo thẻ tsulink
+  `v0.7.0` → đổi ghim `pubspec.yaml` sang `ref: v0.7.0`, CI xanh, bỏ draft, merge, đánh `[x]` S4; 👤 chọn xử lý
+  GitGuardian (đánh dấu dương tính giả, HOẶC cho phép squash + force-push nhánh).
 
 - 01/12/2026 - phiên sound-db: **MH1** - cài age 1.2.1 + minisign 0.12 (`~/.local/bin`, gói apt đã kiểm SHA-256); mật
   khẩu keystore chuyển sang `~/.config/tsumind/sound-db-upload.env`, ký thử trước/sau đạt (chứng chỉ `FE:18:…:62:CE`,

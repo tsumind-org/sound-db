@@ -153,7 +153,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTitle => 'Cài đặt';
 
   @override
-  String get sectionAccount => 'Tài khoản và đồng bộ';
+  String get sectionAccount => 'Tài khoản';
 
   @override
   String get sectionCalibration => 'Hiệu chuẩn';
@@ -206,14 +206,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get offlineModeHint =>
-      'Chặn mọi kết nối ra ngoài, kể cả đăng nhập và đồng bộ. Đo lường vẫn chạy đủ.';
+      'Chặn mọi kết nối ra ngoài, kể cả đăng nhập và kiểm tra gói Pro. Đo lường vẫn chạy đủ.';
 
   @override
   String get audioNeverLeaves => 'Âm thanh không bao giờ rời thiết bị';
 
   @override
   String get audioNeverLeavesHint =>
-      'Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Bản miễn phí không gửi dữ liệu đo lên internet; khi đồng bộ (TsuDEV Pro), chỉ các con số đo được gửi đi.';
+      'Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.';
 
   @override
   String get sectionAbout => 'Giới thiệu';
@@ -228,18 +228,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String proUntil(String date) {
-    return 'TsuDEV Pro tới $date';
+    return 'TsuMIND Pro tới $date';
   }
 
   @override
   String get freePlan => 'Bản miễn phí';
 
   @override
-  String get proTileOn => 'Đồng bộ và sao lưu đám mây đang bật.';
+  String get proTileOn =>
+      'Huy hiệu Pro đang hiện cạnh tên tài khoản. Cảm ơn bạn đã ủng hộ tác giả.';
 
   @override
   String get proTileOff =>
-      'Dữ liệu chỉ lưu trên thiết bị. Xem gói TsuDEV Pro để đồng bộ giữa các thiết bị, hoặc ủng hộ TsuDEV.';
+      'Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.';
 
   @override
   String get guestMode =>
@@ -251,13 +252,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get syncNow => 'Đồng bộ ngay';
-
-  @override
-  String get autoSync => 'Tự đồng bộ khi mở app và sau khi lưu';
-
-  @override
-  String get manageOnWeb => 'Quản lý thiết bị và dữ liệu trên web';
+  String get manageOnWeb => 'Quản lý tài khoản và thiết bị trên web';
 
   @override
   String get signOut => 'Đăng xuất';
@@ -267,13 +262,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get signOutWipeHint =>
-      'Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này. Bản sao đã đồng bộ (nếu có) vẫn còn trên tài khoản.';
+      'Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này.';
 
   @override
   String get wipeConfirmTitle => 'Xóa dữ liệu trên máy này?';
 
   @override
-  String get wipeConfirmBody => 'Bản ghi chưa đồng bộ sẽ mất vĩnh viễn.';
+  String get wipeConfirmBody =>
+      'Lịch sử đo và hiệu chuẩn trên máy này sẽ mất vĩnh viễn.';
 
   @override
   String get delete => 'Xóa';
@@ -429,8 +425,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deleteSessionTitle => 'Xóa phiên đo?';
 
   @override
-  String get deleteSessionBody =>
-      'Phiên sẽ bị xóa trên máy này và trên mọi thiết bị đã đồng bộ.';
+  String get deleteSessionBody => 'Phiên sẽ bị xóa khỏi máy này.';
 
   @override
   String get actions => 'Thao tác';
@@ -474,9 +469,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get historyLoadFailed =>
       'Không đọc được lịch sử đo trên thiết bị này. Dữ liệu vẫn còn; bấm Tải lại hoặc cập nhật ứng dụng.';
-
-  @override
-  String get notSynced => ' · chưa đồng bộ';
 
   @override
   String get toolsTitle => 'Công cụ';
@@ -628,31 +620,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get errSignedOut => 'Chưa đăng nhập.';
 
   @override
-  String get syncRunning => 'Đang đồng bộ...';
-
-  @override
-  String get syncFreePlan =>
-      'Bản miễn phí: dữ liệu chỉ lưu trên thiết bị này. Đồng bộ lên đám mây cần TsuDEV Pro.';
-
-  @override
-  String syncError(String error) {
-    return 'Lỗi đồng bộ: $error';
-  }
-
-  @override
-  String get syncNever => 'Chưa đồng bộ lần nào';
-
-  @override
-  String syncLast(String time) {
-    return 'Đồng bộ lúc $time';
-  }
-
-  @override
-  String syncRejected(String count) {
-    return 'máy chủ từ chối $count bản ghi';
-  }
-
-  @override
   String get errMicPermission =>
       'Sound Db cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.';
 
@@ -672,12 +639,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String proActiveLine(String date) {
-    return 'TsuDEV Pro tới $date: đồng bộ và sao lưu đám mây đang bật.';
+    return 'TsuMIND Pro tới $date. Cảm ơn bạn đã ủng hộ tác giả.';
   }
 
   @override
-  String proExpiredLine(String date, String deleteDate) {
-    return 'TsuDEV Pro đã hết hạn ngày $date. Bản sao trên đám mây còn tải về được tới ngày $deleteDate.';
+  String proExpiredLine(String date) {
+    return 'TsuMIND Pro đã hết hạn ngày $date. Mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.';
   }
 
   @override
@@ -685,24 +652,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bản miễn phí: mọi chức năng đo đều mở; dữ liệu chỉ lưu trên thiết bị này, không gửi lên internet.';
 
   @override
-  String get proFeaturesTitle => 'Pro có gì';
-
-  @override
-  String get proFeatures =>
-      '• Đồng bộ lịch sử đo và hồ sơ hiệu chuẩn giữa các thiết bị cùng tài khoản.\n• Sao lưu lên đám mây, xem và tải về trên web (sound.tsudev.com).\n• Huy hiệu Pro cạnh tên tài khoản. Một gói dùng chung cho mọi sản phẩm TsuDEV.';
-
-  @override
   String get proPlaySoon =>
-      'Mua TsuDEV Pro trong Google Play sẽ có ở bản cập nhật tới.';
+      'Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.';
 
   @override
-  String get proRenewWeb => 'Gia hạn trên tsudev.com';
-
-  @override
-  String get proBuyWeb => 'Mua TsuDEV Pro trên tsudev.com';
-
-  @override
-  String get supportTsudev => 'Ủng hộ TsuDEV';
+  String get supportTsudev => 'Ủng hộ tác giả';
 
   @override
   String get proPayNote =>

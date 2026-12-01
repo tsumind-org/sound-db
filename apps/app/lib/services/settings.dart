@@ -29,9 +29,8 @@ class Settings extends ChangeNotifier {
   double a4Hz = 440;
   bool keepScreenOn = true;
 
-  /// AUTH_AND_ACCOUNT.md mục 14.1: chặn MỌI kết nối ra, kể cả đồng bộ.
+  /// AUTH_AND_ACCOUNT.md mục 14.1: chặn MỌI kết nối ra, kể cả đăng nhập và kiểm quyền lợi.
   bool offlineMode = false;
-  bool autoSync = true;
 
   static const double defaultOffsetDb = 120;
   static const supportedLocaleCodes = ['vi', 'en'];
@@ -61,7 +60,6 @@ class Settings extends ChangeNotifier {
     a4Hz = double.tryParse(values['a4_hz'] ?? '') ?? 440;
     keepScreenOn = values['keep_screen_on'] != 'false';
     offlineMode = values['offline_mode'] == 'true';
-    autoSync = values['auto_sync'] != 'false';
     notifyListeners();
   }
 
@@ -158,8 +156,4 @@ class Settings extends ChangeNotifier {
     return _save('offline_mode', v);
   }
 
-  Future<void> setAutoSync(bool v) {
-    autoSync = v;
-    return _save('auto_sync', v);
-  }
 }

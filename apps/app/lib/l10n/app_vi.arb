@@ -72,7 +72,7 @@
     }
   },
   "settingsTitle": "Cài đặt",
-  "sectionAccount": "Tài khoản và đồng bộ",
+  "sectionAccount": "Tài khoản",
   "sectionCalibration": "Hiệu chuẩn",
   "micCalibration": "Hiệu chuẩn micro",
   "calibratedOffset": "Đã hiệu chuẩn · offset {offset}",
@@ -102,9 +102,9 @@
   "a4Reference": "Tần số chuẩn A4",
   "sectionPrivacy": "Quyền riêng tư",
   "offlineMode": "Chế độ ngoại tuyến hoàn toàn",
-  "offlineModeHint": "Chặn mọi kết nối ra ngoài, kể cả đăng nhập và đồng bộ. Đo lường vẫn chạy đủ.",
+  "offlineModeHint": "Chặn mọi kết nối ra ngoài, kể cả đăng nhập và kiểm tra gói Pro. Đo lường vẫn chạy đủ.",
   "audioNeverLeaves": "Âm thanh không bao giờ rời thiết bị",
-  "audioNeverLeavesHint": "Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Bản miễn phí không gửi dữ liệu đo lên internet; khi đồng bộ (TsuDEV Pro), chỉ các con số đo được gửi đi.",
+  "audioNeverLeavesHint": "Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.",
   "sectionAbout": "Giới thiệu",
   "logoSemantics": "Logo Sound Db",
   "versionLine": "Phiên bản {version} · Một sản phẩm của TsuDEV",
@@ -115,7 +115,7 @@
       }
     }
   },
-  "proUntil": "TsuDEV Pro tới {date}",
+  "proUntil": "TsuMIND Pro tới {date}",
   "@proUntil": {
     "placeholders": {
       "date": {
@@ -124,8 +124,8 @@
     }
   },
   "freePlan": "Bản miễn phí",
-  "proTileOn": "Đồng bộ và sao lưu đám mây đang bật.",
-  "proTileOff": "Dữ liệu chỉ lưu trên thiết bị. Xem gói TsuDEV Pro để đồng bộ giữa các thiết bị, hoặc ủng hộ TsuDEV.",
+  "proTileOn": "Huy hiệu Pro đang hiện cạnh tên tài khoản. Cảm ơn bạn đã ủng hộ tác giả.",
+  "proTileOff": "Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.",
   "guestMode": "Bạn đang dùng ở chế độ khách - mọi chức năng đo đều mở.",
   "signInFailed": "Đăng nhập thất bại: {error}",
   "@signInFailed": {
@@ -135,14 +135,12 @@
       }
     }
   },
-  "syncNow": "Đồng bộ ngay",
-  "autoSync": "Tự đồng bộ khi mở app và sau khi lưu",
-  "manageOnWeb": "Quản lý thiết bị và dữ liệu trên web",
+  "manageOnWeb": "Quản lý tài khoản và thiết bị trên web",
   "signOut": "Đăng xuất",
   "signOutWipe": "Đăng xuất và xóa dữ liệu cục bộ",
-  "signOutWipeHint": "Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này. Bản sao đã đồng bộ (nếu có) vẫn còn trên tài khoản.",
+  "signOutWipeHint": "Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này.",
   "wipeConfirmTitle": "Xóa dữ liệu trên máy này?",
-  "wipeConfirmBody": "Bản ghi chưa đồng bộ sẽ mất vĩnh viễn.",
+  "wipeConfirmBody": "Lịch sử đo và hiệu chuẩn trên máy này sẽ mất vĩnh viễn.",
   "delete": "Xóa",
   "calMethod94": "Máy hiệu chuẩn 94 dB @ 1 kHz",
   "calMethod114": "Máy hiệu chuẩn 114 dB @ 1 kHz",
@@ -294,7 +292,7 @@
     }
   },
   "deleteSessionTitle": "Xóa phiên đo?",
-  "deleteSessionBody": "Phiên sẽ bị xóa trên máy này và trên mọi thiết bị đã đồng bộ.",
+  "deleteSessionBody": "Phiên sẽ bị xóa khỏi máy này.",
   "actions": "Thao tác",
   "exportCsv": "Xuất CSV",
   "exportJson": "Xuất JSON",
@@ -315,7 +313,6 @@
   "reload": "Tải lại",
   "historyEmpty": "Chưa có phiên đo nào. Bấm \"Lưu phiên đo\" ở màn hình Đo mức để lưu lại kết quả.",
   "historyLoadFailed": "Không đọc được lịch sử đo trên thiết bị này. Dữ liệu vẫn còn; bấm Tải lại hoặc cập nhật ứng dụng.",
-  "notSynced": " · chưa đồng bộ",
   "toolsTitle": "Công cụ",
   "tabPitch": "Tần số & cao độ",
   "tabGenerator": "Phát tín hiệu",
@@ -405,33 +402,6 @@
     }
   },
   "errSignedOut": "Chưa đăng nhập.",
-  "syncRunning": "Đang đồng bộ...",
-  "syncFreePlan": "Bản miễn phí: dữ liệu chỉ lưu trên thiết bị này. Đồng bộ lên đám mây cần TsuDEV Pro.",
-  "syncError": "Lỗi đồng bộ: {error}",
-  "@syncError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "syncNever": "Chưa đồng bộ lần nào",
-  "syncLast": "Đồng bộ lúc {time}",
-  "@syncLast": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "syncRejected": "máy chủ từ chối {count} bản ghi",
-  "@syncRejected": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
   "errMicPermission": "Sound Db cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.",
   "errPcm16": "Thiết bị không hỗ trợ thu PCM 16-bit.",
   "errMicOpen": "Không mở được micro: {error}",
@@ -444,7 +414,7 @@
   },
   "windowFlatTop": "Đỉnh phẳng",
   "proStatus": "Trạng thái",
-  "proActiveLine": "TsuDEV Pro tới {date}: đồng bộ và sao lưu đám mây đang bật.",
+  "proActiveLine": "TsuMIND Pro tới {date}. Cảm ơn bạn đã ủng hộ tác giả.",
   "@proActiveLine": {
     "placeholders": {
       "date": {
@@ -452,24 +422,17 @@
       }
     }
   },
-  "proExpiredLine": "TsuDEV Pro đã hết hạn ngày {date}. Bản sao trên đám mây còn tải về được tới ngày {deleteDate}.",
+  "proExpiredLine": "TsuMIND Pro đã hết hạn ngày {date}. Mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.",
   "@proExpiredLine": {
     "placeholders": {
       "date": {
-        "type": "String"
-      },
-      "deleteDate": {
         "type": "String"
       }
     }
   },
   "proFreeLine": "Bản miễn phí: mọi chức năng đo đều mở; dữ liệu chỉ lưu trên thiết bị này, không gửi lên internet.",
-  "proFeaturesTitle": "Pro có gì",
-  "proFeatures": "• Đồng bộ lịch sử đo và hồ sơ hiệu chuẩn giữa các thiết bị cùng tài khoản.\n• Sao lưu lên đám mây, xem và tải về trên web (sound.tsudev.com).\n• Huy hiệu Pro cạnh tên tài khoản. Một gói dùng chung cho mọi sản phẩm TsuDEV.",
-  "proPlaySoon": "Mua TsuDEV Pro trong Google Play sẽ có ở bản cập nhật tới.",
-  "proRenewWeb": "Gia hạn trên tsudev.com",
-  "proBuyWeb": "Mua TsuDEV Pro trên tsudev.com",
-  "supportTsudev": "Ủng hộ TsuDEV",
+  "proPlaySoon": "Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.",
+  "supportTsudev": "Ủng hộ tác giả",
   "proPayNote": "Thanh toán trên tsudev.com bằng VietQR. Mua xong, mở lại app hoặc bấm Kiểm tra lại.",
   "proCheckAgain": "Kiểm tra lại gói Pro",
   "historySearchHint": "Tìm theo nhãn, ghi chú, thiết bị",

@@ -25,7 +25,7 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.settingsTitle)),
       body: ListenableBuilder(
-        listenable: Listenable.merge([settings, services.auth, services.sync, services.pro]),
+        listenable: Listenable.merge([settings, services.auth, services.pro]),
         builder: (context, _) {
           final p = context.palette;
           final l = context.l10n;
@@ -122,7 +122,7 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
-/// Ô trạng thái TsuDEV Pro, mở màn Pro / Ủng hộ.
+/// Ô trạng thái TsuMIND Pro - lối vào Pro thụ động ở Cài đặt › Tài khoản (PRODUCT_POLICY 3.7.2), mở màn Pro / Ủng hộ.
 class _ProTile extends StatelessWidget {
   const _ProTile();
 
@@ -152,7 +152,6 @@ class _AccountSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final services = AppScope.of(context);
     final auth = services.auth;
-    final sync = services.sync;
     final p = context.palette;
     final l = context.l10n;
     if (!auth.signedIn) {
@@ -192,19 +191,6 @@ class _AccountSection extends StatelessWidget {
       ),
       const _ProTile(),
       ListTile(
-        leading: sync.running
-            ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
-            : const Icon(Icons.sync),
-        title: Text(l.syncNow),
-        subtitle: Text(sync.statusText),
-        onTap: sync.running ? null : () => sync.syncNow(),
-      ),
-      SwitchListTile(
-        title: Text(l.autoSync),
-        value: services.settings.autoSync,
-        onChanged: services.settings.setAutoSync,
-      ),
-      ListTile(
         leading: const Icon(Icons.devices_outlined),
         title: Text(l.manageOnWeb),
         onTap: () => launchUrl(Uri.parse('$apiBase${l.localeName == 'en' ? '/en' : ''}/bang-dieu-khien/'), mode: LaunchMode.externalApplication),
@@ -215,7 +201,6 @@ class _AccountSection extends StatelessWidget {
         onTap: () async {
           await auth.signOut();
           await services.pro.clear();
-          await sync.resetCursor();
         },
       ),
       ListTile(

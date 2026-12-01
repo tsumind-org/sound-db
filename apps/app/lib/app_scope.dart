@@ -5,7 +5,6 @@ import 'pro/pro_service.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
 import 'sync/auth_service.dart';
-import 'sync/sync_service.dart';
 
 /// Gói các dịch vụ dùng chung cho cây widget (không dùng thư viện quản lý
 /// trạng thái ngoài: ít phụ thuộc = ít bề mặt chuỗi cung ứng).
@@ -15,7 +14,6 @@ class AppServices {
     required this.settings,
     required this.measurement,
     required this.auth,
-    required this.sync,
     required this.pro,
     required this.deviceModel,
   });
@@ -24,7 +22,6 @@ class AppServices {
   final Settings settings;
   final MeasurementController measurement;
   final AuthService auth;
-  final SyncService sync;
   final ProService pro;
   final String deviceModel;
 }

@@ -43,11 +43,11 @@ String _platform() {
   return 'linux';
 }
 
-/// Quyền lợi TsuDEV Pro của app (PRODUCT_POLICY 7, ADR-0005).
+/// Quyền lợi TsuMIND Pro của app (PRODUCT_POLICY 3.7, 7; ADR-0009): chỉ Q1 huy hiệu (Q2 giao diện ở Phase S5).
 ///
 /// JWS do tsudev.com ký, đi qua máy chủ Sound Db (`GET /api/v1/me/entitlements` - máy chủ là RP); app TỰ kiểm chữ ký
-/// bằng JWKS của tsudev.com (`EntitlementVerifier`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí. Chỉ để ẩn/hiện ở app:
-/// máy chủ tự kiểm Pro trước mỗi lượt đẩy (N4). Không đăng nhập / ngoại tuyến hoàn toàn ⇒ không gọi mạng.
+/// bằng JWKS của tsudev.com (`EntitlementVerifier`), đệm ≤ 7 ngày, hết hạn ⇒ miễn phí. Chỉ để ẩn/hiện ở app (N4).
+/// Không đăng nhập / ngoại tuyến hoàn toàn ⇒ không gọi mạng.
 class ProService extends ChangeNotifier {
   ProService(LocalStore store, this._auth, this._settings, {EntitlementsRepository? repository, http.Client? client})
       : kv = LocalKeyValueStore(store) {
@@ -74,9 +74,6 @@ class ProService extends ChangeNotifier {
 
   /// Lượt làm mới đang chạy (hoặc trạng thái hiện tại) - để màn chính chờ trước khi quyết định nhắc.
   Future<EntitlementState> get settled => _refreshing ?? Future.value(state);
-
-  /// Máy chủ vừa trả `402 pro_required` (đồng bộ dừng, không thử lại cho tới khi quyền lợi đổi).
-  bool serverSaysProRequired = false;
 
   bool get isPro => state.isPro(DateTime.now());
   DateTime? get proUntil => state.entitlement?.proUntil;
@@ -111,22 +108,15 @@ class ProService extends ChangeNotifier {
       state = _auth.signedIn ? await repo.current() : const EntitlementState.free();
     } else {
       state = await repo.refresh();
-      if (isPro) serverSaysProRequired = false;
     }
     notifyListeners();
     return state;
-  }
-
-  void markProRequired() {
-    serverSaysProRequired = true;
-    notifyListeners();
   }
 
   /// Đăng xuất: bỏ JWS đệm của tài khoản cũ (mã cài đặt GIỮ NGUYÊN - nó thuộc bản cài, không thuộc tài khoản).
   Future<void> clear() async {
     await repo.clear();
     state = const EntitlementState.free();
-    serverSaysProRequired = false;
     notifyListeners();
   }
 }

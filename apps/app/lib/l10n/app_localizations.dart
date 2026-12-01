@@ -371,7 +371,7 @@ abstract class AppLocalizations {
   /// No description provided for @sectionAccount.
   ///
   /// In vi, this message translates to:
-  /// **'Tài khoản và đồng bộ'**
+  /// **'Tài khoản'**
   String get sectionAccount;
 
   /// No description provided for @sectionCalibration.
@@ -467,7 +467,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineModeHint.
   ///
   /// In vi, this message translates to:
-  /// **'Chặn mọi kết nối ra ngoài, kể cả đăng nhập và đồng bộ. Đo lường vẫn chạy đủ.'**
+  /// **'Chặn mọi kết nối ra ngoài, kể cả đăng nhập và kiểm tra gói Pro. Đo lường vẫn chạy đủ.'**
   String get offlineModeHint;
 
   /// No description provided for @audioNeverLeaves.
@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @audioNeverLeavesHint.
   ///
   /// In vi, this message translates to:
-  /// **'Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Bản miễn phí không gửi dữ liệu đo lên internet; khi đồng bộ (TsuDEV Pro), chỉ các con số đo được gửi đi.'**
+  /// **'Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.'**
   String get audioNeverLeavesHint;
 
   /// No description provided for @sectionAbout.
@@ -503,7 +503,7 @@ abstract class AppLocalizations {
   /// No description provided for @proUntil.
   ///
   /// In vi, this message translates to:
-  /// **'TsuDEV Pro tới {date}'**
+  /// **'TsuMIND Pro tới {date}'**
   String proUntil(String date);
 
   /// No description provided for @freePlan.
@@ -515,13 +515,13 @@ abstract class AppLocalizations {
   /// No description provided for @proTileOn.
   ///
   /// In vi, this message translates to:
-  /// **'Đồng bộ và sao lưu đám mây đang bật.'**
+  /// **'Huy hiệu Pro đang hiện cạnh tên tài khoản. Cảm ơn bạn đã ủng hộ tác giả.'**
   String get proTileOn;
 
   /// No description provided for @proTileOff.
   ///
   /// In vi, this message translates to:
-  /// **'Dữ liệu chỉ lưu trên thiết bị. Xem gói TsuDEV Pro để đồng bộ giữa các thiết bị, hoặc ủng hộ TsuDEV.'**
+  /// **'Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.'**
   String get proTileOff;
 
   /// No description provided for @guestMode.
@@ -536,22 +536,10 @@ abstract class AppLocalizations {
   /// **'Đăng nhập thất bại: {error}'**
   String signInFailed(String error);
 
-  /// No description provided for @syncNow.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ ngay'**
-  String get syncNow;
-
-  /// No description provided for @autoSync.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tự đồng bộ khi mở app và sau khi lưu'**
-  String get autoSync;
-
   /// No description provided for @manageOnWeb.
   ///
   /// In vi, this message translates to:
-  /// **'Quản lý thiết bị và dữ liệu trên web'**
+  /// **'Quản lý tài khoản và thiết bị trên web'**
   String get manageOnWeb;
 
   /// No description provided for @signOut.
@@ -569,7 +557,7 @@ abstract class AppLocalizations {
   /// No description provided for @signOutWipeHint.
   ///
   /// In vi, this message translates to:
-  /// **'Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này. Bản sao đã đồng bộ (nếu có) vẫn còn trên tài khoản.'**
+  /// **'Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này.'**
   String get signOutWipeHint;
 
   /// No description provided for @wipeConfirmTitle.
@@ -581,7 +569,7 @@ abstract class AppLocalizations {
   /// No description provided for @wipeConfirmBody.
   ///
   /// In vi, this message translates to:
-  /// **'Bản ghi chưa đồng bộ sẽ mất vĩnh viễn.'**
+  /// **'Lịch sử đo và hiệu chuẩn trên máy này sẽ mất vĩnh viễn.'**
   String get wipeConfirmBody;
 
   /// No description provided for @delete.
@@ -833,7 +821,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteSessionBody.
   ///
   /// In vi, this message translates to:
-  /// **'Phiên sẽ bị xóa trên máy này và trên mọi thiết bị đã đồng bộ.'**
+  /// **'Phiên sẽ bị xóa khỏi máy này.'**
   String get deleteSessionBody;
 
   /// No description provided for @actions.
@@ -913,12 +901,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không đọc được lịch sử đo trên thiết bị này. Dữ liệu vẫn còn; bấm Tải lại hoặc cập nhật ứng dụng.'**
   String get historyLoadFailed;
-
-  /// No description provided for @notSynced.
-  ///
-  /// In vi, this message translates to:
-  /// **' · chưa đồng bộ'**
-  String get notSynced;
 
   /// No description provided for @toolsTitle.
   ///
@@ -1184,42 +1166,6 @@ abstract class AppLocalizations {
   /// **'Chưa đăng nhập.'**
   String get errSignedOut;
 
-  /// No description provided for @syncRunning.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang đồng bộ...'**
-  String get syncRunning;
-
-  /// No description provided for @syncFreePlan.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bản miễn phí: dữ liệu chỉ lưu trên thiết bị này. Đồng bộ lên đám mây cần TsuDEV Pro.'**
-  String get syncFreePlan;
-
-  /// No description provided for @syncError.
-  ///
-  /// In vi, this message translates to:
-  /// **'Lỗi đồng bộ: {error}'**
-  String syncError(String error);
-
-  /// No description provided for @syncNever.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa đồng bộ lần nào'**
-  String get syncNever;
-
-  /// No description provided for @syncLast.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ lúc {time}'**
-  String syncLast(String time);
-
-  /// No description provided for @syncRejected.
-  ///
-  /// In vi, this message translates to:
-  /// **'máy chủ từ chối {count} bản ghi'**
-  String syncRejected(String count);
-
   /// No description provided for @errMicPermission.
   ///
   /// In vi, this message translates to:
@@ -1253,14 +1199,14 @@ abstract class AppLocalizations {
   /// No description provided for @proActiveLine.
   ///
   /// In vi, this message translates to:
-  /// **'TsuDEV Pro tới {date}: đồng bộ và sao lưu đám mây đang bật.'**
+  /// **'TsuMIND Pro tới {date}. Cảm ơn bạn đã ủng hộ tác giả.'**
   String proActiveLine(String date);
 
   /// No description provided for @proExpiredLine.
   ///
   /// In vi, this message translates to:
-  /// **'TsuDEV Pro đã hết hạn ngày {date}. Bản sao trên đám mây còn tải về được tới ngày {deleteDate}.'**
-  String proExpiredLine(String date, String deleteDate);
+  /// **'TsuMIND Pro đã hết hạn ngày {date}. Mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.'**
+  String proExpiredLine(String date);
 
   /// No description provided for @proFreeLine.
   ///
@@ -1268,40 +1214,16 @@ abstract class AppLocalizations {
   /// **'Bản miễn phí: mọi chức năng đo đều mở; dữ liệu chỉ lưu trên thiết bị này, không gửi lên internet.'**
   String get proFreeLine;
 
-  /// No description provided for @proFeaturesTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Pro có gì'**
-  String get proFeaturesTitle;
-
-  /// No description provided for @proFeatures.
-  ///
-  /// In vi, this message translates to:
-  /// **'• Đồng bộ lịch sử đo và hồ sơ hiệu chuẩn giữa các thiết bị cùng tài khoản.\n• Sao lưu lên đám mây, xem và tải về trên web (sound.tsudev.com).\n• Huy hiệu Pro cạnh tên tài khoản. Một gói dùng chung cho mọi sản phẩm TsuDEV.'**
-  String get proFeatures;
-
   /// No description provided for @proPlaySoon.
   ///
   /// In vi, this message translates to:
-  /// **'Mua TsuDEV Pro trong Google Play sẽ có ở bản cập nhật tới.'**
+  /// **'Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.'**
   String get proPlaySoon;
-
-  /// No description provided for @proRenewWeb.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gia hạn trên tsudev.com'**
-  String get proRenewWeb;
-
-  /// No description provided for @proBuyWeb.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mua TsuDEV Pro trên tsudev.com'**
-  String get proBuyWeb;
 
   /// No description provided for @supportTsudev.
   ///
   /// In vi, this message translates to:
-  /// **'Ủng hộ TsuDEV'**
+  /// **'Ủng hộ tác giả'**
   String get supportTsudev;
 
   /// No description provided for @proPayNote.

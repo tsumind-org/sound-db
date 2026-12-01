@@ -9,12 +9,18 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
   trang tài khoản** và "Vì sao nên đăng nhập?"; bỏ màn chọn lối vào riêng; "Quét để đăng nhập" nằm ngay trong mục này
   (điện thoại). Không còn thông báo Pro tự hiện; khởi động xoá khoá nhắc cũ. Thư viện giao diện `tsudev_ui` 0.4.0 ⇒
   `tsumind_ui` 0.12.0 (phiếu UIF2, LG4).
+- App: lịch sử đo và hiệu chuẩn **chỉ lưu trên thiết bị**, không còn đồng bộ lên đám mây (bỏ "Đồng bộ ngay", "Tự đồng
+  bộ"). Màn **TsuMIND Pro** viết lại: Pro là gói tự nguyện để ủng hộ tác giả, quyền lợi là huy hiệu Pro; câu định vị,
+  điều khoản và ô xác nhận phải tự đánh dấu trước khi mua (ADR-0009, phiếu PRO3 + SYN1).
 
 ### Changed (en)
 - App: the Account entry in Settings is now passive ("Not signed in") with **Sign in with browser**, **Open account
   page** and "Why sign in?"; the separate sign-in chooser screen is gone; "Scan to sign in" sits in this entry (phones).
   No more self-shown Pro notice; old reminder keys are cleared at startup. UI library `tsudev_ui` 0.4.0 ⇒ `tsumind_ui`
   0.12.0.
+- App: measurement history and calibration now **stay on the device**; cloud sync is removed ("Sync now", "Sync
+  automatically" are gone). The **TsuMIND Pro** screen is rewritten: Pro is an optional plan to support the author,
+  its benefit is the Pro badge; the positioning text, terms and an unticked confirmation box come before buying.
 
 ## 26.11.2501 - 25/11/2026
 

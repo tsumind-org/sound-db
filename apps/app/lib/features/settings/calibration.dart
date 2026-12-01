@@ -91,7 +91,6 @@ class _CalibrationPageState extends State<CalibrationPage> {
     if (!mounted) return;
     showMessage(context, context.l10n.offsetApplied(formatDb(newOffset, digits: 2)));
     Navigator.pop(context);
-    unawaited(services.sync.syncNow(onlyIfAuto: true));
   }
 
   @override

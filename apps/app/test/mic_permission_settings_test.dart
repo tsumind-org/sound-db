@@ -16,7 +16,6 @@ import 'package:sound_db/services/audio_input.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
 import 'package:sound_db/sync/auth_service.dart';
-import 'package:sound_db/sync/sync_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 class _DeniedInput extends AudioInput {
@@ -43,7 +42,6 @@ Future<AppServices> _services() async {
     settings: settings,
     measurement: MeasurementController(settings, input: _DeniedInput()),
     auth: auth,
-    sync: SyncService(store, auth, settings, pro),
     pro: pro,
     deviceModel: 'Máy thử',
   );

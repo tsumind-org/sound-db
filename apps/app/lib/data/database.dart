@@ -234,31 +234,8 @@ class LocalStore {
     _ => throw ArgumentError('loại bản ghi lạ: $kind'),
   };
 
-  /// Bản ghi chưa đẩy lên máy chủ.
-  Future<List<SyncRecord>> dirtyRecords({int limit = 200}) async {
-    final out = <SyncRecord>[];
-    for (final kind in const ['session', 'calibration']) {
-      final rows = await _db.query(tableOf(kind), where: 'dirty = 1', limit: limit);
-      out.addAll(
-        rows.map(
-          (r) => SyncRecord(
-            kind: kind,
-            id: r['id'] as String,
-            updatedAt: r['updated_at'] as int,
-            deleted: r['deleted'] == 1,
-            data: jsonDecode(r['data'] as String) as Map<String, Object?>,
-          ),
-        ),
-      );
-    }
-    return out;
-  }
-
-  Future<void> markClean(String kind, String id, int updatedAt) =>
-      _db.update(tableOf(kind), {'dirty': 0}, where: 'id = ? AND updated_at = ?', whereArgs: [id, updatedAt]);
-
-  /// Áp bản ghi từ máy chủ theo "ghi sau thắng": bỏ qua nếu bản cục bộ chưa
-  /// đẩy và mới hơn (lượt đẩy kế sẽ thắng ở máy chủ).
+  /// Áp bản ghi từ nguồn ngoài (nhập `.tsubak`, Tsu Link - ADR-0009) theo "ghi sau thắng": bỏ qua nếu bản cục bộ
+  /// đã sửa và mới hơn.
   Future<bool> applyRemote(SyncRecord remote) async {
     final table = tableOf(remote.kind);
     final rows = await _db.query(table, where: 'id = ?', whereArgs: [remote.id], limit: 1);

@@ -9,6 +9,7 @@ import 'package:sound_db/app.dart';
 import 'package:sound_db/app_scope.dart';
 import 'package:sound_db/core/format.dart';
 import 'package:sound_db/data/database.dart';
+import 'package:sound_db/features/settings/settings_page.dart';
 import 'package:sound_db/l10n/l10n.dart';
 import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
@@ -152,13 +153,12 @@ void main() {
         await go(label);
       }
       expect(find.text('Sign in with browser'), findsOneWidget);
-      final list = find.ancestor(of: find.text('Sign in with browser'), matching: find.byType(Scrollable)).first;
+      // Neo vào danh sách của trang Cài đặt (không neo vào một ô: ListView lười gỡ ô đã cuộn khỏi màn hình).
+      final list = find.descendant(of: find.byType(SettingsPage), matching: find.byType(Scrollable)).first;
       await tester.scrollUntilVisible(find.text('System default'), 100, scrollable: list);
       await tester.pumpAndSettle();
       expect(find.text('English'), findsOneWidget);
-      // Ô đăng nhập đã cuộn khỏi màn hình (ListView lười) ⇒ neo lại vào mục Ngôn ngữ đang hiện.
-      final list2 = find.ancestor(of: find.text('System default'), matching: find.byType(Scrollable)).first;
-      await tester.scrollUntilVisible(find.text('Microphone calibration'), -100, scrollable: list2);
+      await tester.scrollUntilVisible(find.text('Microphone calibration'), -100, scrollable: list);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Microphone calibration'));
       await tester.pumpAndSettle();

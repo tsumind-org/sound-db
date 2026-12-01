@@ -15,8 +15,10 @@
 
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
-  Link. S1 (app, PR #78 đã merge) + S2/S3 (PR #79) (máy chủ + web) xong mã. **Migration 0004 xoá bảng `records` trên D1 production
-  chạy ở lượt Deploy sau khi 👤 duyệt Environment `production`** (đó là bước xác nhận xoá dữ liệu thử). Kế tiếp: S4 `.tsubak`.
+  Link. Đã merge: S1 (#78), S2/S3 (#79). S5 chủ đề Pro: PR #80. **👤 Duyệt Deploy production
+  https://github.com/tsumind-org/sound-db/actions/runs/46604321583** - lượt này áp migration 0004 (xoá bảng `records` +
+  dữ liệu thử trên D1) và đưa web Tài khoản mới lên; chưa duyệt thì web production vẫn bản cũ (gọi API cũ còn sống).
+  S4 `.tsubak` + S6 Tsu Link CHỜ tsulink (phiếu TB1). S7 phát hành cần 👤.
 - [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
   `wrangler tail` không có `entitlements_unavailable`. (Khoá RP đã đăng ký - đo 20/11, phiếu PRO2 mục 5.) Đo 20/11 23:15:
   D1 có 1 tài khoản (tạo 23:01, 1 phiên web) nhưng bảng `entitlements` RỖNG ⇒ chưa từng gọi `/api/v1/me` thành công
@@ -59,10 +61,15 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - phiên sound-db: **Phase S5** - Q2 chủ đề màu Pro: `TsuProThemePicker` ở Cài đặt › Giao diện, `withProTheme`
+  chỉ đổi 16 vai trò nền/nhấn, `highContrastTheme` = bảng mặc định, lưu `setting.pro_theme`; màn mua thêm
+  `ProBenefit.proTheme`. Test `pro_theme_test.dart` (5 chủ đề × Sáng/Tối, tương phản ≥ 4,5:1). analyze sạch, 93/93.
+  S4 `.tsubak` CHỜ tsulink mở API Dart (phiếu `~/projects/tsulink/logs/handover/20261201-TB1_*`, điều phối đã nhận).
 - 01/12/2026 - phiên sound-db: **Phase S2 + S3** - máy chủ bỏ `src/sync`, `/api/v1/sessions*`, `purge.ts`, migration
   0004 (DROP `records`, cột `users.rev`); test 35/35 (`account.test.ts` mới). Web: trang Tài khoản bỏ phần Phiên đo,
   trang Bảo mật theo 7.7 + Luật 91/2025; `check-dist` thêm cổng chặn chữ đồng bộ đám mây/phi lợi nhuận/BCT. README,
-  ARCHITECTURE, THREAT_MODEL, SECURITY, AGENTS.md B.4/B.5 cập nhật.
+  ARCHITECTURE, THREAT_MODEL, SECURITY, AGENTS.md B.4/B.5 cập nhật. PR #79 tự merge theo ADR-0002 (`8889a2d`);
+  CodeQL bắt regex lọc `<script>` ở `check-dist` ⇒ sửa cắt theo vị trí (AKB `LES-20261201-1500-19a8`).
 
 - 01/12/2026 - phiên sound-db: **Phase S1** - app gỡ `SyncService` + chuỗi đồng bộ, màn TsuMIND Pro dùng
   `ProPurchaseSheet` (chỉ Q1), test 3.8 + N2. analyze sạch, test 81/81.

@@ -65,8 +65,8 @@ Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai
 
 ## Phase S5 - Q2 giao diện Pro
 
-- [ ] `TsuProThemePicker` ở Cài đặt › Giao diện, áp `tsuApplyProTheme` khi JWS có Pro; hết Pro giữ lựa chọn, tắt áp.
-- [ ] Thêm `ProBenefit.proTheme` vào màn mua (chỉ sau khi chạy thật). Test tương phản WCAG theo token.
+- [x] `TsuProThemePicker` ở Cài đặt › Giao diện, áp `tsuApplyProTheme` khi JWS có Pro; hết Pro giữ lựa chọn, tắt áp.
+- [x] Thêm `ProBenefit.proTheme` vào màn mua (chỉ sau khi chạy thật). Test tương phản WCAG theo token.
 
 ## Phase S6 - Tsu Link (chờ thư viện)
 

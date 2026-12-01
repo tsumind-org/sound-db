@@ -16,6 +16,9 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
   `/api/v1/sync`) và bảng `records` (migration 0004 xoá dữ liệu thử nghiệm); trang Tài khoản chỉ còn hồ sơ, huy hiệu
   TsuMIND Pro, thiết bị, hoạt động, tải dữ liệu tài khoản, xoá tài khoản. Trang Bảo mật liệt kê đúng dữ liệu máy
   chủ giữ và quyền của chủ thể dữ liệu (Luật 91/2025/QH15).
+- App: **Chủ đề màu** ở Cài đặt › Giao diện - 5 chủ đề của TsuMIND Pro (quyền lợi Q2, chỉ đổi nền và màu nhấn; màu
+  ngưỡng mức đo giữ nguyên). Chưa có Pro vẫn xem được mẫu màu, "Mặc định" luôn miễn phí; bật tương phản cao của hệ
+  điều hành thì dùng bảng mặc định.
 
 ### Changed (en)
 - App: the Account entry in Settings is now passive ("Not signed in") with **Sign in with browser**, **Open account
@@ -29,6 +32,9 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
   `records` table are removed (migration 0004 drops test data); the Account page now shows profile, TsuMIND Pro
   badge, devices, activity, account-data download and account deletion. The Privacy page lists exactly what the server
   keeps and your rights as a data subject.
+- App: **Colour theme** in Settings › Appearance - 5 TsuMIND Pro themes (benefit Q2; only backgrounds and accent
+  change, level-threshold colours stay). Without Pro you can still preview them and "Default" is always free; the OS
+  high-contrast setting uses the default palette.
 
 ## 26.11.2501 - 25/11/2026
 

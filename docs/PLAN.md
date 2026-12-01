@@ -74,5 +74,6 @@ Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai
 
 ## Phase S7 - Phát hành + đóng phiếu
 
-- [ ] Bản phát hành kế tiếp (ghi chú: bỏ đồng bộ đám mây, Pro tự nguyện); máy thật: đo bằng proxy 0 byte dữ liệu đo ra
-  internet; cập nhật hàng sound-db ở phiếu gốc PRO3/SYN1; đóng bản sao phiếu.
+- [x] Bản phát hành 26.12.0101 (01/12/2026; ghi chú: bỏ đồng bộ đám mây, Pro tự nguyện + chủ đề màu); cập nhật hàng
+  sound-db ở phiếu gốc PRO3/SYN1.
+- [ ] Máy thật: đo bằng proxy 0 byte dữ liệu đo ra internet; đóng bản sao phiếu PRO3/SYN1 sau S4/S6.

@@ -1,6 +1,6 @@
 # ADR-0004: Đồng bộ "ghi sau thắng" theo updated_at, con trỏ kéo là `rev` của máy chủ
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Trạng thái**: BỊ THAY THẾ bởi [ADR-0009](0009-du-lieu-chi-o-thiet-bi-pro-chi-q1-q2.md) (01/12/2026 - bỏ đồng bộ đám mây)
 - **Ngày**: 17/11/2026
 - **Người quyết định**: agent-sound
 

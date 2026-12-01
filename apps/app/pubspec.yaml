@@ -65,7 +65,7 @@ dependencies:
   tsulink:
     git:
       url: https://github.com/tsumind-org/tsulink.git
-      ref: 91fa03e632e941120dca98c56d7a180df00fa25b  # main sau PR #13; đổi sang v0.7.0 khi có thẻ
+      ref: f245a3b9333d09a0efef6d9619f097340139e4ac  # main sau PR #17 (TB2); đổi sang v0.7.0 khi có thẻ
       path: bindings/dart
   # PHẢI trùng bản tsulink ghim (test nạp .so dựng sẵn qua ExternalLibrary).
   flutter_rust_bridge: 2.13.0

@@ -908,8 +908,8 @@ packages:
     dependency: "direct main"
     description:
       path: "bindings/dart"
-      ref: "91fa03e632e941120dca98c56d7a180df00fa25b"
-      resolved-ref: "91fa03e632e941120dca98c56d7a180df00fa25b"
+      ref: f245a3b9333d09a0efef6d9619f097340139e4ac
+      resolved-ref: f245a3b9333d09a0efef6d9619f097340139e4ac
       url: "https://github.com/tsumind-org/tsulink.git"
     source: git
     version: "0.7.0"

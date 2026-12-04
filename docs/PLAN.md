@@ -103,6 +103,7 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 - [x] Gỡ đăng nhập/QR/`/me/entitlements`/mã cài đặt khỏi app; xoá khoá cục bộ cũ + refresh token ở lần chạy đầu
   (`removeLegacyLocalKeys` + `legacyEntitlementKeys` + `removeLegacySecureKeys`). Máy chủ: gỡ kênh RP, `/me/entitlements`, bảng
   `entitlements` (migration 0005). ADR-0010.
-- [ ] Sau deploy: xoá secret Worker `RP_PRIVATE_JWK` + tệp khoá cục bộ, phiếu cho tsumind gỡ `rpPublicJwk` ⇒ đóng XK-0003 "đã gỡ".
+- [x] Xoá secret Worker `RP_PRIVATE_JWK` + tệp khoá cục bộ (04/12), phiếu tsumind XD-0005 gỡ `rpPublicJwk` ⇒ XK-0003 ĐÓNG "đã gỡ".
+  Deploy máy chủ (migration 0005) chờ 👤 duyệt run 47364898179.
 - Tiêu chí: app không gọi máy chủ quyền lợi/đăng nhập; huy hiệu, chủ đề, nhắc gia hạn chạy từ `.tsulic`/cửa hàng; test đạt; điền
   HD-0013 mục 7 + báo `tsudev-ui-flutter`.

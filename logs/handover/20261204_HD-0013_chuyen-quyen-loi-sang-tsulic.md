@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0013
 - **Từ**: tsumind-ui-flutter (Phase NB1) - **Đến**: sound-db
 - **Thời điểm**: 20:29 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (04/12/2026, PR sound-db #89) - còn chờ khoá công khai `tsu-lic` của chủ dự án
 - **Ưu tiên / hạn**: cao - trước bản phát hành kế tiếp của app (phiếu `20261202-NB1R`, ADR-0008)
 - **AKB**: không
 
@@ -15,19 +15,19 @@ kế tiếp** của `tsumind_ui`. Bản MAJOR chỉ phát hành khi app này đ�
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Nâng `ref: v0.14.0` trong `apps/app/pubspec.yaml` (gồm cả HD-0010/HD-0011 v0.13.0), chạy test.
-- [ ] Thay `EntitlementsRepository`/`EntitlementState` bằng `TsuLicenseStore` + `TsuProStatus` (README `tsumind_ui`, mục "Quyền lợi trên
+- [x] Nâng `ref: v0.14.0` trong `apps/app/pubspec.yaml` (gồm cả HD-0010/HD-0011 v0.13.0), chạy test.
+- [x] Thay `EntitlementsRepository`/`EntitlementState` bằng `TsuLicenseStore` + `TsuProStatus` (README `tsumind_ui`, mục "Quyền lợi trên
       thiết bị"). `TsuLicenseVerifier(product: 'sounddb', publicKeys: {'tsu-lic-<năm>': <khoá công khai THẬT>})`. Khoá công khai do chủ dự án cấp
       (chưa có ⇒ ghi việc 👤 vào STATE). KHÔNG ghim khoá mẫu của `templates/tsulic/vectors.json`.
-- [ ] `revokedIds` = `revoked_lic` của bản kê phiên bản đã kiểm chữ ký, app lưu gần nhất.
-- [ ] Nhập `.tsulic` từ chọn tệp, dán chuỗi hoặc quét QR (PRODUCT_POLICY 7.4).
-- [ ] Bản Play: Play Billing `queryPurchasesAsync` có `tsudev_pro` đang hiệu lực ⇒ `status.merge(const TsuProStatus.activeNow())`.
+- [ ] `revokedIds` = `revoked_lic` (CHƯA: app chưa đọc bản kê phiên bản - rỗng, ghi AGENTS.md B.4 sound-db) của bản kê phiên bản đã kiểm chữ ký, app lưu gần nhất.
+- [x] Nhập `.tsulic` từ chọn tệp, dán chuỗi hoặc quét QR (PRODUCT_POLICY 7.4).
+- [x] Bản Play: Play Billing `queryPurchasesAsync` có `tsudev_pro` đang hiệu lực ⇒ `status.merge(const TsuProStatus.activeNow())`.
       Play không trả ngày hết hạn phía app, nên bản Play không có nhắc 7 ngày cuối (đúng 7.6: không có thời hạn ⇒ không hiện).
-- [ ] Huy hiệu: `status.badge(now, display: <lựa chọn hiện/ẩn lưu cục bộ>)`. Chủ đề Pro: `hasPro: status.isPro(now)`.
+- [x] Huy hiệu: `status.badge(now, display: <lựa chọn hiện/ẩn lưu cục bộ>)`. Chủ đề Pro: `hasPro: status.isPro(now)`.
       Nhắc gia hạn: `maybeShowProRenewal(state: status, ...)`.
-- [ ] Gỡ đăng nhập, gọi `/me/entitlements`, mã cài đặt khỏi app. Xoá các khoá cục bộ `tsu.entitlements.jws`, `tsu.entitlements.jwks`,
+- [x] Gỡ đăng nhập, gọi `/me/entitlements`, mã cài đặt khỏi app. Xoá các khoá cục bộ `tsu.entitlements.jws`, `tsu.entitlements.jwks`,
       `tsu.installation_id` ở lần chạy đầu của bản mới. Người đã mua Pro theo tài khoản ⇒ báo chủ dự án cấp `.tsulic` (NB1R mục 3).
-- [ ] Điền mục 7, báo phiên tsumind-ui-flutter.
+- [x] Điền mục 7, báo phiên tsumind-ui-flutter.
 
 ## 3. Bằng chứng
 
@@ -49,6 +49,17 @@ Không phải phiếu XD.
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: PR sound-db #89 (Phase S8, ADR-0010 của sound-db). `ref: v0.14.0`; `ProService` = `TsuLicenseStore` + `TsuProStatus`
+  (`TsuLicenseVerifier(product: 'sounddb', publicKeys: tsuLicensePublicKeys)` - bảng RỖNG tới khi chủ dự án cấp khoá, đã ghi 👤 STATE;
+  test chặn ghim khoá mẫu `vectors.json`). Nhập `.tsulic` bằng chọn tệp (≤ 4 KB) / dán / quét QR. Bản Play: `in_app_purchase_android`
+  `queryPurchases(SUBS)` có `tsudev_pro` (đã mua) ⇒ `merge(TsuProStatus.activeNow())`, không lưu. Huy hiệu `status.badge(now, display:)`
+  + công tắc hiện/ẩn lưu cục bộ (`sounddb.badge_display`); `tsuResolveProTheme(hasPro: status.isPro(now))`; `maybeShowProRenewal(state:
+  status)`. Gỡ `AuthService`, `TsuAccountTile`, `TsuXdLink`, `EntitlementsRepository`, `EntitlementVerifier`, `DiscoveryJwks`,
+  `InstallationId`, scheme callback. Lần mở đầu: `removeLegacyLocalKeys` + xoá `tsu.entitlements.jws|jwks`, `tsu.installation_id`,
+  `tsu.dpop.key` + refresh token trong kho bí mật. Máy chủ: gỡ kênh RP + `/me/entitlements` + bảng `entitlements`.
+  ⇒ sound-db KHÔNG còn dùng API sẽ gỡ ở bản MAJOR: JWS, JWKS, DPoP, `InstallationId`, `TsuMindEntitlementsApi`, màn đăng nhập.
+- **Ngày**: 04/12/2026
+- **Ghi chú cho phiên gửi**: (1) `removeLegacyLocalKeys` của v0.14.0 chưa xoá `tsu.entitlements.jws|jwks`, `tsu.installation_id`,
+  `tsu.dpop.key` - app phải tự xoá; đề xuất bản MAJOR gộp vào hàm này. (2) `TsuProStatus.merge(activeNow)` bỏ `proUntil` của `.tsulic`
+  ⇒ người có cả Play + `.tsulic` sắp hết hạn không được nhắc - đúng 7.6, chỉ ghi lại. (3) `revoked_lic` cần một nguồn bản kê phiên bản
+  đã ký phía app - app chỉ phát hành qua cửa hàng/winget/scoop chưa có; nếu thư viện có tiện ích đọc bản kê thì sound-db sẽ dùng.

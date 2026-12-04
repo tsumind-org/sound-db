@@ -60,7 +60,7 @@ Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai
 
 ## Phase S4 - Xuất/nhập `.tsubak`
 
-- [ ] Đọc `LOCAL_SYNC.md` mục 9 + vector của `tsulink`; xuất/nhập Lịch sử + hiệu chuẩn ra `.tsubak` (mã hoá tuỳ chọn),
+- [x] Đọc `LOCAL_SYNC.md` mục 9 + vector của `tsulink`; xuất/nhập Lịch sử + hiệu chuẩn ra `.tsubak` (mã hoá tuỳ chọn),
   miễn phí; test bằng vector chuẩn.
 
 Tiến độ 01/12 (nhánh `feat/s4-tsubak`): tsulink 0.7.0 (phiếu TB1) có `tsubakWrite/Read/Inspect` qua Dart. App:
@@ -74,7 +74,7 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 `backup_dialog_test.dart`, `tsubak_native_test.dart` (thư viện thật + vector `tsubak-vectors-v1.json`, CI chạy sau
 `flutter build linux`). **Từng chặn (phiếu tsulink TB2, ĐÃ SỬA ở `f245a3b`)**: cargokit không đóng gói `libtsulink_dart` vào app (tên gói Rust
 `tsulink-dart` có gạch ngang ⇒ tìm `libtsulink-dart.*`) - CI #88 đỏ Linux + iOS; sửa (đổi `package.name` thành
-`tsulink_dart`) đã kiểm chứng tại máy, chờ repo tsulink sửa + gắn thẻ. Còn: đổi ghim tsulink từ commit sang thẻ `v0.7.0` khi chủ dự án duyệt phát hành tsulink (PR #13 đã merge, đang ghim `f245a3b` - main sau TB2).
+`tsulink_dart`) đã kiểm chứng tại máy, chờ repo tsulink sửa + gắn thẻ. XONG 04/12: ghim tsulink `v0.11.0` (SHA `3bfd5c5`, phiếu TL8), CI PR #88 xanh (110 + 4 test thư viện thật); gộp squash ⇒ commit `441d09d` (chuỗi giả GitGuardian) không vào lịch sử main.
 
 ## Phase S5 - Q2 giao diện Pro
 
@@ -100,6 +100,6 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 - [ ] Nhập `.tsulic`: chọn tệp, dán chuỗi, quét QR. Bản Play: `queryPurchasesAsync` có `tsudev_pro` ⇒ `TsuProStatus.activeNow()`.
 - [ ] Huy hiệu `status.badge(...)`, chủ đề Pro `status.isPro(now)`, nhắc gia hạn `maybeShowProRenewal`.
 - [ ] Gỡ đăng nhập/QR/`/me/entitlements`/mã cài đặt khỏi app; xoá khoá cục bộ `tsu.entitlements.jws|jwks`, `tsu.installation_id`
-  ở lần chạy đầu. Máy chủ: gỡ kênh RP (`RP_PRIVATE_JWK`) ⇒ đóng XK-0003 bằng "đã gỡ" (xoá khoá + báo tsumind gỡ `rpPublicJwk`).
+  ở lần chạy đầu (gọi `removeLegacyLocalKeys` của tsumind_ui). Máy chủ: gỡ kênh RP (`RP_PRIVATE_JWK`) ⇒ đóng XK-0003 bằng "đã gỡ" (xoá khoá + báo tsumind gỡ `rpPublicJwk`).
 - Tiêu chí: app không gọi máy chủ quyền lợi/đăng nhập; huy hiệu, chủ đề, nhắc gia hạn chạy từ `.tsulic`/cửa hàng; test đạt; điền
   HD-0013 mục 7 + báo `tsudev-ui-flutter`.

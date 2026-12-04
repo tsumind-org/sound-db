@@ -13,6 +13,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **S8 quyền lợi `.tsulic`** (phiếu HD-0013, `docs/PLAN.md` Phase S8): nâng tsumind_ui v0.14.0, `TsuLicenseStore` +
+  `TsuProStatus`, gỡ đăng nhập/JWS/kênh RP ⇒ đóng XK-0003 "đã gỡ". 👤 cần cấp khoá CÔNG KHAI `tsu-lic-<năm>` cho `sounddb`.
+- [ ] 👤 XK-0003 (khoá RP sound-db coi như đã lộ): agent đề xuất gỡ ở S8 thay vì xoay; muốn xoay ngay thì báo.
+- [ ] Phiếu mở chưa xử lý (04/12): UT1 (bỏ job CI iOS/macOS - "Dựng kiểm iOS + macOS" đang là check bắt buộc), NB1R, NN1, TK1-ADR3,
+  HD-0007 (đổi sang tsumind), HD-0011, DP-0001/0003/0005, XD-0002, FM1, HD3/HD4R/HD9R/HH1, KN5R/KN9R, RQ1.
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
   Link. ĐÃ PHÁT HÀNH 26.12.0101 (S1 #78, S2/S3 #79, S5 #80, #83); production chạy migration 0004 (01/12 11:32 UTC).
@@ -62,15 +67,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 01/12/2026 - phiên sound-db-77: **S4 `.tsubak`** (nhánh `feat/s4-tsubak`) - Cài đặt › Sao lưu và chuyển máy: xuất/nhập
-  Lịch sử + hiệu chuẩn qua tsulink (ghim `91fa03e`, CHỜ thẻ `v0.7.0` để đổi ghim); mã hoá mặc định bật; nhập gộp "ghi sau
-  thắng" một giao dịch. Android nén thư viện gốc (APK arm64 ước 13,0 MB). Test: 110 đạt + 4 test thư viện thật (CI).
-  PR nháp #88: TB2 đã sửa (tsulink #17, `f245a3b`), CI xanh hết (Linux + iOS/macOS + 4 test thư viện thật) TRỪ
-  GitGuardian (8 cảnh báo cũ ở commit `441d09d` - chuỗi giả trong test, đã thay ở commit sau). 02/12: thẻ + Release
-  tsulink `v0.7.0` ĐÃ TẠO tại `f245a3b` (chủ dự án uỷ quyền, agent tạo). Còn: đổi ghim `pubspec.yaml` sang
-  `ref: v0.7.0` + pub get + analyze + test, đẩy PR #88, CI xanh (job "Lõi Dart + app Flutter" chạy 4 test
-  `tsubak_native_test`), bỏ draft, merge, đánh `[x]` S4, AKB; 👤 CHƯA chọn xử lý GitGuardian (đánh dấu dương tính giả,
-  HOẶC cho phép squash + force-push nhánh).
+- 04/12/2026 - phiên sound-db-65: **S4 `.tsubak` XONG** (PR #88, squash): Cài đặt › Sao lưu và chuyển máy xuất/nhập Lịch sử +
+  hiệu chuẩn qua tsulink ghim `v0.11.0` (SHA `3bfd5c5`, phiếu TL8 ĐÓNG); thêm nhánh lỗi `TsubakSourceChanged`/`TsubakCancelled`.
+  CI xanh: 110 test + 4 test thư viện thật/vector chuẩn. GitGuardian (không bắt buộc) đỏ vì chuỗi giả ở `441d09d` - squash nên
+  commit đó không vào main. Commit 22 phiếu `logs/handover` nhận được (phiếu CT0). XK-0003: khoá RP còn dùng ⇒ gỡ ở S8.
 
 - 01/12/2026 - phiên sound-db: **MH1** - cài age 1.2.1 + minisign 0.12 (`~/.local/bin`, gói apt đã kiểm SHA-256); mật
   khẩu keystore chuyển sang `~/.config/tsumind/sound-db-upload.env`, ký thử trước/sau đạt (chứng chỉ `FE:18:…:62:CE`,

@@ -12,7 +12,6 @@ import 'package:sound_db/data/database.dart';
 import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
-import 'package:sound_db/sync/auth_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Float32List tone(double hz, double amp, int n, {double fs = 48000}) =>
@@ -25,13 +24,11 @@ Future<AppServices> services() async {
   final store = await LocalStore.openAt('${Directory.systemTemp.createTempSync('sounddb-test').path}/db.sqlite');
   final settings = Settings(store);
   await settings.load();
-  final auth = AuthService(settings);
-  final pro = ProService(store, auth, settings);
+  final pro = ProService(store);
   return AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
-    auth: auth,
     pro: pro,
     deviceModel: 'Máy thử',
   );
@@ -95,10 +92,14 @@ void main() {
       expect(find.textContaining('Chưa có phiên đo nào'), findsOneWidget);
       expect(find.text('/ trang'), findsOneWidget);
       await go('Cài đặt');
-      expect(find.text('Đăng nhập trên trình duyệt'), findsOneWidget);
-      // Mục Tài khoản thụ động (LG4) cao hơn: trên điện thoại nút Sáng nằm ngoài phần ListView đã dựng ⇒ cuộn tới.
-      await tester.scrollUntilVisible(find.text('Sáng'), 200,
-          scrollable: find.ancestor(of: find.text('Đăng nhập trên trình duyệt'), matching: find.byType(Scrollable)).first);
+      // Không tài khoản (ADR-0008): mục TsuMIND Pro thay mục Tài khoản, không còn nút đăng nhập.
+      expect(find.text('Bản miễn phí'), findsOneWidget);
+      expect(find.textContaining('Đăng nhập'), findsNothing);
+      await tester.scrollUntilVisible(
+        find.text('Sáng'),
+        200,
+        scrollable: find.ancestor(of: find.text('Bản miễn phí'), matching: find.byType(Scrollable)).first,
+      );
       await go('Sáng');
       expect(s.settings.theme.name, 'light');
       // Danh sách Cài đặt dài (có ô TsuDEV Pro): cuộn ngược lên tới mục Hiệu chuẩn.

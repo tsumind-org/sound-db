@@ -66,7 +66,7 @@ Mã 200 không chứng minh trang có nội dung: mở `/do/`, bấm Bắt đầ
 | Keystore upload (PKCS12, RSA 4096, alias `upload`) | `~/.config/tsudev/android/upload.jks` (thư mục 700, tệp 600) | Bản thân keystore đã mã hoá bằng mật khẩu 43 ký tự. Chứng chỉ SHA-256 `FE:18:37:83:…:E4:62:CE` - **KHÔNG BAO GIỜ xoay/tạo khoá mới** |
 | Mật khẩu keystore (`ANDROID_KEYSTORE`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`) | `~/.config/tsumind/sound-db-upload.env` (600) | KHÁC thư mục với keystore (từ 01/12/2026) |
 | `apps/app/android/key.properties` | trong repo, gitignore, 600 | Gradle đọc khi dựng release tại máy; CI tự tạo từ 4 secret Environment `release` |
-| Khoá RP | `~/.config/tsudev/sounddb/rp-private.jwk` (600) | Bản đang chạy nằm ở secret Worker `RP_PRIVATE_JWK` |
+| ~~Khoá RP~~ | ĐÃ GỠ 04/12/2026 (ADR-0010, XK-0003): xoá tệp cục bộ + secret Worker `RP_PRIVATE_JWK` | Quyền lợi Pro không còn qua máy chủ |
 
 Ký thử (không in bí mật): `set -a; . ~/.config/tsumind/sound-db-upload.env; set +a`, rồi `jarsigner -keystore "$ANDROID_KEYSTORE"
 -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD -signedjar mau-signed.jar mau.jar "$ANDROID_KEY_ALIAS"`

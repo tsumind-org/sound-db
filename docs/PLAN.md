@@ -93,13 +93,16 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 
 ## Phase S8 - Quyền lợi Pro trên thiết bị (`.tsulic`, phiếu HD-0013, ADR-0008)
 
-- [ ] Nâng `tsumind_ui` lên `v0.14.0` (gồm HD-0010/HD-0011 v0.13.0); test.
-- [ ] Thay `EntitlementsRepository`/`EntitlementState` bằng `TsuLicenseStore` + `TsuProStatus`;
-  `TsuLicenseVerifier(product: 'sounddb', publicKeys: {...})` với khoá công khai THẬT do chủ dự án cấp (chưa có ⇒ 👤 STATE);
-  `revokedIds` từ `revoked_lic` của bản kê phiên bản đã kiểm chữ ký.
-- [ ] Nhập `.tsulic`: chọn tệp, dán chuỗi, quét QR. Bản Play: `queryPurchasesAsync` có `tsudev_pro` ⇒ `TsuProStatus.activeNow()`.
-- [ ] Huy hiệu `status.badge(...)`, chủ đề Pro `status.isPro(now)`, nhắc gia hạn `maybeShowProRenewal`.
-- [ ] Gỡ đăng nhập/QR/`/me/entitlements`/mã cài đặt khỏi app; xoá khoá cục bộ `tsu.entitlements.jws|jwks`, `tsu.installation_id`
-  ở lần chạy đầu (gọi `removeLegacyLocalKeys` của tsumind_ui). Máy chủ: gỡ kênh RP (`RP_PRIVATE_JWK`) ⇒ đóng XK-0003 bằng "đã gỡ" (xoá khoá + báo tsumind gỡ `rpPublicJwk`).
+- [x] Nâng `tsumind_ui` lên `v0.14.0` (gồm HD-0010/HD-0011 v0.13.0); test.
+- [x] Thay `EntitlementsRepository`/`EntitlementState` bằng `TsuLicenseStore` + `TsuProStatus` (`lib/pro/pro_service.dart`);
+  `TsuLicenseVerifier(product: 'sounddb', publicKeys: tsuLicensePublicKeys)` - khoá công khai THẬT chưa có ⇒ bảng rỗng + việc 👤 STATE.
+  `revokedIds`: app chưa đọc bản kê phiên bản ⇒ rỗng (lệch chuẩn ghi AGENTS.md B.4, làm khi có bước kiểm bản kê).
+- [x] Nhập `.tsulic`: chọn tệp, dán chuỗi, quét QR (`lib/pro/license_import.dart`). Bản Play: `queryPurchasesAsync(SUBS)` có
+  `tsudev_pro` ⇒ `TsuProStatus.activeNow()` (`lib/pro/store_pro.dart`, `in_app_purchase_android`).
+- [x] Huy hiệu `status.badge(now, display:)` + công tắc hiện/ẩn, chủ đề Pro `isPro`, nhắc gia hạn `maybeShowProRenewal(state: status)`.
+- [x] Gỡ đăng nhập/QR/`/me/entitlements`/mã cài đặt khỏi app; xoá khoá cục bộ cũ + refresh token ở lần chạy đầu
+  (`removeLegacyLocalKeys` + `legacyEntitlementKeys` + `removeLegacySecureKeys`). Máy chủ: gỡ kênh RP, `/me/entitlements`, bảng
+  `entitlements` (migration 0005). ADR-0010.
+- [ ] Sau deploy: xoá secret Worker `RP_PRIVATE_JWK` + tệp khoá cục bộ, phiếu cho tsumind gỡ `rpPublicJwk` ⇒ đóng XK-0003 "đã gỡ".
 - Tiêu chí: app không gọi máy chủ quyền lợi/đăng nhập; huy hiệu, chủ đề, nhắc gia hạn chạy từ `.tsulic`/cửa hàng; test đạt; điền
   HD-0013 mục 7 + báo `tsudev-ui-flutter`.

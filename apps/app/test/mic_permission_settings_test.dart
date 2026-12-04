@@ -15,7 +15,6 @@ import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/audio_input.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
-import 'package:sound_db/sync/auth_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 class _DeniedInput extends AudioInput {
@@ -35,13 +34,11 @@ Future<AppServices> _services() async {
   final store = await LocalStore.openAt('${Directory.systemTemp.createTempSync('sounddb-perm').path}/db.sqlite');
   final settings = Settings(store);
   await settings.load();
-  final auth = AuthService(settings);
-  final pro = ProService(store, auth, settings);
+  final pro = ProService(store);
   return AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings, input: _DeniedInput()),
-    auth: auth,
     pro: pro,
     deviceModel: 'Máy thử',
   );

@@ -13,7 +13,6 @@ import 'package:sound_db/l10n/app_localizations.dart';
 import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
-import 'package:sound_db/sync/auth_service.dart';
 import 'package:sound_db/theme/app_theme.dart';
 import 'package:sound_db/theme/tokens.g.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -35,13 +34,11 @@ Future<(AppServices, LocalStore)> _services() async {
   final store = await LocalStore.openAt('${Directory.systemTemp.createTempSync('sounddb-theme').path}/db.sqlite');
   final settings = Settings(store);
   await settings.load();
-  final auth = AuthService(settings);
   final s = AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
-    auth: auth,
-    pro: ProService(store, auth, settings),
+    pro: ProService(store),
     deviceModel: 'Máy thử',
   );
   return (s, store);

@@ -1,6 +1,6 @@
 # ADR-0008: Đăng nhập bằng mã QR (chéo thiết bị) - app chỉ làm vai "thiết bị mới", giữ nguyên ADR-0003
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Trạng thái**: BỊ THAY THẾ bởi ADR-0010 (04/12/2026 - app không còn đăng nhập)
 - **Ngày**: 24/11/2026
 - **Người quyết định**: agent-sound theo phiếu điều phối `20261124-QR1` (QR3), chủ dự án uỷ quyền chọn phương án
   24/11/2026; hướng giao thức chốt cùng phiên tsudev (tsudev-standards `CROSS_DEVICE_LOGIN.md` v1.1.0, PR #76).

@@ -1,12 +1,11 @@
 // Trang Tài khoản (ADR-0009: dữ liệu đo chỉ ở thiết bị, máy chủ chỉ giữ tài khoản, thiết bị, nhật ký): gọi API cùng gốc bằng cookie phiên (HttpOnly). Mọi lệnh ghi gửi header chống CSRF.
 // Chữ từ máy chủ chỉ gán qua textContent, không bao giờ qua innerHTML.
-import { d, den, dien, lang, ngay as ngayX, ngayGio } from './i18n';
+import { d, den, dien, lang, ngayGio } from './i18n';
 
 const j = d.js;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-interface Pro { active: boolean; pro_until: number; badge: string }
-interface Me { display_name: string; email: string | null; pro: Pro | null }
+interface Me { display_name: string; email: string | null }
 interface Device { id: string; name: string; platform: string; last_seen_at: number }
 
 async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -22,7 +21,6 @@ async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return body as T;
 }
 
-const ngay = (s: number) => ngayX(new Date(s * 1000));
 
 function o(text: string, cls?: string) {
   const td = document.createElement('td');
@@ -80,21 +78,6 @@ async function taiHoatDong() {
   );
 }
 
-/** Trạng thái TsuMIND Pro (PRODUCT_POLICY 3.7, 7.2): mua/gia hạn ở tsudev.com, không nhúng thanh toán vào trang này. */
-function hienPro(pro: Pro | null) {
-  const el = $('trang-thai-pro');
-  if (!pro) {
-    el.textContent = j.proLoi;
-    return;
-  }
-  if (pro.active) {
-    el.textContent = dien(j.proToi, { x: ngay(pro.pro_until) });
-    $('nut-pro').textContent = j.giaHan;
-  } else {
-    el.textContent = j.proMienPhi;
-  }
-}
-
 async function khoiDong() {
   try {
     const trangThai = await api<{ signed_in: boolean }>('/api/v1/auth/status');
@@ -108,7 +91,6 @@ async function khoiDong() {
     $('da-dang-nhap').hidden = false;
     $('ten').textContent = me.display_name;
     $('email').textContent = me.email ?? '';
-    hienPro(me.pro);
     await Promise.all([taiThietBi(), taiHoatDong()]);
   } catch (e) {
     if ((e as { status?: number }).status === 401) {

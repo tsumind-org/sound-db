@@ -154,9 +154,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get sectionAccount => 'Account';
-
-  @override
   String get sectionCalibration => 'Calibration';
 
   @override
@@ -207,7 +204,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineModeHint =>
-      'Blocks every outgoing connection, including sign-in and the Pro check. Measuring keeps working fully.';
+      'Blocks every outgoing connection, including the Pro check with the store. Measuring keeps working fully.';
 
   @override
   String get audioNeverLeaves => 'Audio never leaves the device';
@@ -237,33 +234,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proTileOn =>
-      'The Pro badge shows next to your account name. Thank you for supporting the author.';
+      'The Pro badge shows in the app. Thank you for supporting the author.';
 
   @override
   String get proTileOff =>
       'Free, with every feature. TsuMIND Pro is an optional way to support the author.';
-
-  @override
-  String get guestMode =>
-      'You are using guest mode - every measuring feature is available.';
-
-  @override
-  String signInFailed(String error) {
-    return 'Sign-in failed: $error';
-  }
-
-  @override
-  String get manageOnWeb => 'Manage account and devices on the web';
-
-  @override
-  String get signOut => 'Sign out';
-
-  @override
-  String get signOutWipe => 'Sign out and delete local data';
-
-  @override
-  String get signOutWipeHint =>
-      'Delete history, calibration and settings on this device.';
 
   @override
   String get wipeConfirmTitle => 'Delete the data on this device?';
@@ -588,42 +563,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextPage => 'Next page';
 
   @override
-  String get errOfflineMode =>
-      'Fully offline mode is on - turn it off in Settings to sign in.';
-
-  @override
-  String get errBrowser => 'Could not open the system browser.';
-
-  @override
-  String get errLoginCancelled => 'Sign-in was cancelled or denied.';
-
-  @override
-  String get errStateMismatch =>
-      'The sign-in response does not match this session - blocked for safety.';
-
-  @override
-  String get errNoCode => 'The server returned no sign-in code.';
-
-  @override
-  String get errLoginTimeout =>
-      'Waited 5 minutes for sign-in - please try again.';
-
-  @override
-  String get loopbackDone =>
-      'Sign-in response received. You can close this tab and return to Sound Db.';
-
-  @override
-  String get errLoginFailed => 'Sign-in failed.';
-
-  @override
-  String errBadResponse(String status) {
-    return 'The server returned invalid data (HTTP $status).';
-  }
-
-  @override
-  String get errSignedOut => 'Not signed in.';
-
-  @override
   String get errMicPermission =>
       'Sound Db needs microphone permission to measure. Please grant it in the system settings.';
 
@@ -664,7 +603,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proPayNote =>
-      'Pay on tsudev.com with VietQR. After buying, reopen the app or tap Check again.';
+      'Pay with VietQR on the website. After buying you receive a .tsulic license - import it here from a file, by pasting or by scanning the QR code.';
 
   @override
   String get proCheckAgain => 'Check Pro plan again';
@@ -715,38 +654,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSettings => 'Open settings';
-
-  @override
-  String get xdScanTitle => 'Scan to sign in';
-
-  @override
-  String get xdScanHint =>
-      'On a computer that is signed in, open tsudev.com ⇒ Account ⇒ Sign in on phone.';
-
-  @override
-  String get xdNotTsudev => 'This QR code is not from TsuMIND.';
-
-  @override
-  String get xdApproveElsewhere =>
-      'This code is for approving a new device. Scan it with a TsuMIND app that is signed in.';
-
-  @override
-  String get xdCameraDenied =>
-      'Sound Db needs camera access to scan the code. You can still sign in with \"Sign in with browser\".';
-
-  @override
-  String get xdCameraError =>
-      'Could not open the camera. You can still sign in with \"Sign in with browser\".';
-
-  @override
-  String get xdContinueTitle => 'Confirm on the page that just opened';
-
-  @override
-  String get xdContinueBody =>
-      'Follow the tsudev.com page that just opened: wait for the computer to tap Allow, check it is your account, type the code shown on the computer. Then come back and tap Continue signing in.';
-
-  @override
-  String get xdContinue => 'Continue signing in';
 
   @override
   String get sectionBackup => 'Backup and transfer';
@@ -839,4 +746,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupErrIo =>
       'Could not read or write the file. Check free space and access permissions.';
+
+  @override
+  String get proActiveStoreLine =>
+      'TsuMIND Pro is active through the store. Thank you for supporting the author.';
+
+  @override
+  String get licenseFromFile => 'Choose .tsulic file';
+
+  @override
+  String get licensePaste => 'Paste code';
+
+  @override
+  String get licenseScan => 'Scan QR code';
+
+  @override
+  String get licensePasteTitle => 'Paste license';
+
+  @override
+  String get licensePasteHint =>
+      'Paste the .tsulic text you received after buying.';
+
+  @override
+  String get licenseImportAction => 'Import';
+
+  @override
+  String get licenseScanHint =>
+      'Point the camera at the QR code of your .tsulic license. The license is checked on this device and never sent anywhere.';
+
+  @override
+  String get licenseAdded => 'License imported.';
+
+  @override
+  String get licenseErrFile => 'Could not read the license file.';
+
+  @override
+  String get licenseErrFormat => 'This is not a valid .tsulic license.';
+
+  @override
+  String get licenseErrSignature =>
+      'The license signature is not valid for this version of the app. Update the app or contact the seller.';
+
+  @override
+  String get licenseErrProduct => 'This license is for another product.';
+
+  @override
+  String get licenseErrRevoked => 'This license has been revoked.';
+
+  @override
+  String get cameraDenied =>
+      'Sound Db needs camera access to scan the code. You can still choose a file or paste the code.';
+
+  @override
+  String get cameraError =>
+      'Could not open the camera. You can still choose a file or paste the code.';
+
+  @override
+  String get showBadge => 'Show badge';
+
+  @override
+  String get showBadgeHint => 'Shown on this device only.';
+
+  @override
+  String get wipeLocal => 'Delete data on this device';
+
+  @override
+  String get wipeLocalHint =>
+      'Delete history, calibration, settings and imported licenses on this device.';
 }

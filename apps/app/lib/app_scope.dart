@@ -6,7 +6,6 @@ import 'data/tsubak_archive.dart';
 import 'pro/pro_service.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
-import 'sync/auth_service.dart';
 
 /// Gói các dịch vụ dùng chung cho cây widget (không dùng thư viện quản lý
 /// trạng thái ngoài: ít phụ thuộc = ít bề mặt chuỗi cung ứng).
@@ -15,7 +14,6 @@ class AppServices {
     required this.store,
     required this.settings,
     required this.measurement,
-    required this.auth,
     required this.pro,
     required this.deviceModel,
     BackupArchive? backupArchive,
@@ -24,7 +22,6 @@ class AppServices {
   final LocalStore store;
   final Settings settings;
   final MeasurementController measurement;
-  final AuthService auth;
   final ProService pro;
   final String deviceModel;
 

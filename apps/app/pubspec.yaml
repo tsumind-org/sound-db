@@ -38,14 +38,12 @@ dependencies:
   sqflite: ^2.4.6
   sqflite_common_ffi: ^2.4.7
   flutter_secure_storage: ^11.2.0
-  http: ^1.6.0
   url_launcher: ^6.3.3
   audioplayers: ^6.8.1
   share_plus: ^13.3.1
   file_selector: ^1.1.0
   path_provider: ^2.1.6
   uuid: ^4.6.0
-  crypto: ^3.0.8
   wakelock_plus: ^1.8.2
   sounddb_dsp:
     path: ../../packages/dsp-dart
@@ -54,12 +52,11 @@ dependencies:
     sdk: flutter
   path: ^1.9.1
   device_info_plus: ^13.3.0
-  app_links: ^7.2.2
   # Thành phần dùng chung TsuDEV (PRODUCT_POLICY 7.3/7.4/7.6): kiểm JWS quyền lợi, nhắc Pro, huy hiệu. Ghim tag.
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.12.0
+      ref: v0.14.0
   # Sao lưu `.tsubak` (LOCAL_SYNC.md mục 9, ADR-0002 tsulink): mật mã Rust dùng chung, KHÔNG viết lại. Plugin FFI dựng
   # Rust lúc build (cargokit) ⇒ máy dựng cần rustup; .so arm64 ~4,4 MB (Android nén thư viện gốc - build.gradle.kts).
   tsulink:
@@ -69,6 +66,9 @@ dependencies:
       path: bindings/dart
   # PHẢI trùng bản tsulink ghim (test nạp .so dựng sẵn qua ExternalLibrary).
   flutter_rust_bridge: 2.13.0
+  # Bản Play: hỏi thuê bao `tsudev_pro` còn hiệu lực (queryPurchasesAsync) - quyền lợi Pro không tài khoản (ADR-0008).
+  # Chỉ gọi khi dựng `--dart-define=SOUNDDB_STORE=play`; bản APK trực tiếp không kết nối Play Billing.
+  in_app_purchase_android: ^0.5.5
 
 dev_dependencies:
   flutter_test:
@@ -77,6 +77,8 @@ dev_dependencies:
     sdk: flutter
   flutter_driver:
     sdk: flutter
+  # Test ký `.tsulic` bằng khoá sinh trong test (KHÔNG ghim vào app) - cùng bản tsumind_ui dùng để kiểm.
+  cryptography: ^2.9.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

@@ -2,21 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>com.tsudev.sounddb.auth</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.tsudev.sounddb</string>
-			</array>
-		</dict>
-	</array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Sound Db chỉ dùng camera để quét mã QR đăng nhập tsudev khi bạn bấm "Quét để đăng nhập". Không chụp hay lưu ảnh.</string>
+	<string>Sound Db chỉ dùng camera để quét mã QR giấy phép TsuMIND Pro khi bạn bấm "Quét mã QR". Không chụp hay lưu ảnh.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Sound Db dùng micro để đo mức âm và tần số. Âm thanh chỉ được xử lý trên máy, không ghi lại.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

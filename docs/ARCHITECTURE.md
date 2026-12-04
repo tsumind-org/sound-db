@@ -14,10 +14,10 @@ Cập nhật: 17/11/2026.
   | sound.tsudev.com (+ tên cũ sounddb.tsudev.com) - MỘT Cloudflare Worker             |
   |   tệp tĩnh (Astro): trang giới thiệu, /do/ máy đo WASM, /bang-dieu-khien/           |
   |   /auth/*   : RP OIDC, cấp mã một lần cho app, cookie phiên web                      |
-  |   /api/v1/* : token app, quyền lợi Pro, hồ sơ, thiết bị, xuất/xóa dữ liệu tài khoản  |
-  |   D1 (SQLite, vùng APAC): users, devices, refresh_tokens, entitlements, audit_log    |
+  |   /api/v1/* : phiên web, hồ sơ, thiết bị, xuất/xóa dữ liệu tài khoản (Pro ở app)   |
+  |   D1 (SQLite, vùng APAC): users, devices, refresh_tokens, audit_log                  |
   +-----------------------------------------------------------------------------------+
-        ^ HTTPS + Bearer (app)                         ^ cookie __Host- (trình duyệt)
+        x app không gọi máy chủ (ADR-0010)           ^ cookie __Host- (trình duyệt)
         |                                              |
   +-----+----------------------------+          +------+-----------------------------+
   | apps/app (Flutter)               |          | apps/web /do/                      |
@@ -56,7 +56,7 @@ Vì sao dữ liệu đo chỉ ở thiết bị (thay ADR-0004/0005/0006): [ADR-0
 
 | Dịch vụ | Gói | Hạn mức | Ước lượng dùng | Cập nhật |
 | --- | --- | --- | --- | --- |
-| Cloudflare Workers | Free | 100.000 yêu cầu/ngày | tệp tĩnh không tính; API ~ (số người × vài lượt đăng nhập/kiểm Pro mỗi ngày) | 17/11/2026 |
+| Cloudflare Workers | Free | 100.000 yêu cầu/ngày | tệp tĩnh không tính; API ~ (số người × vài lượt đăng nhập web mỗi ngày) | 17/11/2026 |
 | Cloudflare D1 | Free | 5 GB, 5 triệu lượt đọc hàng/ngày | chỉ tài khoản + thiết bị + nhật ký, vài KB/người | 17/11/2026 |
 | GitHub Actions | Public | không giới hạn phút | CI + build 5 nền tảng | 17/11/2026 |
 

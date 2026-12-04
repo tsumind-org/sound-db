@@ -72,7 +72,6 @@
     }
   },
   "settingsTitle": "Cài đặt",
-  "sectionAccount": "Tài khoản",
   "sectionCalibration": "Hiệu chuẩn",
   "micCalibration": "Hiệu chuẩn micro",
   "calibratedOffset": "Đã hiệu chuẩn · offset {offset}",
@@ -102,7 +101,7 @@
   "a4Reference": "Tần số chuẩn A4",
   "sectionPrivacy": "Quyền riêng tư",
   "offlineMode": "Chế độ ngoại tuyến hoàn toàn",
-  "offlineModeHint": "Chặn mọi kết nối ra ngoài, kể cả đăng nhập và kiểm tra gói Pro. Đo lường vẫn chạy đủ.",
+  "offlineModeHint": "Chặn mọi kết nối ra ngoài, kể cả kiểm tra gói Pro với cửa hàng. Đo lường vẫn chạy đủ.",
   "audioNeverLeaves": "Âm thanh không bao giờ rời thiết bị",
   "audioNeverLeavesHint": "Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.",
   "sectionAbout": "Giới thiệu",
@@ -124,21 +123,8 @@
     }
   },
   "freePlan": "Bản miễn phí",
-  "proTileOn": "Huy hiệu Pro đang hiện cạnh tên tài khoản. Cảm ơn bạn đã ủng hộ tác giả.",
+  "proTileOn": "Huy hiệu Pro đang hiện trong app. Cảm ơn bạn đã ủng hộ tác giả.",
   "proTileOff": "Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.",
-  "guestMode": "Bạn đang dùng ở chế độ khách - mọi chức năng đo đều mở.",
-  "signInFailed": "Đăng nhập thất bại: {error}",
-  "@signInFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "manageOnWeb": "Quản lý tài khoản và thiết bị trên web",
-  "signOut": "Đăng xuất",
-  "signOutWipe": "Đăng xuất và xóa dữ liệu cục bộ",
-  "signOutWipeHint": "Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này.",
   "wipeConfirmTitle": "Xóa dữ liệu trên máy này?",
   "wipeConfirmBody": "Lịch sử đo và hiệu chuẩn trên máy này sẽ mất vĩnh viễn.",
   "delete": "Xóa",
@@ -385,23 +371,6 @@
   "perPage": "/ trang",
   "previousPage": "Trang trước",
   "nextPage": "Trang sau",
-  "errOfflineMode": "Đang bật Chế độ ngoại tuyến hoàn toàn - tắt nó trong Cài đặt để đăng nhập.",
-  "errBrowser": "Không mở được trình duyệt hệ thống.",
-  "errLoginCancelled": "Đăng nhập bị hủy hoặc bị từ chối.",
-  "errStateMismatch": "Phản hồi đăng nhập không khớp phiên - đã chặn để an toàn.",
-  "errNoCode": "Máy chủ không trả mã đăng nhập.",
-  "errLoginTimeout": "Hết 5 phút chờ đăng nhập - hãy thử lại.",
-  "loopbackDone": "Đã nhận phản hồi đăng nhập. Bạn có thể đóng thẻ này và quay lại Sound Db.",
-  "errLoginFailed": "Đăng nhập thất bại.",
-  "errBadResponse": "Máy chủ trả dữ liệu không hợp lệ (HTTP {status}).",
-  "@errBadResponse": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "errSignedOut": "Chưa đăng nhập.",
   "errMicPermission": "Sound Db cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.",
   "errPcm16": "Thiết bị không hỗ trợ thu PCM 16-bit.",
   "errMicOpen": "Không mở được micro: {error}",
@@ -433,7 +402,7 @@
   "proFreeLine": "Bản miễn phí: mọi chức năng đo đều mở; dữ liệu chỉ lưu trên thiết bị này, không gửi lên internet.",
   "proPlaySoon": "Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.",
   "supportTsudev": "Ủng hộ tác giả",
-  "proPayNote": "Thanh toán trên tsudev.com bằng VietQR. Mua xong, mở lại app hoặc bấm Kiểm tra lại.",
+  "proPayNote": "Thanh toán bằng VietQR trên trang web. Mua xong bạn nhận giấy phép .tsulic - nhập ở đây bằng tệp, dán mã hoặc quét QR.",
   "proCheckAgain": "Kiểm tra lại gói Pro",
   "historySearchHint": "Tìm theo nhãn, ghi chú, thiết bị",
   "historyClearSearch": "Xoá từ khoá",
@@ -461,15 +430,6 @@
     }
   },
   "openSettings": "Mở cài đặt",
-  "xdScanTitle": "Quét để đăng nhập",
-  "xdScanHint": "Trên máy tính đã đăng nhập, mở tsudev.com ⇒ Tài khoản ⇒ Đăng nhập trên điện thoại.",
-  "xdNotTsudev": "Mã QR này không phải của TsuMIND.",
-  "xdApproveElsewhere": "Mã này để cho phép một thiết bị mới. Hãy quét bằng app TsuMIND đã đăng nhập.",
-  "xdCameraDenied": "Sound Db cần quyền camera để quét mã. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".",
-  "xdCameraError": "Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".",
-  "xdContinueTitle": "Xác nhận trên trang vừa mở",
-  "xdContinueBody": "Làm theo trang tsudev.com vừa mở: chờ máy tính bấm Cho phép, kiểm tra đúng tài khoản của bạn, gõ mã hiện trên máy tính. Xong thì quay lại đây và bấm Tiếp tục đăng nhập.",
-  "xdContinue": "Tiếp tục đăng nhập",
   "sectionBackup": "Sao lưu và chuyển máy",
   "backupExport": "Xuất dữ liệu (.tsubak)",
   "backupExportHint": "Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính. Miễn phí.",
@@ -527,5 +487,25 @@
   "backupErrNotBackup": "Tệp không phải bản sao lưu Sound Db hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.",
   "backupErrOtherApp": "Đây là bản sao lưu của một app TsuMIND khác.",
   "backupErrNewer": "Tệp do bản Sound Db mới hơn tạo. Hãy cập nhật app rồi nhập lại.",
-  "backupErrIo": "Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập."
+  "backupErrIo": "Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập.",
+  "proActiveStoreLine": "TsuMIND Pro đang hiệu lực qua cửa hàng. Cảm ơn bạn đã ủng hộ tác giả.",
+  "licenseFromFile": "Chọn tệp .tsulic",
+  "licensePaste": "Dán mã",
+  "licenseScan": "Quét mã QR",
+  "licensePasteTitle": "Dán giấy phép",
+  "licensePasteHint": "Dán chuỗi .tsulic nhận được sau khi mua.",
+  "licenseImportAction": "Nhập",
+  "licenseScanHint": "Đưa mã QR của giấy phép .tsulic vào khung. Giấy phép được kiểm ngay trên máy, không gửi đi đâu.",
+  "licenseAdded": "Đã nhập giấy phép.",
+  "licenseErrFile": "Không đọc được tệp giấy phép.",
+  "licenseErrFormat": "Đây không phải giấy phép .tsulic hợp lệ.",
+  "licenseErrSignature": "Chữ ký giấy phép không hợp lệ với bản app này. Hãy cập nhật app hoặc liên hệ người bán.",
+  "licenseErrProduct": "Giấy phép này dành cho sản phẩm khác.",
+  "licenseErrRevoked": "Giấy phép này đã bị thu hồi.",
+  "cameraDenied": "Sound Db cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.",
+  "cameraError": "Không mở được camera. Bạn vẫn có thể chọn tệp hoặc dán mã.",
+  "showBadge": "Hiện huy hiệu",
+  "showBadgeHint": "Chỉ hiện trên máy này.",
+  "wipeLocal": "Xóa dữ liệu trên máy này",
+  "wipeLocalHint": "Xóa lịch sử, hiệu chuẩn, cài đặt và giấy phép đã nhập trên máy này."
 }

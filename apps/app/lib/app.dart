@@ -25,7 +25,7 @@ class SoundDbApp extends StatelessWidget {
       services: services,
       child: ListenableBuilder(
         listenable: Listenable.merge([services.settings, services.pro]),
-        // Q2 (ADR-0009): chủ đề Pro chỉ áp khi JWS còn Pro; tương phản cao của hệ điều hành dùng bảng mặc định
+        // Q2 (ADR-0009): chủ đề Pro chỉ áp khi còn Pro (`.tsulic` / cửa hàng); tương phản cao của hệ điều hành dùng bảng mặc định
         // (highContrastTheme); hết Pro vẫn giữ lựa chọn đã lưu.
         builder: (context, _) => MaterialApp(
           title: 'Sound Db',

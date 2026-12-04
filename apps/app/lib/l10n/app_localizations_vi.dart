@@ -153,9 +153,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTitle => 'Cài đặt';
 
   @override
-  String get sectionAccount => 'Tài khoản';
-
-  @override
   String get sectionCalibration => 'Hiệu chuẩn';
 
   @override
@@ -206,7 +203,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get offlineModeHint =>
-      'Chặn mọi kết nối ra ngoài, kể cả đăng nhập và kiểm tra gói Pro. Đo lường vẫn chạy đủ.';
+      'Chặn mọi kết nối ra ngoài, kể cả kiểm tra gói Pro với cửa hàng. Đo lường vẫn chạy đủ.';
 
   @override
   String get audioNeverLeaves => 'Âm thanh không bao giờ rời thiết bị';
@@ -236,33 +233,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get proTileOn =>
-      'Huy hiệu Pro đang hiện cạnh tên tài khoản. Cảm ơn bạn đã ủng hộ tác giả.';
+      'Huy hiệu Pro đang hiện trong app. Cảm ơn bạn đã ủng hộ tác giả.';
 
   @override
   String get proTileOff =>
       'Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.';
-
-  @override
-  String get guestMode =>
-      'Bạn đang dùng ở chế độ khách - mọi chức năng đo đều mở.';
-
-  @override
-  String signInFailed(String error) {
-    return 'Đăng nhập thất bại: $error';
-  }
-
-  @override
-  String get manageOnWeb => 'Quản lý tài khoản và thiết bị trên web';
-
-  @override
-  String get signOut => 'Đăng xuất';
-
-  @override
-  String get signOutWipe => 'Đăng xuất và xóa dữ liệu cục bộ';
-
-  @override
-  String get signOutWipeHint =>
-      'Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này.';
 
   @override
   String get wipeConfirmTitle => 'Xóa dữ liệu trên máy này?';
@@ -585,41 +560,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nextPage => 'Trang sau';
 
   @override
-  String get errOfflineMode =>
-      'Đang bật Chế độ ngoại tuyến hoàn toàn - tắt nó trong Cài đặt để đăng nhập.';
-
-  @override
-  String get errBrowser => 'Không mở được trình duyệt hệ thống.';
-
-  @override
-  String get errLoginCancelled => 'Đăng nhập bị hủy hoặc bị từ chối.';
-
-  @override
-  String get errStateMismatch =>
-      'Phản hồi đăng nhập không khớp phiên - đã chặn để an toàn.';
-
-  @override
-  String get errNoCode => 'Máy chủ không trả mã đăng nhập.';
-
-  @override
-  String get errLoginTimeout => 'Hết 5 phút chờ đăng nhập - hãy thử lại.';
-
-  @override
-  String get loopbackDone =>
-      'Đã nhận phản hồi đăng nhập. Bạn có thể đóng thẻ này và quay lại Sound Db.';
-
-  @override
-  String get errLoginFailed => 'Đăng nhập thất bại.';
-
-  @override
-  String errBadResponse(String status) {
-    return 'Máy chủ trả dữ liệu không hợp lệ (HTTP $status).';
-  }
-
-  @override
-  String get errSignedOut => 'Chưa đăng nhập.';
-
-  @override
   String get errMicPermission =>
       'Sound Db cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.';
 
@@ -660,7 +600,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get proPayNote =>
-      'Thanh toán trên tsudev.com bằng VietQR. Mua xong, mở lại app hoặc bấm Kiểm tra lại.';
+      'Thanh toán bằng VietQR trên trang web. Mua xong bạn nhận giấy phép .tsulic - nhập ở đây bằng tệp, dán mã hoặc quét QR.';
 
   @override
   String get proCheckAgain => 'Kiểm tra lại gói Pro';
@@ -705,38 +645,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get openSettings => 'Mở cài đặt';
-
-  @override
-  String get xdScanTitle => 'Quét để đăng nhập';
-
-  @override
-  String get xdScanHint =>
-      'Trên máy tính đã đăng nhập, mở tsudev.com ⇒ Tài khoản ⇒ Đăng nhập trên điện thoại.';
-
-  @override
-  String get xdNotTsudev => 'Mã QR này không phải của TsuMIND.';
-
-  @override
-  String get xdApproveElsewhere =>
-      'Mã này để cho phép một thiết bị mới. Hãy quét bằng app TsuMIND đã đăng nhập.';
-
-  @override
-  String get xdCameraDenied =>
-      'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".';
-
-  @override
-  String get xdCameraError =>
-      'Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".';
-
-  @override
-  String get xdContinueTitle => 'Xác nhận trên trang vừa mở';
-
-  @override
-  String get xdContinueBody =>
-      'Làm theo trang tsudev.com vừa mở: chờ máy tính bấm Cho phép, kiểm tra đúng tài khoản của bạn, gõ mã hiện trên máy tính. Xong thì quay lại đây và bấm Tiếp tục đăng nhập.';
-
-  @override
-  String get xdContinue => 'Tiếp tục đăng nhập';
 
   @override
   String get sectionBackup => 'Sao lưu và chuyển máy';
@@ -825,4 +733,70 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get backupErrIo =>
       'Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập.';
+
+  @override
+  String get proActiveStoreLine =>
+      'TsuMIND Pro đang hiệu lực qua cửa hàng. Cảm ơn bạn đã ủng hộ tác giả.';
+
+  @override
+  String get licenseFromFile => 'Chọn tệp .tsulic';
+
+  @override
+  String get licensePaste => 'Dán mã';
+
+  @override
+  String get licenseScan => 'Quét mã QR';
+
+  @override
+  String get licensePasteTitle => 'Dán giấy phép';
+
+  @override
+  String get licensePasteHint => 'Dán chuỗi .tsulic nhận được sau khi mua.';
+
+  @override
+  String get licenseImportAction => 'Nhập';
+
+  @override
+  String get licenseScanHint =>
+      'Đưa mã QR của giấy phép .tsulic vào khung. Giấy phép được kiểm ngay trên máy, không gửi đi đâu.';
+
+  @override
+  String get licenseAdded => 'Đã nhập giấy phép.';
+
+  @override
+  String get licenseErrFile => 'Không đọc được tệp giấy phép.';
+
+  @override
+  String get licenseErrFormat => 'Đây không phải giấy phép .tsulic hợp lệ.';
+
+  @override
+  String get licenseErrSignature =>
+      'Chữ ký giấy phép không hợp lệ với bản app này. Hãy cập nhật app hoặc liên hệ người bán.';
+
+  @override
+  String get licenseErrProduct => 'Giấy phép này dành cho sản phẩm khác.';
+
+  @override
+  String get licenseErrRevoked => 'Giấy phép này đã bị thu hồi.';
+
+  @override
+  String get cameraDenied =>
+      'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.';
+
+  @override
+  String get cameraError =>
+      'Không mở được camera. Bạn vẫn có thể chọn tệp hoặc dán mã.';
+
+  @override
+  String get showBadge => 'Hiện huy hiệu';
+
+  @override
+  String get showBadgeHint => 'Chỉ hiện trên máy này.';
+
+  @override
+  String get wipeLocal => 'Xóa dữ liệu trên máy này';
+
+  @override
+  String get wipeLocalHint =>
+      'Xóa lịch sử, hiệu chuẩn, cài đặt và giấy phép đã nhập trên máy này.';
 }

@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.g.dart';
 import '../widgets/common.dart';
+import 'license_import.dart';
 import 'pro_service.dart';
 
 /// Giá TsuMIND Pro trên web (VNĐ đã gồm thuế, PRODUCT_POLICY 7.2). Bản cửa hàng hiện giá cửa hàng trả về.
@@ -19,18 +20,17 @@ const soundDbProBenefits = {ProBenefit.badge, ProBenefit.proTheme};
 
 String _date(DateTime d) => formatDate(d.toLocal());
 
-/// Màn Pro / Ủng hộ - lối vào thụ động từ Cài đặt › Tài khoản (PRODUCT_POLICY 3.7.2), không bao giờ tự hiện.
+/// Màn Pro / Ủng hộ - lối vào thụ động từ Cài đặt › TsuMIND Pro (PRODUCT_POLICY 3.7.2), không bao giờ tự hiện.
 ///
-/// Trạng thái gói của tài khoản ở trên; phần mua là `ProPurchaseSheet` dùng chung (câu định vị → quyền lợi đang chạy
-/// thật → điều khoản 7.5 + liên kết → ô xác nhận không chọn sẵn → nút mua vô hiệu tới khi đánh dấu). Ngoài cửa hàng ⇒
-/// thanh toán trên tsudev.com (không nhúng thanh toán vào app). Bản Play ⇒ không dẫn ra web (Play Billing nối sau, B2).
+/// Trạng thái quyền lợi TRÊN THIẾT BỊ (ADR-0008) + ba lối nhập `.tsulic` (tệp, dán, QR - 7.4) ở trên; phần mua là
+/// `ProPurchaseSheet` dùng chung. Ngoài cửa hàng ⇒ thanh toán VietQR trên trang web (không nhúng thanh toán, không kèm
+/// định danh), chủ dự án gửi `.tsulic`. Bản Play ⇒ không dẫn ra web; Pro đọc từ Play Billing.
 class ProPage extends StatelessWidget {
   const ProPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final services = AppScope.of(context);
-    final pro = services.pro;
+    final pro = AppScope.of(context).pro;
     final p = context.palette;
     final l = context.l10n;
     void open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -42,7 +42,7 @@ class ProPage extends StatelessWidget {
           final until = pro.proUntil;
           final active = pro.isPro;
           // Màn mua dùng chung tự cuộn (SingleChildScrollView) ⇒ KHÔNG lồng trong ListView: phần trạng thái ở trên (tối đa
-          // 40 % chiều cao, tự cuộn khi chữ cỡ lớn), màn mua chiếm phần còn lại.
+          // 45 % chiều cao, tự cuộn khi chữ cỡ lớn), màn mua chiếm phần còn lại.
           final status = Padding(
             padding: const EdgeInsets.fromLTRB(SdbSpacing.s6, SdbSpacing.s4, SdbSpacing.s6, 0),
             child: Column(
@@ -53,15 +53,15 @@ class ProPage extends StatelessWidget {
                     Expanded(
                       child: Text(l.proStatus, style: const TextStyle(fontWeight: FontWeight.w600)),
                     ),
-                    TsuBadge(kind: pro.state.badge),
+                    TsuBadge(kind: pro.status.badge(DateTime.now())),
                   ],
                 ),
                 const SizedBox(height: SdbSpacing.s2),
                 Text(
                   key: const Key('pro-status-line'),
                   active
-                      ? l.proActiveLine(_date(until!))
-                      : until != null && until.millisecondsSinceEpoch > 0
+                      ? (until == null ? l.proActiveStoreLine : l.proActiveLine(_date(until)))
+                      : until != null
                       ? l.proExpiredLine(_date(until))
                       : l.proFreeLine,
                   style: TextStyle(color: p.textSecondary),
@@ -73,7 +73,26 @@ class ProPage extends StatelessWidget {
                 Wrap(
                   spacing: SdbSpacing.s2,
                   children: [
-                    if (services.auth.signedIn)
+                    TextButton.icon(
+                      key: const Key('license-file'),
+                      onPressed: () => LicenseImport.fromFile(context),
+                      icon: const Icon(Icons.file_open_outlined),
+                      label: Text(l.licenseFromFile),
+                    ),
+                    TextButton.icon(
+                      key: const Key('license-paste'),
+                      onPressed: () => LicenseImport.fromPaste(context),
+                      icon: const Icon(Icons.content_paste),
+                      label: Text(l.licensePaste),
+                    ),
+                    if (LicenseImport.scanSupported)
+                      TextButton.icon(
+                        key: const Key('license-scan'),
+                        onPressed: () => LicenseImport.fromQr(context),
+                        icon: const Icon(Icons.qr_code_scanner),
+                        label: Text(l.licenseScan),
+                      ),
+                    if (isPlayBuild)
                       TextButton.icon(
                         onPressed: () => pro.refresh(),
                         icon: const Icon(Icons.refresh),
@@ -97,7 +116,7 @@ class ProPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: box.maxHeight * 0.4),
+                  constraints: BoxConstraints(maxHeight: box.maxHeight * 0.45),
                   child: SingleChildScrollView(child: status),
                 ),
                 Expanded(

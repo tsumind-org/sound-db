@@ -13,9 +13,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **S8 quyền lợi `.tsulic`** (phiếu HD-0013, `docs/PLAN.md` Phase S8): nâng tsumind_ui v0.14.0, `TsuLicenseStore` +
-  `TsuProStatus`, gỡ đăng nhập/JWS/kênh RP ⇒ đóng XK-0003 "đã gỡ". 👤 cần cấp khoá CÔNG KHAI `tsu-lic-<năm>` cho `sounddb`.
-- [ ] 👤 XK-0003 (khoá RP sound-db coi như đã lộ): agent đề xuất gỡ ở S8 thay vì xoay; muốn xoay ngay thì báo.
+- [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent
+  thêm vào `apps/app/lib/pro/license_keys.dart` (bảng đang RỖNG ⇒ mọi `.tsulic` bị từ chối, app ở bản miễn phí). Người đã mua Pro
+  theo tài khoản ⇒ chủ dự án cấp `.tsulic` (NB1R mục 3).
+- [ ] S8 phần sau deploy: xoá secret Worker `RP_PRIVATE_JWK` + `~/.config/tsudev/sounddb/rp-private.jwk`, phiếu tsumind gỡ
+  `rpPublicJwk` ⇒ đóng XK-0003 "đã gỡ" (xem dòng "Đã hoàn thành" 04/12 S8).
 - [ ] Phiếu mở chưa xử lý (04/12): UT1 (bỏ job CI iOS/macOS - "Dựng kiểm iOS + macOS" đang là check bắt buộc), NB1R, NN1, TK1-ADR3,
   HD-0007 (đổi sang tsumind), HD-0011, DP-0001/0003/0005, XD-0002, FM1, HD3/HD4R/HD9R/HH1, KN5R/KN9R, RQ1.
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
@@ -66,6 +68,12 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 - phiên sound-db (S8): **Quyền lợi Pro trên thiết bị** (ADR-0010, phiếu HD-0013): `tsumind_ui` v0.14.0;
+  `ProService` = `TsuLicenseStore` + Play Billing (`in_app_purchase_android`, chỉ bản `SOUNDDB_STORE=play`); nhập `.tsulic` tệp/dán/QR;
+  công tắc hiện/ẩn huy hiệu; gỡ `AuthService`/đăng nhập/QR/scheme callback/`app_links`/`http`/`crypto`; lần mở đầu xoá
+  `tsu.entitlements.*`, `tsu.installation_id`, refresh token. Máy chủ gỡ kênh RP + `/me/entitlements` + bảng `entitlements` (0005);
+  web bỏ khối trạng thái Pro. Test: app 104, máy chủ 22. `revokedIds` rỗng (B.4).
 
 - 04/12/2026 - phiên sound-db-65: **S4 `.tsubak` XONG** (PR #88, squash): Cài đặt › Sao lưu và chuyển máy xuất/nhập Lịch sử +
   hiệu chuẩn qua tsulink ghim `v0.11.0` (SHA `3bfd5c5`, phiếu TL8 ĐÓNG); thêm nhánh lỗi `TsubakSourceChanged`/`TsubakCancelled`.

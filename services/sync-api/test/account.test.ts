@@ -35,7 +35,7 @@ describe('tài khoản - dữ liệu đo không lên máy chủ (ADR-0009, PRODU
     const res = await call('/api/v1/me/export', { headers: a });
     expect(res.status).toBe(200);
     const body = (await res.json()) as Record<string, unknown>;
-    expect(Object.keys(body).sort()).toEqual(['activity', 'devices', 'entitlement', 'exported_at', 'user']);
+    expect(Object.keys(body).sort()).toEqual(['activity', 'devices', 'exported_at', 'user']);
     expect(body).not.toHaveProperty('records');
     expect((body.devices as unknown[]).length).toBe(1);
   });
@@ -56,6 +56,16 @@ describe('tài khoản - dữ liệu đo không lên máy chủ (ADR-0009, PRODU
     const res = await call(`/api/v1/me/devices/${me.current_device_id}`, { method: 'DELETE', headers: a });
     expect(res.status).toBe(204);
     expect((await call('/api/v1/me', { headers: a })).status).toBe(401);
+  });
+
+  it('S8 (ADR-0008): không còn quyền lợi trên máy chủ - /me/entitlements 404, /me không có `pro`, bảng đã bỏ', async () => {
+    const a = await login('no-entitlements');
+    expect((await call('/api/v1/me/entitlements', { headers: a })).status).toBe(404);
+    const me = (await (await call('/api/v1/me', { headers: a })).json()) as Record<string, unknown>;
+    expect(me).not.toHaveProperty('pro');
+    const t = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'entitlements'").all();
+    expect(t.results).toHaveLength(0);
+    expect(env).not.toHaveProperty('RP_PRIVATE_JWK');
   });
 
   it('dọn dữ liệu hết hạn không lỗi', async () => {

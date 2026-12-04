@@ -14,7 +14,6 @@ import 'package:sound_db/l10n/l10n.dart';
 import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
-import 'package:sound_db/sync/auth_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Future<LocalStore> freshStore() async {
@@ -26,13 +25,11 @@ Future<LocalStore> freshStore() async {
 Future<AppServices> services(LocalStore store) async {
   final settings = Settings(store);
   await settings.load();
-  final auth = AuthService(settings);
-  final pro = ProService(store, auth, settings);
+  final pro = ProService(store);
   return AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
-    auth: auth,
     pro: pro,
     deviceModel: 'test',
   );
@@ -149,10 +146,20 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      for (final label in ['Analysis', 'Spectrogram', 'Octave bands', 'Tools', 'Signal generator', 'Pink noise', 'History', 'Settings']) {
+      for (final label in [
+        'Analysis',
+        'Spectrogram',
+        'Octave bands',
+        'Tools',
+        'Signal generator',
+        'Pink noise',
+        'History',
+        'Settings',
+      ]) {
         await go(label);
       }
-      expect(find.text('Sign in with browser'), findsOneWidget);
+      expect(find.text('Free version'), findsOneWidget);
+      expect(find.textContaining('Sign in'), findsNothing);
       // Neo vào danh sách của trang Cài đặt (không neo vào một ô: ListView lười gỡ ô đã cuộn khỏi màn hình).
       final list = find.descendant(of: find.byType(SettingsPage), matching: find.byType(Scrollable)).first;
       await tester.scrollUntilVisible(find.text('System default'), 100, scrollable: list);

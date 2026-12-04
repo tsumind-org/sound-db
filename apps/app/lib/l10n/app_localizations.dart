@@ -368,12 +368,6 @@ abstract class AppLocalizations {
   /// **'Cài đặt'**
   String get settingsTitle;
 
-  /// No description provided for @sectionAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản'**
-  String get sectionAccount;
-
   /// No description provided for @sectionCalibration.
   ///
   /// In vi, this message translates to:
@@ -467,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineModeHint.
   ///
   /// In vi, this message translates to:
-  /// **'Chặn mọi kết nối ra ngoài, kể cả đăng nhập và kiểm tra gói Pro. Đo lường vẫn chạy đủ.'**
+  /// **'Chặn mọi kết nối ra ngoài, kể cả kiểm tra gói Pro với cửa hàng. Đo lường vẫn chạy đủ.'**
   String get offlineModeHint;
 
   /// No description provided for @audioNeverLeaves.
@@ -515,7 +509,7 @@ abstract class AppLocalizations {
   /// No description provided for @proTileOn.
   ///
   /// In vi, this message translates to:
-  /// **'Huy hiệu Pro đang hiện cạnh tên tài khoản. Cảm ơn bạn đã ủng hộ tác giả.'**
+  /// **'Huy hiệu Pro đang hiện trong app. Cảm ơn bạn đã ủng hộ tác giả.'**
   String get proTileOn;
 
   /// No description provided for @proTileOff.
@@ -523,42 +517,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.'**
   String get proTileOff;
-
-  /// No description provided for @guestMode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn đang dùng ở chế độ khách - mọi chức năng đo đều mở.'**
-  String get guestMode;
-
-  /// No description provided for @signInFailed.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập thất bại: {error}'**
-  String signInFailed(String error);
-
-  /// No description provided for @manageOnWeb.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quản lý tài khoản và thiết bị trên web'**
-  String get manageOnWeb;
-
-  /// No description provided for @signOut.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng xuất'**
-  String get signOut;
-
-  /// No description provided for @signOutWipe.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng xuất và xóa dữ liệu cục bộ'**
-  String get signOutWipe;
-
-  /// No description provided for @signOutWipeHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xóa lịch sử, hiệu chuẩn và cài đặt trên máy này.'**
-  String get signOutWipeHint;
 
   /// No description provided for @wipeConfirmTitle.
   ///
@@ -1106,66 +1064,6 @@ abstract class AppLocalizations {
   /// **'Trang sau'**
   String get nextPage;
 
-  /// No description provided for @errOfflineMode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang bật Chế độ ngoại tuyến hoàn toàn - tắt nó trong Cài đặt để đăng nhập.'**
-  String get errOfflineMode;
-
-  /// No description provided for @errBrowser.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không mở được trình duyệt hệ thống.'**
-  String get errBrowser;
-
-  /// No description provided for @errLoginCancelled.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập bị hủy hoặc bị từ chối.'**
-  String get errLoginCancelled;
-
-  /// No description provided for @errStateMismatch.
-  ///
-  /// In vi, this message translates to:
-  /// **'Phản hồi đăng nhập không khớp phiên - đã chặn để an toàn.'**
-  String get errStateMismatch;
-
-  /// No description provided for @errNoCode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Máy chủ không trả mã đăng nhập.'**
-  String get errNoCode;
-
-  /// No description provided for @errLoginTimeout.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hết 5 phút chờ đăng nhập - hãy thử lại.'**
-  String get errLoginTimeout;
-
-  /// No description provided for @loopbackDone.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã nhận phản hồi đăng nhập. Bạn có thể đóng thẻ này và quay lại Sound Db.'**
-  String get loopbackDone;
-
-  /// No description provided for @errLoginFailed.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập thất bại.'**
-  String get errLoginFailed;
-
-  /// No description provided for @errBadResponse.
-  ///
-  /// In vi, this message translates to:
-  /// **'Máy chủ trả dữ liệu không hợp lệ (HTTP {status}).'**
-  String errBadResponse(String status);
-
-  /// No description provided for @errSignedOut.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa đăng nhập.'**
-  String get errSignedOut;
-
   /// No description provided for @errMicPermission.
   ///
   /// In vi, this message translates to:
@@ -1229,7 +1127,7 @@ abstract class AppLocalizations {
   /// No description provided for @proPayNote.
   ///
   /// In vi, this message translates to:
-  /// **'Thanh toán trên tsudev.com bằng VietQR. Mua xong, mở lại app hoặc bấm Kiểm tra lại.'**
+  /// **'Thanh toán bằng VietQR trên trang web. Mua xong bạn nhận giấy phép .tsulic - nhập ở đây bằng tệp, dán mã hoặc quét QR.'**
   String get proPayNote;
 
   /// No description provided for @proCheckAgain.
@@ -1309,60 +1207,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mở cài đặt'**
   String get openSettings;
-
-  /// No description provided for @xdScanTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quét để đăng nhập'**
-  String get xdScanTitle;
-
-  /// No description provided for @xdScanHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Trên máy tính đã đăng nhập, mở tsudev.com ⇒ Tài khoản ⇒ Đăng nhập trên điện thoại.'**
-  String get xdScanHint;
-
-  /// No description provided for @xdNotTsudev.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã QR này không phải của TsuMIND.'**
-  String get xdNotTsudev;
-
-  /// No description provided for @xdApproveElsewhere.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã này để cho phép một thiết bị mới. Hãy quét bằng app TsuMIND đã đăng nhập.'**
-  String get xdApproveElsewhere;
-
-  /// No description provided for @xdCameraDenied.
-  ///
-  /// In vi, this message translates to:
-  /// **'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".'**
-  String get xdCameraDenied;
-
-  /// No description provided for @xdCameraError.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không mở được camera. Bạn vẫn có thể đăng nhập bằng nút \"Đăng nhập trên trình duyệt\".'**
-  String get xdCameraError;
-
-  /// No description provided for @xdContinueTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xác nhận trên trang vừa mở'**
-  String get xdContinueTitle;
-
-  /// No description provided for @xdContinueBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Làm theo trang tsudev.com vừa mở: chờ máy tính bấm Cho phép, kiểm tra đúng tài khoản của bạn, gõ mã hiện trên máy tính. Xong thì quay lại đây và bấm Tiếp tục đăng nhập.'**
-  String get xdContinueBody;
-
-  /// No description provided for @xdContinue.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếp tục đăng nhập'**
-  String get xdContinue;
 
   /// No description provided for @sectionBackup.
   ///
@@ -1507,6 +1351,126 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập.'**
   String get backupErrIo;
+
+  /// No description provided for @proActiveStoreLine.
+  ///
+  /// In vi, this message translates to:
+  /// **'TsuMIND Pro đang hiệu lực qua cửa hàng. Cảm ơn bạn đã ủng hộ tác giả.'**
+  String get proActiveStoreLine;
+
+  /// No description provided for @licenseFromFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tệp .tsulic'**
+  String get licenseFromFile;
+
+  /// No description provided for @licensePaste.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán mã'**
+  String get licensePaste;
+
+  /// No description provided for @licenseScan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét mã QR'**
+  String get licenseScan;
+
+  /// No description provided for @licensePasteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán giấy phép'**
+  String get licensePasteTitle;
+
+  /// No description provided for @licensePasteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán chuỗi .tsulic nhận được sau khi mua.'**
+  String get licensePasteHint;
+
+  /// No description provided for @licenseImportAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập'**
+  String get licenseImportAction;
+
+  /// No description provided for @licenseScanHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa mã QR của giấy phép .tsulic vào khung. Giấy phép được kiểm ngay trên máy, không gửi đi đâu.'**
+  String get licenseScanHint;
+
+  /// No description provided for @licenseAdded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhập giấy phép.'**
+  String get licenseAdded;
+
+  /// No description provided for @licenseErrFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được tệp giấy phép.'**
+  String get licenseErrFile;
+
+  /// No description provided for @licenseErrFormat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây không phải giấy phép .tsulic hợp lệ.'**
+  String get licenseErrFormat;
+
+  /// No description provided for @licenseErrSignature.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ ký giấy phép không hợp lệ với bản app này. Hãy cập nhật app hoặc liên hệ người bán.'**
+  String get licenseErrSignature;
+
+  /// No description provided for @licenseErrProduct.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy phép này dành cho sản phẩm khác.'**
+  String get licenseErrProduct;
+
+  /// No description provided for @licenseErrRevoked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy phép này đã bị thu hồi.'**
+  String get licenseErrRevoked;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.'**
+  String get cameraDenied;
+
+  /// No description provided for @cameraError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được camera. Bạn vẫn có thể chọn tệp hoặc dán mã.'**
+  String get cameraError;
+
+  /// No description provided for @showBadge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện huy hiệu'**
+  String get showBadge;
+
+  /// No description provided for @showBadgeHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ hiện trên máy này.'**
+  String get showBadgeHint;
+
+  /// No description provided for @wipeLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa dữ liệu trên máy này'**
+  String get wipeLocal;
+
+  /// No description provided for @wipeLocalHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa lịch sử, hiệu chuẩn, cài đặt và giấy phép đã nhập trên máy này.'**
+  String get wipeLocalHint;
 }
 
 class _AppLocalizationsDelegate

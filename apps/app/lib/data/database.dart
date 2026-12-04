@@ -214,9 +214,10 @@ class LocalStore {
     Map<String, Object?> data,
     DateTime updatedAt,
     bool deleted,
-    bool dirty,
-  ) async {
-    await _db.insert(table, {
+    bool dirty, {
+    DatabaseExecutor? db,
+  }) async {
+    await (db ?? _db).insert(table, {
       'id': id,
       'data': jsonEncode(data),
       'updated_at': updatedAt.toUtc().millisecondsSinceEpoch,
@@ -225,7 +226,7 @@ class LocalStore {
       if (table == 'sessions') 'started_at': startedAtMs(data),
       if (table == 'sessions') 'search_norm': searchNorm(data),
     }, conflictAlgorithm: ConflictAlgorithm.replace);
-    changes.value++;
+    if (db == null) changes.value++;
   }
 
   static String tableOf(String kind) => switch (kind) {
@@ -235,14 +236,32 @@ class LocalStore {
   };
 
   /// Áp bản ghi từ nguồn ngoài (nhập `.tsubak`, Tsu Link - ADR-0009) theo "ghi sau thắng": bỏ qua nếu bản cục bộ
-  /// đã sửa và mới hơn.
+  /// mới hơn hoặc cùng mốc (nhập lại cùng tệp không ghi gì). Không còn máy chủ nên không xét `dirty`: bản đã nhập
+  /// trước (`dirty = 0`) mới hơn cũng không bị tệp cũ đè.
   Future<bool> applyRemote(SyncRecord remote) async {
+    final applied = await _db.transaction((tx) => _applyOne(tx, remote));
+    if (applied) changes.value++;
+    return applied;
+  }
+
+  /// Như [applyRemote] cho cả lô trong MỘT giao dịch (lỗi giữa chừng ⇒ không áp bản nào) và chỉ báo [changes] một
+  /// lần (Lịch sử không tải lại theo từng bản ghi). Trả số bản đã áp.
+  Future<int> applyRemoteAll(List<SyncRecord> records) async {
+    final applied = await _db.transaction((tx) async {
+      var n = 0;
+      for (final r in records) {
+        if (await _applyOne(tx, r)) n++;
+      }
+      return n;
+    });
+    if (applied > 0) changes.value++;
+    return applied;
+  }
+
+  Future<bool> _applyOne(DatabaseExecutor tx, SyncRecord remote) async {
     final table = tableOf(remote.kind);
-    final rows = await _db.query(table, where: 'id = ?', whereArgs: [remote.id], limit: 1);
-    if (rows.isNotEmpty) {
-      final local = rows.first;
-      if (local['dirty'] == 1 && (local['updated_at'] as int) > remote.updatedAt) return false;
-    }
+    final rows = await tx.query(table, columns: ['updated_at'], where: 'id = ?', whereArgs: [remote.id], limit: 1);
+    if (rows.isNotEmpty && (rows.first['updated_at'] as int) >= remote.updatedAt) return false;
     await _upsert(
       table,
       remote.id,
@@ -250,8 +269,29 @@ class LocalStore {
       DateTime.fromMillisecondsSinceEpoch(remote.updatedAt, isUtc: true),
       remote.deleted,
       false,
+      db: tx,
     );
     return true;
+  }
+
+  /// Mọi bản ghi để xuất `.tsubak` (ADR-0009). Bản đã xoá chỉ mang bia mộ (`data` rỗng): máy nhận xoá theo, nhưng
+  /// nội dung người dùng đã xoá không đi theo tệp.
+  Future<List<SyncRecord>> exportRecords() async {
+    final out = <SyncRecord>[];
+    for (final (kind, table) in const [('session', 'sessions'), ('calibration', 'calibrations')]) {
+      final rows = await _db.query(table, orderBy: 'id');
+      for (final r in rows) {
+        final deleted = r['deleted'] == 1;
+        out.add(SyncRecord(
+          kind: kind,
+          id: r['id'] as String,
+          updatedAt: r['updated_at'] as int,
+          deleted: deleted,
+          data: deleted ? const {} : jsonDecode(r['data'] as String) as Map<String, Object?>,
+        ));
+      }
+    }
+    return out;
   }
 
   /// "Đăng xuất và xóa dữ liệu cục bộ" (AUTH_AND_ACCOUNT.md mục 14.2).

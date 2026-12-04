@@ -1363,6 +1363,150 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tiếp tục đăng nhập'**
   String get xdContinue;
+
+  /// No description provided for @sectionBackup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao lưu và chuyển máy'**
+  String get sectionBackup;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất dữ liệu (.tsubak)'**
+  String get backupExport;
+
+  /// No description provided for @backupExportHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính. Miễn phí.'**
+  String get backupExportHint;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập từ tệp .tsubak'**
+  String get backupImport;
+
+  /// No description provided for @backupImportHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gộp vào dữ liệu trên máy này; mỗi bản ghi giữ bản mới hơn.'**
+  String get backupImportHint;
+
+  /// No description provided for @backupEncrypt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã hoá bằng mật khẩu'**
+  String get backupEncrypt;
+
+  /// No description provided for @backupEncryptOffWarning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mã hoá: ai có tệp cũng đọc được lịch sử đo của bạn.'**
+  String get backupEncryptOffWarning;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu'**
+  String get backupPassword;
+
+  /// No description provided for @backupPasswordConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập lại mật khẩu'**
+  String get backupPasswordConfirm;
+
+  /// No description provided for @backupPasswordHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ít nhất {min} ký tự. Quên mật khẩu thì không ai mở được tệp, kể cả TsuMIND.'**
+  String backupPasswordHint(int min);
+
+  /// No description provided for @backupPasswordTooShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu cần ít nhất {min} ký tự.'**
+  String backupPasswordTooShort(int min);
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hai mật khẩu không khớp.'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @backupExportAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất'**
+  String get backupExportAction;
+
+  /// No description provided for @backupImportAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập'**
+  String get backupImportAction;
+
+  /// No description provided for @backupWorking.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xử lý tệp sao lưu…'**
+  String get backupWorking;
+
+  /// No description provided for @backupExported.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xuất {count} bản ghi.'**
+  String backupExported(int count);
+
+  /// No description provided for @backupImported.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhập {sessions} phiên đo và {calibrations} hồ sơ hiệu chuẩn; {skipped} bản ghi giữ nguyên vì trên máy đã có bản mới hơn.'**
+  String backupImported(int sessions, int calibrations, int skipped);
+
+  /// No description provided for @backupPasswordTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp có mật khẩu'**
+  String get backupPasswordTitle;
+
+  /// No description provided for @backupErrWrongPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sai mật khẩu. Chưa có dữ liệu nào được nhập.'**
+  String get backupErrWrongPassword;
+
+  /// No description provided for @backupErrPasswordTooShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu quá ngắn.'**
+  String get backupErrPasswordTooShort;
+
+  /// No description provided for @backupErrNotBackup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp không phải bản sao lưu Sound Db hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.'**
+  String get backupErrNotBackup;
+
+  /// No description provided for @backupErrOtherApp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là bản sao lưu của một app TsuMIND khác.'**
+  String get backupErrOtherApp;
+
+  /// No description provided for @backupErrNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp do bản Sound Db mới hơn tạo. Hãy cập nhật app rồi nhập lại.'**
+  String get backupErrNewer;
+
+  /// No description provided for @backupErrIo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập.'**
+  String get backupErrIo;
 }
 
 class _AppLocalizationsDelegate

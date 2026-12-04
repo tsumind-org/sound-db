@@ -737,4 +737,92 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get xdContinue => 'Tiếp tục đăng nhập';
+
+  @override
+  String get sectionBackup => 'Sao lưu và chuyển máy';
+
+  @override
+  String get backupExport => 'Xuất dữ liệu (.tsubak)';
+
+  @override
+  String get backupExportHint =>
+      'Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính. Miễn phí.';
+
+  @override
+  String get backupImport => 'Nhập từ tệp .tsubak';
+
+  @override
+  String get backupImportHint =>
+      'Gộp vào dữ liệu trên máy này; mỗi bản ghi giữ bản mới hơn.';
+
+  @override
+  String get backupEncrypt => 'Mã hoá bằng mật khẩu';
+
+  @override
+  String get backupEncryptOffWarning =>
+      'Không mã hoá: ai có tệp cũng đọc được lịch sử đo của bạn.';
+
+  @override
+  String get backupPassword => 'Mật khẩu';
+
+  @override
+  String get backupPasswordConfirm => 'Nhập lại mật khẩu';
+
+  @override
+  String backupPasswordHint(int min) {
+    return 'Ít nhất $min ký tự. Quên mật khẩu thì không ai mở được tệp, kể cả TsuMIND.';
+  }
+
+  @override
+  String backupPasswordTooShort(int min) {
+    return 'Mật khẩu cần ít nhất $min ký tự.';
+  }
+
+  @override
+  String get backupPasswordMismatch => 'Hai mật khẩu không khớp.';
+
+  @override
+  String get backupExportAction => 'Xuất';
+
+  @override
+  String get backupImportAction => 'Nhập';
+
+  @override
+  String get backupWorking => 'Đang xử lý tệp sao lưu…';
+
+  @override
+  String backupExported(int count) {
+    return 'Đã xuất $count bản ghi.';
+  }
+
+  @override
+  String backupImported(int sessions, int calibrations, int skipped) {
+    return 'Đã nhập $sessions phiên đo và $calibrations hồ sơ hiệu chuẩn; $skipped bản ghi giữ nguyên vì trên máy đã có bản mới hơn.';
+  }
+
+  @override
+  String get backupPasswordTitle => 'Tệp có mật khẩu';
+
+  @override
+  String get backupErrWrongPassword =>
+      'Sai mật khẩu. Chưa có dữ liệu nào được nhập.';
+
+  @override
+  String get backupErrPasswordTooShort => 'Mật khẩu quá ngắn.';
+
+  @override
+  String get backupErrNotBackup =>
+      'Tệp không phải bản sao lưu Sound Db hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.';
+
+  @override
+  String get backupErrOtherApp =>
+      'Đây là bản sao lưu của một app TsuMIND khác.';
+
+  @override
+  String get backupErrNewer =>
+      'Tệp do bản Sound Db mới hơn tạo. Hãy cập nhật app rồi nhập lại.';
+
+  @override
+  String get backupErrIo =>
+      'Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập.';
 }

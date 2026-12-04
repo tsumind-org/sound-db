@@ -60,8 +60,21 @@ Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai
 
 ## Phase S4 - Xuất/nhập `.tsubak`
 
-- [ ] Đọc `LOCAL_SYNC.md` mục 9 + vector của `tsulink`; xuất/nhập Lịch sử + hiệu chuẩn ra `.tsubak` (mã hoá tuỳ chọn),
+- [x] Đọc `LOCAL_SYNC.md` mục 9 + vector của `tsulink`; xuất/nhập Lịch sử + hiệu chuẩn ra `.tsubak` (mã hoá tuỳ chọn),
   miễn phí; test bằng vector chuẩn.
+
+Tiến độ 01/12 (nhánh `feat/s4-tsubak`): tsulink 0.7.0 (phiếu TB1) có `tsubakWrite/Read/Inspect` qua Dart. App:
+`lib/data/backup.dart` (`records.json` + `sessions.csv` + `calibrations.csv`, kiểm cả tệp trước khi áp, gộp "ghi sau
+thắng" trong MỘT giao dịch - `applyRemoteAll`; bỏ điều kiện `dirty` vì không còn máy chủ), `tsubak_archive.dart` (bọc
+tsulink, nạp thư viện khi dùng lần đầu), Cài đặt › Sao lưu và chuyển máy (mã hoá mặc định BẬT, ≥ 10 ký tự). Bia mộ đi
+theo tệp không kèm nội dung đã xoá. Offset hiệu chuẩn đang dùng KHÔNG đổi khi nhập (mỗi micro một offset).
+Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` không nén ⇒ APK arm64 24,1 → ~28,7 MB vượt cổng
+25 MB ⇒ bật `jniLibs.useLegacyPackaging = true` (nén; đánh đổi: giải nén lúc cài). Đo bằng đóng gói lại APK
+26.12.0101 + `.so` tsulink arm64, nén thư viện: 13,0 MB (dựng gradle tại máy bị OOM - WSL 7,8 GB; cổng thật ở release.yml). Test: `backup_test.dart` (bản giả),
+`backup_dialog_test.dart`, `tsubak_native_test.dart` (thư viện thật + vector `tsubak-vectors-v1.json`, CI chạy sau
+`flutter build linux`). **Từng chặn (phiếu tsulink TB2, ĐÃ SỬA ở `f245a3b`)**: cargokit không đóng gói `libtsulink_dart` vào app (tên gói Rust
+`tsulink-dart` có gạch ngang ⇒ tìm `libtsulink-dart.*`) - CI #88 đỏ Linux + iOS; sửa (đổi `package.name` thành
+`tsulink_dart`) đã kiểm chứng tại máy, chờ repo tsulink sửa + gắn thẻ. XONG 04/12: ghim tsulink `v0.11.0` (SHA `3bfd5c5`, phiếu TL8), CI PR #88 xanh (110 + 4 test thư viện thật); gộp squash ⇒ commit `441d09d` (chuỗi giả GitGuardian) không vào lịch sử main.
 
 ## Phase S5 - Q2 giao diện Pro
 
@@ -77,3 +90,16 @@ Nghiệm thu: `npm test && npm run build`, `astro check` sạch, grep công khai
 - [x] Bản phát hành 26.12.0101 (01/12/2026; ghi chú: bỏ đồng bộ đám mây, Pro tự nguyện + chủ đề màu); cập nhật hàng
   sound-db ở phiếu gốc PRO3/SYN1.
 - [ ] Máy thật: đo bằng proxy 0 byte dữ liệu đo ra internet; đóng bản sao phiếu PRO3/SYN1 sau S4/S6.
+
+## Phase S8 - Quyền lợi Pro trên thiết bị (`.tsulic`, phiếu HD-0013, ADR-0008)
+
+- [ ] Nâng `tsumind_ui` lên `v0.14.0` (gồm HD-0010/HD-0011 v0.13.0); test.
+- [ ] Thay `EntitlementsRepository`/`EntitlementState` bằng `TsuLicenseStore` + `TsuProStatus`;
+  `TsuLicenseVerifier(product: 'sounddb', publicKeys: {...})` với khoá công khai THẬT do chủ dự án cấp (chưa có ⇒ 👤 STATE);
+  `revokedIds` từ `revoked_lic` của bản kê phiên bản đã kiểm chữ ký.
+- [ ] Nhập `.tsulic`: chọn tệp, dán chuỗi, quét QR. Bản Play: `queryPurchasesAsync` có `tsudev_pro` ⇒ `TsuProStatus.activeNow()`.
+- [ ] Huy hiệu `status.badge(...)`, chủ đề Pro `status.isPro(now)`, nhắc gia hạn `maybeShowProRenewal`.
+- [ ] Gỡ đăng nhập/QR/`/me/entitlements`/mã cài đặt khỏi app; xoá khoá cục bộ `tsu.entitlements.jws|jwks`, `tsu.installation_id`
+  ở lần chạy đầu (gọi `removeLegacyLocalKeys` của tsumind_ui). Máy chủ: gỡ kênh RP (`RP_PRIVATE_JWK`) ⇒ đóng XK-0003 bằng "đã gỡ" (xoá khoá + báo tsumind gỡ `rpPublicJwk`).
+- Tiêu chí: app không gọi máy chủ quyền lợi/đăng nhập; huy hiệu, chủ đề, nhắc gia hạn chạy từ `.tsulic`/cửa hàng; test đạt; điền
+  HD-0013 mục 7 + báo `tsudev-ui-flutter`.

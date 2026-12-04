@@ -11,6 +11,7 @@ import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/common.dart';
 import '../account/account_actions.dart';
+import 'backup_section.dart';
 import 'calibration.dart';
 
 const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.12.0101');
@@ -45,6 +46,8 @@ class SettingsPage extends StatelessWidget {
                   : l.notCalibratedOffset(formatDb(settings.calibrationOffsetDb, digits: 0))),
               onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const CalibrationPage())),
             ),
+            header(l.sectionBackup),
+            const BackupSection(),
             header(l.sectionTheme),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: SdbSpacing.s4),

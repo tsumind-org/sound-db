@@ -60,6 +60,15 @@ dependencies:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
       ref: v0.12.0
+  # Sao lưu `.tsubak` (LOCAL_SYNC.md mục 9, ADR-0002 tsulink): mật mã Rust dùng chung, KHÔNG viết lại. Plugin FFI dựng
+  # Rust lúc build (cargokit) ⇒ máy dựng cần rustup; .so arm64 ~4,4 MB (Android nén thư viện gốc - build.gradle.kts).
+  tsulink:
+    git:
+      url: https://github.com/tsumind-org/tsulink.git
+      ref: 3bfd5c5031c67fc3ab63987a2a831876fb14225c  # v0.11.0 (ghim SHA, thẻ có thể dời; API Dart giữ từ v0.7.0)
+      path: bindings/dart
+  # PHẢI trùng bản tsulink ghim (test nạp .so dựng sẵn qua ExternalLibrary).
+  flutter_rust_bridge: 2.13.0
 
 dev_dependencies:
   flutter_test:

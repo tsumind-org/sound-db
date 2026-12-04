@@ -747,4 +747,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xdContinue => 'Continue signing in';
+
+  @override
+  String get sectionBackup => 'Backup and transfer';
+
+  @override
+  String get backupExport => 'Export data (.tsubak)';
+
+  @override
+  String get backupExportHint =>
+      'Measurement history and calibration profiles, with JSON and CSV you can open in a spreadsheet. Free.';
+
+  @override
+  String get backupImport => 'Import from a .tsubak file';
+
+  @override
+  String get backupImportHint =>
+      'Merged into the data on this device; each record keeps its newer copy.';
+
+  @override
+  String get backupEncrypt => 'Encrypt with a password';
+
+  @override
+  String get backupEncryptOffWarning =>
+      'Not encrypted: anyone with the file can read your measurement history.';
+
+  @override
+  String get backupPassword => 'Password';
+
+  @override
+  String get backupPasswordConfirm => 'Repeat password';
+
+  @override
+  String backupPasswordHint(int min) {
+    return 'At least $min characters. If you forget it, nobody can open the file, not even TsuMIND.';
+  }
+
+  @override
+  String backupPasswordTooShort(int min) {
+    return 'The password needs at least $min characters.';
+  }
+
+  @override
+  String get backupPasswordMismatch => 'The passwords do not match.';
+
+  @override
+  String get backupExportAction => 'Export';
+
+  @override
+  String get backupImportAction => 'Import';
+
+  @override
+  String get backupWorking => 'Working on the backup file…';
+
+  @override
+  String backupExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count records.',
+      one: 'Exported 1 record.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupImported(int sessions, int calibrations, int skipped) {
+    return 'Imported $sessions measurement sessions and $calibrations calibration profiles; $skipped records were kept because this device already has a newer copy.';
+  }
+
+  @override
+  String get backupPasswordTitle => 'This file has a password';
+
+  @override
+  String get backupErrWrongPassword => 'Wrong password. Nothing was imported.';
+
+  @override
+  String get backupErrPasswordTooShort => 'The password is too short.';
+
+  @override
+  String get backupErrNotBackup =>
+      'This is not a valid Sound Db backup or it is damaged. Data on this device is unchanged.';
+
+  @override
+  String get backupErrOtherApp => 'This is a backup from another TsuMIND app.';
+
+  @override
+  String get backupErrNewer =>
+      'This file was made by a newer Sound Db. Update the app, then import again.';
+
+  @override
+  String get backupErrIo =>
+      'Could not read or write the file. Check free space and access permissions.';
 }

@@ -13,6 +13,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **PR Phase S6** (nhánh `feat/s6-tsu-link`, ADR-0011): đồng bộ Lịch sử qua Tsu Link, tsumind_ui v0.17.0, phiếu HD-0028 ĐÓNG - chờ CI +
+  duyệt/gộp. Thử hai máy thật (Android + Windows cùng Wi-Fi; tường lửa Windows hỏi lần đầu) thuộc S7. Tiếp theo (agent): Phase S7.
 - [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent
   thêm vào `apps/app/lib/pro/license_keys.dart` (bảng đang RỖNG ⇒ mọi `.tsulic` bị từ chối, app ở bản miễn phí).
 - [ ] 👤 Duyệt Deploy S8 (migration 0005 bỏ bảng `entitlements` + Worker không kênh RP): https://github.com/tsumind-org/sound-db/actions/runs/47364898179
@@ -22,7 +24,7 @@
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu
   Link. ĐÃ PHÁT HÀNH 26.12.0101 (S1 #78, S2/S3 #79, S5 #80, #83); production chạy migration 0004 (01/12 11:32 UTC).
-  Còn: S4 `.tsubak` + S6 Tsu Link CHỜ tsulink (phiếu TB1); S7 đo proxy trên máy thật (0 byte dữ liệu đo ra internet).
+  Còn: S4 `.tsubak` xong; S6 Tsu Link XONG 05/12 (nhánh `feat/s6-tsu-link`, ADR-0011 - chờ CI + gộp); S7 đo proxy trên máy thật (0 byte dữ liệu đo ra internet).
 - [ ] 👤 MH1 phần chủ dự án: nếu từng chép cả `~/.config/tsudev/android/` (khoá + mật khẩu) ra ngoài máy ⇒ xoá bản đó,
   sao lưu lại theo `docs/DEPLOYMENT.md` 4.1 (keystore và mật khẩu ở HAI nơi).
 - [ ] DL1 (mức CAO, ràng buộc): KHÔNG đổi `CompanyName` Windows (`TsuDEV`), `APPLICATION_ID` Linux `com.tsudev.sounddb`,

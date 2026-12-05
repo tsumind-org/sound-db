@@ -13,6 +13,10 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] 👤 **PR #93 (UT1)**: (1) gỡ check bắt buộc `Dựng kiểm iOS + macOS` khỏi ruleset `main-bao-ve` (id 27421511) - hook chặn agent ghi
+  ruleset (ADR-0014); (2) duyệt PR (chạm workflow - bộ phân loại chặn agent tự duyệt). Rồi gộp #93 → #94 (đồng bộ quy ước v13.37.0, xếp chồng).
+- [ ] **TIẾP THEO (agent): Phase S6** - hết chặn (xem PLAN S6). Sau đó: HD-0018 chỉ tiếng Việt (PR riêng), NB1R (`network-egress.json`),
+  HD-0007 đổi sang tsumind, 15 lưu ý cổng quy ước v13.37.0 (app-integrity.json, workflow_dispatch, Kế hoạch huy hiệu, `.central-login-allow`).
 - [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent
   thêm vào `apps/app/lib/pro/license_keys.dart` (bảng đang RỖNG ⇒ mọi `.tsulic` bị từ chối, app ở bản miễn phí).
 - [ ] 👤 Duyệt Deploy S8 (migration 0005 bỏ bảng `entitlements` + Worker không kênh RP): https://github.com/tsumind-org/sound-db/actions/runs/47364898179
@@ -67,6 +71,10 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - phiên sound-db-65: PR #92 gộp (tsulink v0.12.0). **UT1** PR #93: CI bỏ job iOS/macOS, Release chỉ Windows + Android,
+  website ghi Linux/macOS/iOS tạm dừng, ARCHITECTURE 1.1; phiếu HD-0023 (homebrew-tap, đóng băng cask), HD-0024 (linux-packages: đạt sẵn
+  nhờ `dongBang`, PR linux-packages #47). PR #94 đồng bộ quy ước v6.0.0 → v13.37.0 (cổng đạt, 15 lưu ý).
 
 - 05/12/2026 - phiên sound-db: **HD-0021 ĐÓNG** - nâng tsulink lên `v0.12.0` (SHA `808c630`; lỗi nội bộ Rust thành ngoại lệ Dart
   thay vì sập app, `onProgress` đúng thứ tự). App test 104 + `tsubak_native_test` 4/4 với .so thật. S6 vẫn chờ màn chung `tsumind_ui`.

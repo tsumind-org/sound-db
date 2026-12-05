@@ -89,6 +89,9 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 ## Phase S6 - Tsu Link (chờ thư viện)
 
 - [ ] Khi `tsulink` có ràng buộc Flutter + màn chung trong `tsumind_ui`: đồng bộ Lịch sử giữa hai thiết bị qua mạng nội bộ.
+  - HẾT CHẶN 05/12/2026: `tsumind_ui` v0.15.0 có `TsuLinkSyncScreen` + gói con `packages/tsumind_ui_link` (`TsuLinkController`),
+    nhưng gói con ghim tsulink v0.11.0 (app ghim v0.12.0) ⇒ dựng trên v0.15.0 (ghim gói con theo SHA, giải xung đột ref tsulink bằng
+    `dependency_overrides` nếu pub báo), đổi sang v0.16.0 khi tsudev-ui-flutter phát hành TL4.
 
 ## Phase S7 - Phát hành + đóng phiếu
 

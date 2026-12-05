@@ -9,8 +9,9 @@ import 'backup.dart';
 class TsulinkArchive implements BackupArchive {
   static Future<void>? _init;
 
-  /// Nạp thư viện gốc một lần, chỉ khi người dùng thật sự xuất/nhập (khởi động app không trả giá).
-  static Future<void> _ready() => _init ??= RustLib.init().catchError((Object e) {
+  /// Nạp thư viện gốc một lần, chỉ khi người dùng thật sự xuất/nhập hoặc mở Đồng bộ thiết bị (khởi động app không trả
+  /// giá). Dùng chung với Tsu Link (`lib/link/link_service.dart`).
+  static Future<void> ready() => _init ??= RustLib.init().catchError((Object e) {
     _init = null;
     throw BackupException(BackupFailure.io, 'tsulink: $e');
   });
@@ -53,7 +54,7 @@ class TsulinkArchive implements BackupArchive {
   });
 
   static Future<T> _guard<T>(Future<T> Function() body) async {
-    await _ready();
+    await ready();
     try {
       return await body();
     } on TsubakException catch (e) {

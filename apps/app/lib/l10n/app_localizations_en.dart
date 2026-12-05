@@ -812,5 +812,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wipeLocalHint =>
-      'Delete history, calibration, settings and imported licenses on this device.';
+      'Deletes history, calibration, settings, imported licenses and paired devices on this device.';
+
+  @override
+  String get deviceSync => 'Device sync';
+
+  @override
+  String get deviceSyncHint =>
+      'Measurement history between two devices on the same Wi-Fi, directly, never over the internet.';
+
+  @override
+  String get deviceSyncScanTitle => 'Scan pairing code';
+
+  @override
+  String get deviceSyncScanHint =>
+      'Point the camera at the QR code shown on the other device (Device sync › Add device › Show QR code).';
+
+  @override
+  String get deviceSyncOpenFailed =>
+      'Could not open the sync store on this device.';
+
+  @override
+  String get retry => 'Try again';
 }

@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/common.dart';
 import 'backup_section.dart';
+import 'device_sync_page.dart';
 import 'calibration.dart';
 
 /// Website sản phẩm (Giới thiệu).
@@ -55,6 +56,13 @@ class SettingsPage extends StatelessWidget {
               ),
               header(l.sectionBackup),
               const BackupSection(),
+              ListTile(
+                key: const Key('device-sync'),
+                leading: const Icon(Icons.devices_outlined),
+                title: Text(l.deviceSync),
+                subtitle: Text(l.deviceSyncHint),
+                onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const DeviceSyncPage())),
+              ),
               const _WipeTile(),
               header(l.sectionTheme),
               Padding(
@@ -230,6 +238,7 @@ class _WipeTile extends StatelessWidget {
         );
         if (ok != true) return;
         await services.store.wipe();
+        await services.link.wipe();
         await services.settings.load();
         await services.pro.load();
       },

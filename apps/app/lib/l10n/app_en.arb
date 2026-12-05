@@ -228,5 +228,11 @@
   "showBadge": "Show badge",
   "showBadgeHint": "Shown on this device only.",
   "wipeLocal": "Delete data on this device",
-  "wipeLocalHint": "Delete history, calibration, settings and imported licenses on this device."
+  "wipeLocalHint": "Deletes history, calibration, settings, imported licenses and paired devices on this device.",
+  "deviceSync": "Device sync",
+  "deviceSyncHint": "Measurement history between two devices on the same Wi-Fi, directly, never over the internet.",
+  "deviceSyncScanTitle": "Scan pairing code",
+  "deviceSyncScanHint": "Point the camera at the QR code shown on the other device (Device sync › Add device › Show QR code).",
+  "deviceSyncOpenFailed": "Could not open the sync store on this device.",
+  "retry": "Try again"
 }

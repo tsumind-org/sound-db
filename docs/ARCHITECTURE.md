@@ -71,6 +71,10 @@ trong một ngày; (5) D2; (6) tài khoản Cloudflare của chủ dự án, `SE
   khung/giây. Không có gì rời thiết bị.
 - **Lưu**: "Lưu phiên đo" ⇒ bản ghi trong SQLite của thiết bị. Không đẩy lên máy chủ (ADR-0009); chuyển máy qua
   tệp `.tsubak` / Tsu Link (`LOCAL_SYNC.md`, PLAN S4/S6).
+- **Đồng bộ thiết bị** (Cài đặt › Đồng bộ thiết bị, ADR-0011): màn chung `TsuLinkSyncScreen` (`tsumind_ui`) → `HistoryLinkController`
+  (`apps/app/lib/link/`) → `LinkNodeController` (`tsumind_ui_link`) → `LinkNode` của `tsulink` (kho mã hoá trong thư mục hỗ trợ của
+  app). Bảng `sessions` ⇄ bảng `session` của tsulink: đẩy phiên `dirty`, kéo nhật ký sau số thứ tự đã kéo, "ghi sau thắng" theo
+  `updated_at`. Chỉ mạng nội bộ, cổng chỉ mở khi màn hiện (E4).
 - **Đăng nhập app**: ADR-0003.
 
 ## 6. Mô hình mối đe dọa

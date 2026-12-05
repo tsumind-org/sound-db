@@ -246,11 +246,16 @@ class LocalStore {
 
   /// Như [applyRemote] cho cả lô trong MỘT giao dịch (lỗi giữa chừng ⇒ không áp bản nào) và chỉ báo [changes] một
   /// lần (Lịch sử không tải lại theo từng bản ghi). Trả số bản đã áp.
-  Future<int> applyRemoteAll(List<SyncRecord> records) async {
+  ///
+  /// [pending]: bản áp vẫn cần đẩy sang Tsu Link (`dirty = 1` - nhập `.tsubak`); bản nhận từ Tsu Link thì không.
+  ///
+  /// [repairOlder] (Tsu Link): bản cục bộ MỚI HƠN bản nhận ⇒ đánh dấu `dirty` để đẩy lại - kho tsulink chọn theo thứ tự
+  /// ghi (HLC), nên bản cũ ghi sau có thể đã đè bản mới trong kho chung (ADR-0011 mục 3).
+  Future<int> applyRemoteAll(List<SyncRecord> records, {bool pending = false, bool repairOlder = false}) async {
     final applied = await _db.transaction((tx) async {
       var n = 0;
       for (final r in records) {
-        if (await _applyOne(tx, r)) n++;
+        if (await _applyOne(tx, r, pending: pending, repairOlder: repairOlder)) n++;
       }
       return n;
     });
@@ -258,17 +263,28 @@ class LocalStore {
     return applied;
   }
 
-  Future<bool> _applyOne(DatabaseExecutor tx, SyncRecord remote) async {
+  Future<bool> _applyOne(
+    DatabaseExecutor tx,
+    SyncRecord remote, {
+    bool pending = false,
+    bool repairOlder = false,
+  }) async {
     final table = tableOf(remote.kind);
     final rows = await tx.query(table, columns: ['updated_at'], where: 'id = ?', whereArgs: [remote.id], limit: 1);
-    if (rows.isNotEmpty && (rows.first['updated_at'] as int) >= remote.updatedAt) return false;
+    if (rows.isNotEmpty) {
+      final local = rows.first['updated_at'] as int;
+      if (repairOlder && local > remote.updatedAt) {
+        await tx.update(table, {'dirty': 1}, where: 'id = ?', whereArgs: [remote.id]);
+      }
+      if (local >= remote.updatedAt) return false;
+    }
     await _upsert(
       table,
       remote.id,
       remote.data,
       DateTime.fromMillisecondsSinceEpoch(remote.updatedAt, isUtc: true),
       remote.deleted,
-      false,
+      pending,
       db: tx,
     );
     return true;
@@ -282,16 +298,49 @@ class LocalStore {
       final rows = await _db.query(table, orderBy: 'id');
       for (final r in rows) {
         final deleted = r['deleted'] == 1;
-        out.add(SyncRecord(
-          kind: kind,
-          id: r['id'] as String,
-          updatedAt: r['updated_at'] as int,
-          deleted: deleted,
-          data: deleted ? const {} : jsonDecode(r['data'] as String) as Map<String, Object?>,
-        ));
+        out.add(
+          SyncRecord(
+            kind: kind,
+            id: r['id'] as String,
+            updatedAt: r['updated_at'] as int,
+            deleted: deleted,
+            data: deleted ? const {} : jsonDecode(r['data'] as String) as Map<String, Object?>,
+          ),
+        );
       }
     }
     return out;
+  }
+
+  /// Phiên đo cần đẩy sang Tsu Link (ADR-0011): `dirty = 1` (sửa/lưu ở máy này, nhập từ `.tsubak`), hoặc mọi phiên khi
+  /// [all] (lần đẩy đầu - phiên nhập trước bản có Tsu Link mang `dirty = 0`). Bản đã xoá chỉ mang bia mộ như
+  /// [exportRecords].
+  Future<List<SyncRecord>> sessionsToPush({bool all = false}) async {
+    final rows = await _db.query('sessions', where: all ? null : 'dirty = 1', orderBy: 'updated_at, id');
+    return [
+      for (final r in rows)
+        SyncRecord(
+          kind: 'session',
+          id: r['id'] as String,
+          updatedAt: r['updated_at'] as int,
+          deleted: r['deleted'] == 1,
+          data: r['deleted'] == 1 ? const {} : jsonDecode(r['data'] as String) as Map<String, Object?>,
+        ),
+    ];
+  }
+
+  /// Số phiên còn chờ đẩy sang Tsu Link.
+  Future<int> countPendingSessions() async =>
+      Sqflite.firstIntValue(await _db.rawQuery('SELECT COUNT(*) FROM sessions WHERE dirty = 1')) ?? 0;
+
+  /// Đánh dấu đã đẩy: chỉ xoá `dirty` nếu bản ghi chưa đổi từ lúc đọc (cùng `updated_at`) - sửa xen giữa vẫn được đẩy
+  /// ở lần sau.
+  Future<void> markPushed(Iterable<SyncRecord> records) async {
+    final batch = _db.batch();
+    for (final r in records) {
+      batch.update(tableOf(r.kind), {'dirty': 0}, where: 'id = ? AND updated_at = ?', whereArgs: [r.id, r.updatedAt]);
+    }
+    await batch.commit(noResult: true);
   }
 
   /// "Đăng xuất và xóa dữ liệu cục bộ" (AUTH_AND_ACCOUNT.md mục 14.2).

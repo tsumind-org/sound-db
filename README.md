@@ -4,7 +4,7 @@
 
 Máy đo âm thanh chính xác của hệ sinh thái [TsuDEV](https://tsudev.com): mức âm (dB) theo IEC 61672-1, phổ
 tần số FFT, phổ đồ, dải octave 1/1 và 1/3 (IEC 61260-1), cao độ/nốt nhạc, liều tiếp xúc tiếng ồn, bộ phát tín
-hiệu và hiệu chuẩn - trên **Android, iOS, Windows, macOS, Linux** và **trình duyệt**.
+hiệu và hiệu chuẩn - trên **Windows, Android** và **trình duyệt** (Linux, macOS, iOS tạm dừng - ADR-0009 bộ quy ước).
 Miễn phí, mã nguồn mở; dữ liệu đo chỉ ở trên thiết bị của bạn (ADR-0009). TsuMIND Pro là tuỳ chọn để ủng hộ tác giả
 (huy hiệu Pro trên tài khoản), không mở khoá chức năng đo nào.
 

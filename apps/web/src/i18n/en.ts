@@ -31,7 +31,7 @@ export const en: Dict = {
     veTrangChu: 'Back to home',
   },
   chu: {
-    moTa: 'Sound Db: an accurate sound meter for Android, iOS, Windows, macOS, Linux and the web. Measure dB, frequency spectrum, octaves, pitch, noise dose.',
+    moTa: 'Sound Db: an accurate sound meter for Windows, Android and the web. Measure dB, frequency spectrum, octaves, pitch, noise dose; data stays on your device.',
     nhan: 'A TsuDEV product',
     tieuDe: 'Measure sound <span class="nhan-mau">accurately</span>, on every device',
     dan: `Sound Db measures sound level, frequency spectrum, octave bands and pitch right on your device. Audio never
@@ -196,16 +196,14 @@ export const en: Dict = {
   },
   taiVe: {
     tieuDe: 'Download',
-    moTa: 'Download Sound Db for Android, iOS, Windows, macOS and Linux. Every installer comes with a published SHA-256 so you can verify it before installing.',
+    moTa: 'Download Sound Db for Windows and Android (Linux, macOS, iOS paused). Every installer comes with a published SHA-256 so you can verify it before installing.',
     h1: 'Download Sound Db',
     banMoi: 'Latest version: <strong>{v}</strong>. Every build is produced automatically on GitHub Actions from the public source code, with SHA-256 and provenance attestation. Prefer not to install? <a href="/en/do/">Measure in your browser</a>.',
     cot: ['Platform', 'Requirements', 'Channel'],
     nenTang: [
       ['Windows', 'Windows 10/11 x64', '.zip file, extract and run sound_db.exe'],
-      ['macOS', 'macOS 12 or later (Intel and Apple Silicon)', '.zip with Sound Db.app (not Apple-signed yet: right-click > Open)'],
-      ['Linux', 'x64 (Debian 12, Ubuntu 22.04, Fedora or later)', 'APT/DNF package (see Install from the command line) or .tar.gz file'],
       ['Android', 'Android 7.0 or later (arm64 and x86_64)', 'Signed .apk on the releases page (allow installing from unknown sources)'],
-      ['iOS and iPadOS', 'iOS 15 or later', 'App Store - in preparation'],
+      ['Linux, macOS, iOS', 'Development paused', 'Earlier releases remain on the releases page; no new versions'],
     ],
     moPhatHanh: 'Open the releases page',
     caiBangLenh: 'Install from the command line',

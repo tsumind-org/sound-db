@@ -32,7 +32,7 @@ export const vi = {
     veTrangChu: 'Về trang chủ',
   },
   chu: {
-    moTa: 'Sound Db: máy đo âm thanh chính xác cho Android, iOS, Windows, macOS, Linux và web. Đo dB, phổ tần số, octave, cao độ, liều tiếng ồn.',
+    moTa: 'Sound Db: máy đo âm thanh chính xác cho Windows, Android và web. Đo dB, phổ tần số, octave, cao độ, liều tiếng ồn; dữ liệu chỉ nằm trên máy bạn.',
     nhan: 'Một sản phẩm của TsuDEV',
     tieuDe: 'Đo âm thanh <span class="nhan-mau">chính xác</span>, trên mọi thiết bị',
     dan: `Sound Db đo mức âm, phổ tần số, dải octave và cao độ ngay trên thiết bị của bạn. Âm thanh không bao giờ rời
@@ -197,16 +197,14 @@ export const vi = {
   },
   taiVe: {
     tieuDe: 'Tải về',
-    moTa: 'Tải Sound Db cho Android, iOS, Windows, macOS và Linux. Mỗi tệp cài đều công bố SHA-256 để bạn tự kiểm chứng trước khi cài đặt.',
+    moTa: 'Tải Sound Db cho Windows và Android (Linux, macOS, iOS tạm dừng). Mỗi tệp cài đều công bố SHA-256 để bạn tự kiểm chứng trước khi cài đặt.',
     h1: 'Tải về Sound Db',
     banMoi: 'Bản mới nhất: <strong>{v}</strong>. Mọi bản được dựng tự động trên GitHub Actions từ mã nguồn công khai, kèm SHA-256 và chứng thực nguồn gốc. Không muốn cài đặt? <a href="/do/">Đo ngay trên trình duyệt</a>.',
     cot: ['Nền tảng', 'Yêu cầu', 'Kênh'],
     nenTang: [
       ['Windows', 'Windows 10/11 x64', 'Tệp .zip, giải nén rồi chạy sound_db.exe'],
-      ['macOS', 'macOS 12 trở lên (Intel và Apple Silicon)', 'Tệp .zip chứa Sound Db.app (chưa ký Apple: chuột phải > Mở)'],
-      ['Linux', 'x64 (Debian 12, Ubuntu 22.04, Fedora trở lên)', 'Gói APT/DNF (mục Cài bằng lệnh) hoặc tệp .tar.gz'],
       ['Android', 'Android 7.0 trở lên (arm64 và x86_64)', 'Tệp .apk ký số trên trang phát hành (cho phép cài từ nguồn ngoài)'],
-      ['iOS và iPadOS', 'iOS 15 trở lên', 'App Store - đang chuẩn bị'],
+      ['Linux, macOS, iOS', 'Tạm dừng phát triển', 'Bản đã phát hành trước đây vẫn có trên trang phát hành, không nhận bản mới'],
     ] as [string, string, string][],
     moPhatHanh: 'Mở trang phát hành',
     caiBangLenh: 'Cài bằng lệnh',

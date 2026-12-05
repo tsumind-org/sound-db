@@ -28,6 +28,16 @@ Cập nhật: 17/11/2026.
         lõi DSP: packages/dsp-core (Rust, tham chiếu) == packages/dsp-dart (Dart), kiểm bằng conformance/vectors.json
 ```
 
+### 1.1. Nền tảng (ADR-0009 bộ quy ước, phiếu UT1, 05/12/2026)
+
+Thứ tự: **Website** (`sound.tsudev.com`, sẽ là `*.tsumind.com`) → **Windows** (`.zip` + `scoop install`, `winget` đang chờ) →
+**Android** (`.apk` ký số, Google Play đang chuẩn bị).
+
+- Cổng Windows (ADR-0009 mục 2.3): chưa đạt - còn thiếu tệp cài `.exe` theo người dùng và gói `winget` (đang phát hành `.zip`).
+- **Linux, macOS, iOS: tạm dừng phát triển, chờ chủ dự án ấn định ngày.** CI không dựng, Release không phát hành bản mới
+  cho ba nền tảng này; bản đã phát hành (tới 26.12.0101) giữ nguyên. Mã nền tảng (`apps/app/{linux,macos,ios}`) giữ trong repo,
+  không xoá. CI vẫn dựng Linux trên runner Ubuntu chỉ để lấy thư viện tsulink cho test (không phải phát hành).
+
 ## 2. Tech stack và lý do
 
 | Thành phần | Chọn | Mức (LANGUAGE_SELECTION.md) | Đã cân nhắc |

@@ -40,4 +40,8 @@ Riêng **Lotus Share** làm song song Linux.
 
 ## Kết quả (phiên repo điền)
 
--
+- 05/12/2026 (sound-db-65): PR #93 - gỡ job `apple` (ci.yml), bỏ đích linux/macos/ios (release.yml); website Tải về/Bảo mật + README ghi
+  tạm dừng, chỉ lệnh Scoop; `docs/ARCHITECTURE.md` mục 1.1 + PLAN "Thứ tự nền tảng" (cổng Windows chưa đạt: thiếu `.exe` + winget).
+  Bản kê `paused`: sound-db không có bản kê phiên bản tự cập nhật (app qua cửa hàng/winget/scoop) ⇒ không áp; báo kênh: HD-0023
+  homebrew-tap, HD-0024 linux-packages (đạt sẵn). Đồng bộ v13.37.0: PR #94, cổng 5g đạt trên nhánh này.
+- Chờ 👤: gỡ check `Dựng kiểm iOS + macOS` khỏi ruleset `main-bao-ve` + duyệt PR #93 (workflow). Đóng phiếu khi #93 gộp.

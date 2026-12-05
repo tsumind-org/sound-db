@@ -1,5 +1,6 @@
-# Phát hành app khi đẩy tag `v<YY>.<M>.<DDNN>` (VERSIONING.md mục 2). Dựng Android, Windows, macOS, Linux; iOS chỉ
-# dựng kiểm (không ký) cho tới khi có tài khoản Apple Developer. Kèm SHA256SUMS + chứng thực nguồn gốc bản build.
+# Phát hành app khi đẩy tag `v<YY>.<M>.<DDNN>` (VERSIONING.md mục 2). Dựng Windows + Android (ADR-0009 bộ quy ước: thứ tự
+# Website → Windows → Android; Linux, macOS, iOS TẠM DỪNG từ 05/12/2026 - phiếu UT1, bản đã phát hành giữ nguyên).
+# Kèm SHA256SUMS + chứng thực nguồn gốc bản build.
 # Secret (Environment "release", bật Required reviewers): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
 # ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
 name: Release
@@ -28,11 +29,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-24.04, target: android }
-          # glibc 2.35: bản dựng chạy được trên Debian 12 / Ubuntu 22.04 (deb khai libc6 >= 2.34).
-          - { os: ubuntu-22.04, target: linux }
           - { os: windows-2025, target: windows }
-          - { os: macos-26, target: macos }
-          - { os: macos-26, target: ios }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     environment: release
@@ -47,11 +44,6 @@ jobs:
           git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - if: matrix.target == 'linux'
-        # Runner ubuntu-22.04 cài sẵn libunwind-14-dev, xung đột libunwind-dev mà libgstreamer1.0-dev cần.
-        run: |
-          sudo apt-get remove -yq libunwind-14-dev || true
-          sudo apt-get update -q && sudo apt-get install -yq libunwind-dev clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libsqlite3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libpulse-dev
       - name: Khóa ký Android
         if: matrix.target == 'android'
         env:
@@ -83,28 +75,14 @@ jobs:
                 echo "$(basename "$f"): $((size / 1024)) KB"
                 [ "$size" -le $((25 * 1024 * 1024)) ] || { echo "::error::$(basename "$f") vượt 25 MB"; exit 1; }
               done ;;
-            linux)
-              flutter build linux "${args[@]}"
-              # Chặn hồi quy: không tệp nào được đòi GLIBC mới hơn mức khai trong packaging/package.json.
-              max=$(find build/linux/x64/release/bundle -type f \( -name '*.so*' -o -perm -u+x \) -exec objdump -T {} + 2>/dev/null \
-                | grep -oE 'GLIBC_[0-9]+\.[0-9]+' | sort -uV | tail -1)
-              echo "GLIBC cao nhất: $max"
-              if [ "$(printf '%s\n' GLIBC_2.34 "$max" | sort -V | tail -1)" != GLIBC_2.34 ]; then
-                echo "::error::Bản Linux đòi $max > GLIBC_2.34 (libc6 >= 2.34)"; exit 1; fi
-              tar -C build/linux/x64/release/bundle -czf "$GITHUB_WORKSPACE/out/sound-db_${V}_x64-linux.tar.gz" . ;;
             windows)
               flutter build windows "${args[@]}"
               (cd build/windows/x64/runner/Release && 7z a "$GITHUB_WORKSPACE/out/sound-db_${V}_x64-windows.zip" . >/dev/null) ;;
-            macos)
-              flutter build macos "${args[@]}"
-              ditto -c -k --keepParent "build/macos/Build/Products/Release/Sound Db.app" "$GITHUB_WORKSPACE/out/sound-db_${V}_universal-macos.zip" ;;
-            ios)
-              flutter build ios "${args[@]}" --no-codesign ;;
           esac
       - name: Xóa khóa ký khỏi máy chạy
         if: always() && matrix.target == 'android'
         run: rm -f apps/app/android/key.properties "$RUNNER_TEMP/upload.jks"
-      - if: matrix.target != 'ios' && env.SKIP_ANDROID != '1'
+      - if: env.SKIP_ANDROID != '1'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: 'build-${{ matrix.target }}', path: out/*, if-no-files-found: error }
 
@@ -124,8 +102,6 @@ jobs:
           for f in *; do
             n=$(printf '%s' "$f" | sed -E \
               -e 's/_x64-windows\.zip$/_windows-x64.zip/' \
-              -e 's/_x64-linux\.tar\.gz$/_linux-x64.tar.gz/' \
-              -e 's/_universal-macos\.zip$/_macos-universal.zip/' \
               -e 's/_arm64-setup\.apk$/_android-arm64.apk/' \
               -e 's/_x64-setup\.apk$/_android-x64.apk/')
             if [ "$n" != "$f" ]; then cp "$f" "$n"; fi

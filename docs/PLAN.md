@@ -3,6 +3,11 @@
 > Nguồn sự thật cho các Phase. Một ngữ cảnh làm MỘT Phase; xong Phase ⇒ đánh `[x]`, cập nhật `logs/STATE.md`, commit,
 > dừng. Quy trình: `~/.claude/CLAUDE.md` mục "Chu trình Phase", `.standards/docs/AGENT_PROTOCOL.md`.
 
+## Thứ tự nền tảng (ADR-0009 bộ quy ước, phiếu UT1)
+
+Website → Windows → Android. Linux, macOS, iOS **tạm dừng** (05/12/2026): không Phase nào cho ba nền tảng này tới khi chủ dự
+án ấn định ngày (thêm Phase `⏰ <ngày>` lúc đó). Chi tiết: `docs/ARCHITECTURE.md` mục 1.1.
+
 ## Đợt PRO3 + SYN1 - Dữ liệu chỉ ở thiết bị, TsuMIND Pro tự nguyện (Q1 + Q2)
 
 Quyết định: [ADR-0009](adr/0009-du-lieu-chi-o-thiet-bi-pro-chi-q1-q2.md). Phiếu: `logs/handover/20261125-PRO3_*`,

@@ -17,6 +17,8 @@
   ruleset (ADR-0014); (2) duyệt PR (chạm workflow - bộ phân loại chặn agent tự duyệt). Rồi gộp #93 → #94 (đồng bộ quy ước v13.37.0, xếp chồng).
 - [ ] HD-0025.sound-db (ADR-0022): khi bộ quy ước 13.38.0 gộp ⇒ đồng bộ, rồi duyệt Deploy S8 (run 47364898179) CHỈ qua công cụ
   `duyet-moi-truong.py` chủ dự án cài (đọc `--help`; trượt/bị chặn ⇒ việc 👤, không lách).
+- [ ] HD-0027.sound-db (TM11, từ tsudev): đổi URL `tsudev.com/{oidc,api,.well-known}` + issuer OIDC sang `https://tsumind.com/oidc` ở
+  sync-api/web (app không còn đăng nhập - ADR-0010); deploy chờ duyệt; điền mục 7 + nhắn phiên `tsudev-5d`. Làm cùng HD-0007.
 - [ ] **TIẾP THEO (agent): Phase S6** - hết chặn (xem PLAN S6). Sau đó: HD-0018 chỉ tiếng Việt (PR riêng), NB1R (`network-egress.json`),
   HD-0007 đổi sang tsumind, 15 lưu ý cổng quy ước v13.37.0 (app-integrity.json, workflow_dispatch, Kế hoạch huy hiệu, `.central-login-allow`).
 - [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent

@@ -68,6 +68,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - phiên sound-db: **HD-0021 ĐÓNG** - nâng tsulink lên `v0.12.0` (SHA `808c630`; lỗi nội bộ Rust thành ngoại lệ Dart
+  thay vì sập app, `onProgress` đúng thứ tự). App test 104 + `tsubak_native_test` 4/4 với .so thật. S6 vẫn chờ màn chung `tsumind_ui`.
+
 - 04/12/2026 - phiên sound-db (S8): **Quyền lợi Pro trên thiết bị** (ADR-0010, phiếu HD-0013): `tsumind_ui` v0.14.0;
   `ProService` = `TsuLicenseStore` + Play Billing (`in_app_purchase_android`, chỉ bản `SOUNDDB_STORE=play`); nhập `.tsulic` tệp/dán/QR;
   công tắc hiện/ẩn huy hiệu; gỡ `AuthService`/đăng nhập/QR/scheme callback/`app_links`/`http`/`crypto`; lần mở đầu xoá

@@ -15,6 +15,8 @@
 
 - [ ] 👤 **PR #93 (UT1)**: (1) gỡ check bắt buộc `Dựng kiểm iOS + macOS` khỏi ruleset `main-bao-ve` (id 27421511) - hook chặn agent ghi
   ruleset (ADR-0014); (2) duyệt PR (chạm workflow - bộ phân loại chặn agent tự duyệt). Rồi gộp #93 → #94 (đồng bộ quy ước v13.37.0, xếp chồng).
+- [ ] HD-0025.sound-db (ADR-0022): khi bộ quy ước 13.38.0 gộp ⇒ đồng bộ, rồi duyệt Deploy S8 (run 47364898179) CHỈ qua công cụ
+  `duyet-moi-truong.py` chủ dự án cài (đọc `--help`; trượt/bị chặn ⇒ việc 👤, không lách).
 - [ ] **TIẾP THEO (agent): Phase S6** - hết chặn (xem PLAN S6). Sau đó: HD-0018 chỉ tiếng Việt (PR riêng), NB1R (`network-egress.json`),
   HD-0007 đổi sang tsumind, 15 lưu ý cổng quy ước v13.37.0 (app-integrity.json, workflow_dispatch, Kế hoạch huy hiệu, `.central-login-allow`).
 - [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent

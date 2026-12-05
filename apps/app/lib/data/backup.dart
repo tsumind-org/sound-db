@@ -106,7 +106,7 @@ class BackupService {
       throw BackupException(BackupFailure.newerVersion, 'schema_version ${content.schemaVersion}');
     }
     final records = decode(content.files);
-    final applied = await store.applyRemoteAll(records);
+    final applied = await store.applyRemoteAll(records, pending: true);
     return (
       sessions: records.where((r) => r.kind == 'session' && !r.deleted).length,
       calibrations: records.where((r) => r.kind == 'calibration' && !r.deleted).length,

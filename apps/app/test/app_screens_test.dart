@@ -95,21 +95,33 @@ void main() {
       // Không tài khoản (ADR-0008): mục TsuMIND Pro thay mục Tài khoản, không còn nút đăng nhập.
       expect(find.text('Bản miễn phí'), findsOneWidget);
       expect(find.textContaining('Đăng nhập'), findsNothing);
-      await tester.scrollUntilVisible(
-        find.text('Sáng'),
-        200,
-        scrollable: find.ancestor(of: find.text('Bản miễn phí'), matching: find.byType(Scrollable)).first,
-      );
+      // Tìm danh sách theo chính nó (không theo một ô): ô đã cuộn khuất bị gỡ khỏi cây giữa chừng.
+      final caiDat = find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first;
+      await tester.scrollUntilVisible(find.text('Sáng'), 200, scrollable: caiDat);
       await go('Sáng');
       expect(s.settings.theme.name, 'light');
       // Danh sách Cài đặt dài (có ô TsuDEV Pro): cuộn ngược lên tới mục Hiệu chuẩn.
-      final caiDat = find.ancestor(of: find.text('Sáng').last, matching: find.byType(Scrollable)).first;
       await tester.scrollUntilVisible(find.text('Hiệu chuẩn micro'), -100, scrollable: caiDat);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Hiệu chuẩn micro'));
       await tester.pumpAndSettle();
       expect(find.text('Đo 10 giây'), findsOneWidget);
       Navigator.of(tester.element(find.text('Đo 10 giây'))).pop();
+      await tester.pumpAndSettle();
+
+      // Đồng bộ thiết bị (S6): test không có thư viện tsulink ⇒ màn báo lỗi mở kho + nút Thử lại, không đổ vỡ.
+      await tester.scrollUntilVisible(find.text('Đồng bộ thiết bị'), 100, scrollable: caiDat);
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Đồng bộ thiết bị'));
+        for (var i = 0; i < 50 && find.text('Thử lại').evaluate().isEmpty; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          await tester.pump();
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('Không mở được kho đồng bộ trên máy này.'), findsOneWidget);
+      Navigator.of(tester.element(find.text('Thử lại'))).pop();
       await tester.pumpAndSettle();
 
       // Lưu phiên rồi mở chi tiết từ Lịch sử.

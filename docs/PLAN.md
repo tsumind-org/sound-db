@@ -81,9 +81,16 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 - [x] `TsuProThemePicker` ở Cài đặt › Giao diện, áp `tsuApplyProTheme` khi JWS có Pro; hết Pro giữ lựa chọn, tắt áp.
 - [x] Thêm `ProBenefit.proTheme` vào màn mua (chỉ sau khi chạy thật). Test tương phản WCAG theo token.
 
-## Phase S6 - Tsu Link (chờ thư viện)
+## Phase S6 - Tsu Link
 
-- [ ] Khi `tsulink` có ràng buộc Flutter + màn chung trong `tsumind_ui`: đồng bộ Lịch sử giữa hai thiết bị qua mạng nội bộ.
+- [x] Khi `tsulink` có ràng buộc Flutter + màn chung trong `tsumind_ui`: đồng bộ Lịch sử giữa hai thiết bị qua mạng nội bộ.
+  - XONG 05/12/2026 (nhánh `feat/s6-tsu-link`, ADR-0011): `tsumind_ui`/`tsumind_ui_link` v0.17.0 (ghim commit `024666b`, tsulink v0.12.0
+    khớp app - không cần `dependency_overrides`, phiếu HD-0028). Cài đặt › Đồng bộ thiết bị → `TsuLinkSyncScreen` +
+    `HistoryLinkController` (`apps/app/lib/link/`); kho `openEncrypted`, danh tính + khoá kho trong kho bí mật; chỉ phiên đo (không
+    hiệu chuẩn); "ghi sau thắng" theo `updated_at` + vòng sửa (kho tsulink chọn theo HLC); `MulticastLock` Android khi màn mở; xoá dữ
+    liệu cục bộ xoá kho + danh tính. Quét QR ghép đôi dùng chung `QrScanPage` (Android).
+  - Nghiệm thu: `flutter analyze` sạch, `flutter test` 113 đạt (`history_link_test.dart` 9 ca), `history_link_native_test.dart` với
+    tsulink thật (ghép QR, hai chiều, xung đột, xoá lan, không nhân đôi) - thêm vào CI. Hai máy thật (Android + Windows): Phase S7.
 
 ## Phase S7 - Phát hành + đóng phiếu
 

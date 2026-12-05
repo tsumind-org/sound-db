@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'data/backup.dart';
 import 'data/database.dart';
 import 'data/tsubak_archive.dart';
+import 'link/link_service.dart';
 import 'pro/pro_service.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
@@ -17,7 +18,9 @@ class AppServices {
     required this.pro,
     required this.deviceModel,
     BackupArchive? backupArchive,
-  }) : backup = BackupService(store, backupArchive ?? TsulinkArchive());
+    LinkService? link,
+  }) : backup = BackupService(store, backupArchive ?? TsulinkArchive()),
+       link = link ?? LinkService(store: store, alias: deviceModel);
 
   final LocalStore store;
   final Settings settings;
@@ -27,6 +30,9 @@ class AppServices {
 
   /// Xuất/nhập `.tsubak` (Cài đặt › Sao lưu, PLAN Phase S4).
   final BackupService backup;
+
+  /// Đồng bộ Lịch sử với máy đã ghép đôi qua mạng nội bộ (Cài đặt › Đồng bộ thiết bị, Phase S6, ADR-0011).
+  final LinkService link;
 }
 
 class AppScope extends InheritedWidget {

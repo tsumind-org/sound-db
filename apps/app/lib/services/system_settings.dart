@@ -19,4 +19,17 @@ class SystemSettings {
       return false;
     }
   }
+
+  /// Android lọc gói multicast trên Wi-Fi khi app không giữ `MulticastLock` ⇒ khám phá Tsu Link không thấy máy nào.
+  /// Giữ CHỈ khi màn Đồng bộ thiết bị mở (LOCAL_SYNC L4); nền tảng khác không cần.
+  static Future<void> setMulticastLock(bool hold) async {
+    if (!supported) return;
+    try {
+      await _channel.invokeMethod<void>(hold ? 'acquireMulticast' : 'releaseMulticast');
+    } on PlatformException {
+      // Thiếu quyền/không có Wi-Fi: khám phá có thể không thấy máy, vẫn ghép đôi được qua địa chỉ trong mã QR.
+    } on MissingPluginException {
+      // Test không có kênh gốc.
+    }
+  }
 }

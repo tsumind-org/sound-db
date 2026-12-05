@@ -74,9 +74,11 @@ jobs:
         working-directory: apps/app
         # Dựng cả tsulink (cargokit, Rust theo rust-toolchain.toml của tsulink) - bản .so dùng cho bước kế.
         run: flutter build linux --release
-      - name: App - .tsubak qua thư viện tsulink thật + vector chuẩn (LOCAL_SYNC.md mục 10)
+      - name: App - .tsubak + đồng bộ Lịch sử qua thư viện tsulink thật (LOCAL_SYNC.md mục 10)
         working-directory: apps/app
-        run: SOUNDDB_TSULINK_LIB="$PWD/build/linux/x64/release/bundle/lib/libtsulink_dart.so" flutter test test/tsubak_native_test.dart
+        run: >-
+          SOUNDDB_TSULINK_LIB="$PWD/build/linux/x64/release/bundle/lib/libtsulink_dart.so"
+          flutter test test/tsubak_native_test.dart test/history_link_native_test.dart
       - name: Không sinh tệp rác sau dựng (PROJECT_STRUCTURE 3.1)
         run: test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
 

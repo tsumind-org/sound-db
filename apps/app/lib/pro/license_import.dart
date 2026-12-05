@@ -3,15 +3,12 @@ import 'dart:convert';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:tsumind_ui/tsumind_ui.dart';
 
 import '../app_scope.dart';
 import '../l10n/l10n.dart';
-import '../services/system_settings.dart';
-import '../theme/app_theme.dart';
-import '../theme/tokens.g.dart';
 import '../widgets/common.dart';
+import '../widgets/qr_scan_page.dart';
 
 /// Tệp `.tsulic` thật < 350 byte; giới hạn rộng để không đọc nhầm tệp lớn vào bộ nhớ.
 const maxLicenseFileBytes = 4096;
@@ -58,7 +55,15 @@ abstract final class LicenseImport {
   }
 
   static Future<void> fromQr(BuildContext context) async {
-    final text = await Navigator.of(context).push<String>(MaterialPageRoute(builder: (_) => const LicenseScanPage()));
+    final text = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => QrScanPage(
+          title: context.l10n.licenseScan,
+          hint: context.l10n.licenseScanHint,
+          maxLength: maxLicenseFileBytes,
+        ),
+      ),
+    );
     if (text == null || !context.mounted) return;
     await add(context, text);
   }
@@ -116,78 +121,6 @@ class _PasteDialogState extends State<_PasteDialog> {
           child: Text(l.licenseImportAction),
         ),
       ],
-    );
-  }
-}
-
-/// Màn quét QR giấy phép: quyền camera xin lúc mở màn này (khi người dùng bấm), không lúc mở app. Trả chuỗi đọc được;
-/// kiểm chữ ký ở [LicenseImport.add].
-class LicenseScanPage extends StatefulWidget {
-  const LicenseScanPage({super.key});
-
-  @override
-  State<LicenseScanPage> createState() => _LicenseScanPageState();
-}
-
-class _LicenseScanPageState extends State<LicenseScanPage> {
-  final _controller = MobileScannerController(formats: const [BarcodeFormat.qrCode]);
-  bool _done = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _onDetect(BarcodeCapture capture) {
-    if (_done) return;
-    for (final code in capture.barcodes) {
-      final raw = code.rawValue;
-      if (raw == null || raw.length > maxLicenseFileBytes) continue;
-      _done = true;
-      Navigator.of(context).pop(raw);
-      return;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final p = context.palette;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.licenseScan)),
-      body: Column(
-        children: [
-          Expanded(
-            child: MobileScanner(
-              controller: _controller,
-              onDetect: _onDetect,
-              errorBuilder: (context, error) => Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(SdbSpacing.s6),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        error.errorCode == MobileScannerErrorCode.permissionDenied ? l.cameraDenied : l.cameraError,
-                        textAlign: TextAlign.center,
-                      ),
-                      if (error.errorCode == MobileScannerErrorCode.permissionDenied && SystemSettings.supported)
-                        TextButton(onPressed: SystemSettings.openAppSettings, child: Text(l.openSettings)),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Container(
-            width: double.infinity,
-            color: p.bgSurface,
-            padding: const EdgeInsets.all(SdbSpacing.s4),
-            child: Text(l.licenseScanHint),
-          ),
-        ],
-      ),
     );
   }
 }

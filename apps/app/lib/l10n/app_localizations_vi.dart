@@ -798,5 +798,25 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wipeLocalHint =>
-      'Xóa lịch sử, hiệu chuẩn, cài đặt và giấy phép đã nhập trên máy này.';
+      'Xóa lịch sử, hiệu chuẩn, cài đặt, giấy phép đã nhập và thiết bị đã ghép đôi trên máy này.';
+
+  @override
+  String get deviceSync => 'Đồng bộ thiết bị';
+
+  @override
+  String get deviceSyncHint =>
+      'Lịch sử đo giữa hai máy cùng mạng Wi-Fi, trực tiếp, không qua internet.';
+
+  @override
+  String get deviceSyncScanTitle => 'Quét mã ghép đôi';
+
+  @override
+  String get deviceSyncScanHint =>
+      'Đưa mã QR đang hiện trên máy kia (Đồng bộ thiết bị › Thêm thiết bị › Hiện mã QR) vào khung.';
+
+  @override
+  String get deviceSyncOpenFailed => 'Không mở được kho đồng bộ trên máy này.';
+
+  @override
+  String get retry => 'Thử lại';
 }

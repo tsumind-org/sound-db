@@ -1469,8 +1469,44 @@ abstract class AppLocalizations {
   /// No description provided for @wipeLocalHint.
   ///
   /// In vi, this message translates to:
-  /// **'Xóa lịch sử, hiệu chuẩn, cài đặt và giấy phép đã nhập trên máy này.'**
+  /// **'Xóa lịch sử, hiệu chuẩn, cài đặt, giấy phép đã nhập và thiết bị đã ghép đôi trên máy này.'**
   String get wipeLocalHint;
+
+  /// No description provided for @deviceSync.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ thiết bị'**
+  String get deviceSync;
+
+  /// No description provided for @deviceSyncHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sử đo giữa hai máy cùng mạng Wi-Fi, trực tiếp, không qua internet.'**
+  String get deviceSyncHint;
+
+  /// No description provided for @deviceSyncScanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét mã ghép đôi'**
+  String get deviceSyncScanTitle;
+
+  /// No description provided for @deviceSyncScanHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa mã QR đang hiện trên máy kia (Đồng bộ thiết bị › Thêm thiết bị › Hiện mã QR) vào khung.'**
+  String get deviceSyncScanHint;
+
+  /// No description provided for @deviceSyncOpenFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được kho đồng bộ trên máy này.'**
+  String get deviceSyncOpenFailed;
+
+  /// No description provided for @retry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

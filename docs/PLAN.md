@@ -114,3 +114,14 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
   Deploy máy chủ (migration 0005) chờ 👤 duyệt run 47364898179.
 - Tiêu chí: app không gọi máy chủ quyền lợi/đăng nhập; huy hiệu, chủ đề, nhắc gia hạn chạy từ `.tsulic`/cửa hàng; test đạt; điền
   HD-0013 mục 7 + báo `tsudev-ui-flutter`.
+
+## Phase ⏰ Play Console (sau 25/12/2026, phiếu DP-0010, GP1)
+
+Chủ dự án chốt (DP-0008, `STORE_SUBMISSION.md` mục 4.1.1): KHÔNG gửi bản/sửa hồ sơ Play Console trước 26/12/2026; bản Android
+sẵn sàng sớm ⇒ GitHub Releases. Đây là lần nộp đầu của Sound Db.
+
+- [ ] Lập `docs/store/google-play.md` khớp hành vi thật của bản sẽ gửi (ADR-0008/0010: không tài khoản trong app, dữ liệu đo chỉ ở
+  thiết bị; mục An toàn dữ liệu: micro xử lý tại máy, không thu thập; URL chính sách quyền riêng tư; không cần URL xoá tài khoản vì app
+  không tạo tài khoản; quyền truy cập cho người duyệt: không cần đăng nhập).
+- [ ] Từ 26/12/2026: báo trước chủ dự án, mở trình duyệt cho chủ dự án tự đăng nhập, agent điền theo hồ sơ trong repo (GP1 bước 1-7).
+- Tiêu chí: hồ sơ trong repo là nguồn sự thật, khớp bản AAB gửi; không thao tác Play Console trước 26/12/2026.

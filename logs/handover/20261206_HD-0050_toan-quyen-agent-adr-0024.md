@@ -37,6 +37,6 @@ Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền 
 
 - **Đã làm** (một phần, 07/12/2026): đồng bộ bộ quy ước v13.51.0 (nhánh `chore/dong-bo-quy-uoc-13-51`); `AGENTS.md` B.5 bỏ "Agent KHÔNG
   tự duyệt" ⇒ duyệt qua `duyet-moi-truong.py`; job đổi tên `Quy ước TsuMIND`; gỡ job `Dựng kiểm iOS + macOS` (ADR-0009) ⇒ phiếu
-  XD-0023 gửi bộ quy ước (bỏ check khỏi ruleset). 👤 [OWNER] ghi STATE: `ruleset-mau.py --ghi --doi-check`. Còn: dòng bản quyền
-  TsuMIND (PR làn C riêng).
+  XD-0023 gửi bộ quy ước (bỏ check khỏi ruleset). 👤 [OWNER] ghi STATE: `ruleset-mau.py --ghi --doi-check`. Dòng bản quyền TsuMIND:
+  PR #97 gộp 07/12 (`23e2b0a`, làn C, rà độc lập opus ĐẠT).
 - **Ngày**: 07/12/2026 (chưa đóng)

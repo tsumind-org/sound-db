@@ -28,8 +28,9 @@
 - [ ] 👤 Duyệt Deploy S8 (migration 0005 bỏ bảng `entitlements` + Worker không kênh RP): https://github.com/tsumind-org/sound-db/actions/runs/47364898179
   - sau khi chạy: kiểm `/api/v1/health` 200, `/api/v1/me/entitlements` 404. Đo 07/12: `duyet-moi-truong.py --thu` TRƯỢT ("head_sha
   9c69c36 không thuộc PR đã gộp có Approve" - PR #89 gộp không Approve); từ 9c69c36 tới main `1c6715f` không đổi đường deploy. Agent
-  định huỷ lượt cũ + `gh workflow run deploy.yml --ref main` (main là PR #95 đã Approve) nhưng bộ phân loại quyền CHẶN ⇒ 👤 bấm
-  duyệt lượt trên, hoặc cho phép agent kích lại.
+  định huỷ lượt cũ + `gh workflow run deploy.yml --ref main` nhưng bộ phân loại quyền CHẶN. Gộp PR #97 (07/12) kích lượt mới
+  47863157577 (`23e2b0a`, PR đã Approve, gồm cả S8) - đang `pending` sau lượt cũ (concurrency `deploy-production`) ⇒ 👤 bấm
+  **Reject** (hoặc Approve) lượt 47364898179; lượt mới chuyển "waiting" thì agent duyệt bằng `duyet-moi-truong.py`.
 - [ ] Phiếu mở chưa xử lý (04/12): UT1 (CI + release.yml đã gỡ ở PR đồng bộ v13.51.0; còn khối nền tảng website), NB1R, NN1, TK1-ADR3,
   HD-0007 (đổi sang tsumind), HD-0011, DP-0001/0003/0005, XD-0002, FM1, HD3/HD4R/HD9R/HH1, KN5R/KN9R, RQ1.
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web

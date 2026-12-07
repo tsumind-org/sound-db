@@ -11,4 +11,4 @@ PRODUCT_NAME = Sound Db
 PRODUCT_BUNDLE_IDENTIFIER = com.tsudev.sounddb
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.tsudev. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 TsuMIND. All rights reserved.

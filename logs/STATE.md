@@ -13,12 +13,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] 👤 [OWNER] **Ruleset `main-bao-ve`** (PR đồng bộ quy ước v13.51.0, nhánh `chore/dong-bo-quy-uoc-13-51`, phiếu HD-0050 + UT1):
-  PR gỡ job `Dựng kiểm iOS + macOS` (ADR-0009) và đổi tên check `Quy ước tsudev` -> `Quy ước TsuMIND` ⇒ hai check bắt buộc cũ
-  không bao giờ báo, PR kẹt tới khi chủ dự án chạy:
-  `GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 ~/projects/tsudev-standards/tsudev-standards/scripts/ruleset-mau.py --ghi --repo sound-db --doi-check "Quy ước tsudev=Quy ước TsuMIND"`
-  rồi bỏ `Dựng kiểm iOS + macOS` khỏi danh sách check bắt buộc (là NỚI ⇒ phiếu XD gửi bộ quy ước, chờ quyết). Sau đó agent chạy lại
-  check của PR rồi gộp bằng `duyet-pr.py` làn C.
+- [ ] **Ruleset `main-bao-ve`** (PR #96 đồng bộ quy ước v13.51.0, phiếu HD-0050 + UT1): đổi tên check `Quy ước tsudev` ->
+  `Quy ước TsuMIND` ĐÃ GHI (👤 07/12 23:16, bản sao lưu `~/.local/share/tsumind/ruleset-sao-luu/sound-db-27421511-*.json`). Còn check
+  `Dựng kiểm iOS + macOS` (job đã gỡ theo ADR-0009) ⇒ chờ bộ quy ước quyết phiếu XD-0023 + thêm `ruleset-mau.py --bo-check`, rồi 👤
+  chạy dòng `--ghi` bộ quy ước in ra; agent gộp #96 bằng `duyet-pr.py` làn C (workflow). Trong lúc chờ: PR mới từ `main` còn job tên
+  cũ ⇒ kẹt check `Quy ước TsuMIND` - rebase lên nhánh #96 hoặc chờ #96 gộp.
 - [ ] **Phase S7 - đo proxy trên máy thật** (mục cuối của S7; S6 đã gộp PR #95 `1c6715f` 07/12): chờ 👤 cắm/ghép điện thoại - đo
   07/12: Windows đã cài lại, không còn `adb.exe` ở `/mnt/c/Users/*/AppData/Local/Android/Sdk`; `adb` của WSL không thấy máy.
   👤 bật Gỡ lỗi không dây rồi `adb pair <ip>:<cổng>` + `adb connect` từ WSL (khoá RSA riêng, AGENTS.md B.5). Thử hai máy Tsu Link

@@ -13,15 +13,13 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Ruleset `main-bao-ve`** (PR #96 đồng bộ quy ước v13.51.0, phiếu HD-0050 + UT1): đổi tên check `Quy ước tsudev` ->
-  `Quy ước TsuMIND` ĐÃ GHI (👤 07/12 23:16, bản sao lưu `~/.local/share/tsumind/ruleset-sao-luu/sound-db-27421511-*.json`). Còn check
-  `Dựng kiểm iOS + macOS` (job đã gỡ theo ADR-0009) ⇒ chờ bộ quy ước quyết phiếu XD-0023 + thêm `ruleset-mau.py --bo-check`, rồi 👤
-  chạy dòng `--ghi` bộ quy ước in ra; agent gộp #96 bằng `duyet-pr.py` làn C (workflow). Trong lúc chờ: PR mới từ `main` còn job tên
-  cũ ⇒ kẹt check `Quy ước TsuMIND` - rebase lên nhánh #96 hoặc chờ #96 gộp.
-- [ ] **Phase S7 - đo proxy trên máy thật** (mục cuối của S7; S6 đã gộp PR #95 `1c6715f` 07/12): chờ 👤 cắm/ghép điện thoại - đo
-  07/12: Windows đã cài lại, không còn `adb.exe` ở `/mnt/c/Users/*/AppData/Local/Android/Sdk`; `adb` của WSL không thấy máy.
-  👤 bật Gỡ lỗi không dây rồi `adb pair <ip>:<cổng>` + `adb connect` từ WSL (khoá RSA riêng, AGENTS.md B.5). Thử hai máy Tsu Link
-  (Android + Windows cùng Wi-Fi) cũng ở bước này.
+- [ ] **Phase S7 - còn thử hai máy Tsu Link** (Android + Windows cùng Wi-Fi): đo 0 byte ra internet ĐẠT 08/12 (`logs/qa/20261208/`),
+  bản sao PRO3/SYN1 ĐÓNG. Cần bản Windows có S6 ⇒ làm ở lần phát hành kế (thẻ `v26.12.DDNN`, release.yml chỉ Android + Windows) hoặc
+  máy Windows có Flutter. Lưu ý: bản thật trên điện thoại có phiên thử "Phiên đo 00:02 08/12/2026" (đo nhầm gói, báo chủ dự án).
+- [x] Ruleset + đồng bộ quy ước (07/12): 👤 đổi tên check `Quy ước TsuMIND` + `--bo-check "Dựng kiểm iOS + macOS"` (ADR-0027, XD-0023
+  ĐÓNG ở bộ quy ước); PR #96 gộp `7319a77` (v13.51.0, gỡ job macOS/iOS/Linux). PR #97 bản quyền TsuMIND gộp `23e2b0a`.
+- [ ] Phiếu DP-0010 còn: lập `docs/store/google-play.md` trước 26/12/2026 (Phase ⏰ trong PLAN). HD-0027 (đổi `tsudev.com` ⇒
+  `tsumind.com` cho OIDC/issuer) - làm cùng lần phát hành kế. HD-0050 còn mục KN-0028 (rà STATE) và cài hook nếu `duyet-pr.py` thoát 3.
 - [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent
   thêm vào `apps/app/lib/pro/license_keys.dart` (bảng đang RỖNG ⇒ mọi `.tsulic` bị từ chối, app ở bản miễn phí).
 - [ ] 👤 Duyệt Deploy S8 (migration 0005 bỏ bảng `entitlements` + Worker không kênh RP): https://github.com/tsumind-org/sound-db/actions/runs/47364898179

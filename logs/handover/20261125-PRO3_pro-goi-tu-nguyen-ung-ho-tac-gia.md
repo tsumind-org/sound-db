@@ -1,6 +1,6 @@
 # PHIẾU YÊU CẦU PRO3 - Pro là gói TỰ NGUYỆN ủng hộ tác giả; sản phẩm miễn phí, mã nguồn mở
 
-- **Mã phiếu**: 20261125-PRO3 (bản sao cho repo) - **Từ**: điều phối `projects-d6`, 25/11/2026, theo quyết định chủ dự án - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-PRO3 (bản sao cho repo) - **Từ**: điều phối `projects-d6`, 25/11/2026, theo quyết định chủ dự án - **Trạng thái**: ĐÓNG (08/12/2026)
 - **Phiếu gốc (ĐỌC mục 0 TRƯỚC)**: `~/projects/logs/handover/20261125-PRO3_pro-goi-tu-nguyen-ung-ho-tac-gia-toan-he.md`
 - **Chuẩn**: tsudev-standards v6.1.0, `docs/PRODUCT_POLICY.md` mục **3.7** (nguyên văn câu định vị + ô xác nhận vi/en ở 3.7.3).
 
@@ -29,3 +29,6 @@
 - 25/11/2026 - điều phối projects-05: **tsudev_ui v0.7.0** đã phát hành (chủ đề Pro Q2: `TsuProThemePicker`, `tsuResolveProTheme`, `tsuApplyProTheme`, `TsuProAvatarFrame`; token từ tsudev-standards v6.4.0 `DESIGN_SYSTEM.md` mục 1.3). Repo Flutter làm mục (d): nâng `ref: v0.7.0`, thêm bộ chọn ở Cài đặt → Giao diện, áp chủ đề khi JWS có Pro; chỉ sau đó mới truyền `ProBenefit.proTheme` vào `ProPurchaseSheet`.
 - 25/11/2026 - điều phối projects-05: câu định vị màn mua ĐỔI (chủ dự án duyệt; tsudev-standards v6.6.0 `PRODUCT_POLICY` 3.7.3): "Ứng dụng TsuDEV miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub. …" ⇒ dùng **tsudev_ui v0.7.1** (`ProPurchaseSheet` đã đổi); màn mua tự viết thì đổi nguyên văn. Nhãn OPEN/PRIVATE theo repo GitHub: `PRODUCT_POLICY` 3.7.7 (v6.5.0).
 - 01/12/2026 - phiên sound-db (Phase S0): chủ dự án nhắc lại hướng Pro tự nguyện (chỉ để tài khoản có chữ Pro + giao diện, 490.000 ₫/năm, màn mua nói rõ tự nguyện ủng hộ) ⇒ gộp PRO3 + SYN1: ADR-0009, `docs/PLAN.md` Phase S1-S7. Kế tiếp S1 (app).
+- 08/12/2026 - phiên sound-db (Phase S7): ĐÓNG bản sao. Đã phát hành 26.12.0101 (S1-S3, S5); S4 `.tsubak` (#88), S6 Tsu Link (#95),
+  S8 `.tsulic` (#89) đã gộp; đo máy thật 0 byte dữ liệu đo ra internet (`logs/qa/20261208/s7-do-mang-may-that.md`). Còn lại theo dõi ở
+  `docs/PLAN.md` (thử hai máy Tsu Link, khoá công khai `.tsulic`), không cần phiếu này.

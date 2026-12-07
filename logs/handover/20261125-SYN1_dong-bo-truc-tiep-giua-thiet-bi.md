@@ -1,6 +1,6 @@
 # PHIẾU ĐIỀU PHỐI SYN1 - Dữ liệu chỉ ở thiết bị: bỏ đồng bộ đám mây + Pro Q3, đồng bộ trực tiếp Tsu Link
 
-- **Mã phiếu**: 20261125-SYN1 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-SYN1 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: ĐÓNG (08/12/2026)
 - **Quyết định chủ dự án (25/11/2026)**: không đồng bộ/di chuyển/gửi dữ liệu người dùng lên internet hay tài khoản của
   nền tảng thứ ba; đồng bộ giữa hai thiết bị bằng cùng Wi-Fi/Bluetooth/mã QR khi hai app đang mở; **bỏ hẳn Pro Q3**;
   đăng nhập bên thứ ba chỉ để định danh, ghi nhận đóng góp/ủng hộ/sản phẩm đã dùng, chống lạm dụng.
@@ -60,3 +60,6 @@ công khai (grep toàn hệ).
 
 - 25/11/2026 - projects-05: mở phiếu; tsudev-standards v7.0.0 PR #85. Chủ dự án gộp #85; bản sao phát vào `logs/handover/` của các repo (chưa commit - phiên repo tự commit).
 - 01/12/2026 - phiên sound-db (Phase S0): chủ dự án nhắc lại hướng Pro tự nguyện (chỉ để tài khoản có chữ Pro + giao diện, 490.000 ₫/năm, màn mua nói rõ tự nguyện ủng hộ) ⇒ gộp PRO3 + SYN1: ADR-0009, `docs/PLAN.md` Phase S1-S7. Kế tiếp S1 (app).
+- 08/12/2026 - phiên sound-db (Phase S7): ĐÓNG bản sao. Đã phát hành 26.12.0101 (S1-S3, S5); S4 `.tsubak` (#88), S6 Tsu Link (#95),
+  S8 `.tsulic` (#89) đã gộp; đo máy thật 0 byte dữ liệu đo ra internet (`logs/qa/20261208/s7-do-mang-may-that.md`). Còn lại theo dõi ở
+  `docs/PLAN.md` (thử hai máy Tsu Link, khoá công khai `.tsulic`), không cần phiếu này.

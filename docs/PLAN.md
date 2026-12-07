@@ -96,7 +96,11 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 
 - [x] Bản phát hành 26.12.0101 (01/12/2026; ghi chú: bỏ đồng bộ đám mây, Pro tự nguyện + chủ đề màu); cập nhật hàng
   sound-db ở phiếu gốc PRO3/SYN1.
-- [ ] Máy thật: đo bằng proxy 0 byte dữ liệu đo ra internet; đóng bản sao phiếu PRO3/SYN1 sau S4/S6.
+- [x] Máy thật: 0 byte dữ liệu đo ra internet - ĐẠT 08/12/2026 (bộ đếm byte theo UID thay proxy vì Dart không theo proxy hệ thống):
+  đo/lưu/Lịch sử/Cài đặt chênh 0 byte; màn Đồng bộ thiết bị chỉ multicast LAN `224.0.0.168:53420` (E4), dừng khi rời màn. Báo cáo
+  `logs/qa/20261208/s7-do-mang-may-that.md`. Đóng bản sao phiếu PRO3/SYN1.
+- [ ] Hai máy thật Tsu Link (Android + Windows cùng Wi-Fi; từ S6): ghép QR, đồng bộ hai chiều, xung đột. Cần bản Windows có S6 - dựng
+  ở lần phát hành kế (CI `release.yml`) hoặc máy Windows có Flutter; tường lửa Windows hỏi lần đầu.
 
 ## Phase S8 - Quyền lợi Pro trên thiết bị (`.tsulic`, phiếu HD-0013, ADR-0008)
 

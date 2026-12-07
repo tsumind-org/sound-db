@@ -42,6 +42,13 @@ Vì sao app dùng bản Dart mà không gọi Rust qua FFI: [ADR-0002](adr/0002-
 Vì sao đăng nhập đi qua máy chủ Sound Db: [ADR-0003](adr/0003-dang-nhap-qua-may-chu-sound-db.md).
 Vì sao dữ liệu đo chỉ ở thiết bị (thay ADR-0004/0005/0006): [ADR-0009](adr/0009-du-lieu-chi-o-thiet-bi-pro-chi-q1-q2.md).
 
+### Nền tảng (bộ quy ước ADR-0009, từ 02/12/2026)
+
+Thứ tự: Website (sound.tsudev.com) → Windows (`.exe`/zip + `scoop install`) → Android (APK, Play sau 25/12/2026).
+Linux, macOS, iOS: **tạm dừng phát triển** - CI và `release.yml` không dựng các nền tảng này; bản đã phát hành (tới
+26.12.0101) giữ nguyên. Mã nền tảng (`apps/app/{linux,macos,ios}`) giữ lại; CI vẫn dựng Linux chỉ để chạy test thư viện
+`tsulink` thật, không đóng gói. Lịch bật lại: chờ chủ dự án ấn định (sẽ ghi `Lịch nền tảng (ADR-0009): <nền tảng> từ DD/MM/YYYY`).
+
 ## 3. Phân loại dữ liệu (SECURITY_BASELINE.md mục 2)
 
 | Dữ liệu | Mức | Ở đâu | Ghi chú |

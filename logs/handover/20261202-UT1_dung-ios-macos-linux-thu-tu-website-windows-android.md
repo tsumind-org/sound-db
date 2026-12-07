@@ -40,4 +40,6 @@ Riêng **Lotus Share** làm song song Linux.
 
 ## Kết quả (phiên repo điền)
 
--
+- 07/12/2026 (một phần): `ci.yml` gỡ job `apple`; `release.yml` chỉ dựng Android + Windows (bỏ macOS, iOS, Linux - bản đã phát hành giữ);
+  `docs/ARCHITECTURE.md` mục "Nền tảng"; cổng 5g ĐẠT với bộ quy ước v13.51.0. CI vẫn dựng Linux chỉ để test `tsulink` thật (LƯU Ý, không
+  đóng gói). Check bắt buộc `Dựng kiểm iOS + macOS` còn trong ruleset ⇒ phiếu XD-0023 ở bộ quy ước. Còn: khối nền tảng website, PLAN.

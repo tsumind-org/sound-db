@@ -13,13 +13,24 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **PR Phase S6** (nhánh `feat/s6-tsu-link`, ADR-0011): đồng bộ Lịch sử qua Tsu Link, tsumind_ui v0.17.0, phiếu HD-0028 ĐÓNG - chờ CI +
-  duyệt/gộp. Thử hai máy thật (Android + Windows cùng Wi-Fi; tường lửa Windows hỏi lần đầu) thuộc S7. Tiếp theo (agent): Phase S7.
+- [ ] 👤 [OWNER] **Ruleset `main-bao-ve`** (PR đồng bộ quy ước v13.51.0, nhánh `chore/dong-bo-quy-uoc-13-51`, phiếu HD-0050 + UT1):
+  PR gỡ job `Dựng kiểm iOS + macOS` (ADR-0009) và đổi tên check `Quy ước tsudev` -> `Quy ước TsuMIND` ⇒ hai check bắt buộc cũ
+  không bao giờ báo, PR kẹt tới khi chủ dự án chạy:
+  `GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 ~/projects/tsudev-standards/tsudev-standards/scripts/ruleset-mau.py --ghi --repo sound-db --doi-check "Quy ước tsudev=Quy ước TsuMIND"`
+  rồi bỏ `Dựng kiểm iOS + macOS` khỏi danh sách check bắt buộc (là NỚI ⇒ phiếu XD gửi bộ quy ước, chờ quyết). Sau đó agent chạy lại
+  check của PR rồi gộp bằng `duyet-pr.py` làn C.
+- [ ] **Phase S7 - đo proxy trên máy thật** (mục cuối của S7; S6 đã gộp PR #95 `1c6715f` 07/12): chờ 👤 cắm/ghép điện thoại - đo
+  07/12: Windows đã cài lại, không còn `adb.exe` ở `/mnt/c/Users/*/AppData/Local/Android/Sdk`; `adb` của WSL không thấy máy.
+  👤 bật Gỡ lỗi không dây rồi `adb pair <ip>:<cổng>` + `adb connect` từ WSL (khoá RSA riêng, AGENTS.md B.5). Thử hai máy Tsu Link
+  (Android + Windows cùng Wi-Fi) cũng ở bước này.
 - [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent
   thêm vào `apps/app/lib/pro/license_keys.dart` (bảng đang RỖNG ⇒ mọi `.tsulic` bị từ chối, app ở bản miễn phí).
 - [ ] 👤 Duyệt Deploy S8 (migration 0005 bỏ bảng `entitlements` + Worker không kênh RP): https://github.com/tsumind-org/sound-db/actions/runs/47364898179
-  - sau khi chạy: kiểm `/api/v1/health` 200, `/api/v1/me/entitlements` 404.
-- [ ] Phiếu mở chưa xử lý (04/12): UT1 (bỏ job CI iOS/macOS - "Dựng kiểm iOS + macOS" đang là check bắt buộc), NB1R, NN1, TK1-ADR3,
+  - sau khi chạy: kiểm `/api/v1/health` 200, `/api/v1/me/entitlements` 404. Đo 07/12: `duyet-moi-truong.py --thu` TRƯỢT ("head_sha
+  9c69c36 không thuộc PR đã gộp có Approve" - PR #89 gộp không Approve); từ 9c69c36 tới main `1c6715f` không đổi đường deploy. Agent
+  định huỷ lượt cũ + `gh workflow run deploy.yml --ref main` (main là PR #95 đã Approve) nhưng bộ phân loại quyền CHẶN ⇒ 👤 bấm
+  duyệt lượt trên, hoặc cho phép agent kích lại.
+- [ ] Phiếu mở chưa xử lý (04/12): UT1 (CI + release.yml đã gỡ ở PR đồng bộ v13.51.0; còn khối nền tảng website), NB1R, NN1, TK1-ADR3,
   HD-0007 (đổi sang tsumind), HD-0011, DP-0001/0003/0005, XD-0002, FM1, HD3/HD4R/HD9R/HH1, KN5R/KN9R, RQ1.
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web
   (dữ liệu đo chỉ ở thiết bị), Pro tự nguyện chỉ Q1 huy hiệu (+ Q2 ở S5), màn mua `ProPurchaseSheet`, `.tsubak`, rồi Tsu

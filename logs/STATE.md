@@ -22,12 +22,10 @@
   `tsumind.com` cho OIDC/issuer) - làm cùng lần phát hành kế. HD-0050 còn mục KN-0028 (rà STATE) và cài hook nếu `duyet-pr.py` thoát 3.
 - [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent
   thêm vào `apps/app/lib/pro/license_keys.dart` (bảng đang RỖNG ⇒ mọi `.tsulic` bị từ chối, app ở bản miễn phí).
-- [ ] 👤 Duyệt Deploy S8 (migration 0005 bỏ bảng `entitlements` + Worker không kênh RP): https://github.com/tsumind-org/sound-db/actions/runs/47364898179
-  - sau khi chạy: kiểm `/api/v1/health` 200, `/api/v1/me/entitlements` 404. Đo 07/12: `duyet-moi-truong.py --thu` TRƯỢT ("head_sha
-  9c69c36 không thuộc PR đã gộp có Approve" - PR #89 gộp không Approve); từ 9c69c36 tới main `1c6715f` không đổi đường deploy. Agent
-  định huỷ lượt cũ + `gh workflow run deploy.yml --ref main` nhưng bộ phân loại quyền CHẶN. Gộp PR #97 (07/12) kích lượt mới
-  47863157577 (`23e2b0a`, PR đã Approve, gồm cả S8) - đang `pending` sau lượt cũ (concurrency `deploy-production`) ⇒ 👤 bấm
-  **Reject** (hoặc Approve) lượt 47364898179; lượt mới chuyển "waiting" thì agent duyệt bằng `duyet-moi-truong.py`.
+- [x] Deploy S8 + chân trang TsuMIND (08/12/2026): 👤 Approve lượt 47364898179 (`9c69c36`, migration 0005 bỏ bảng `entitlements`) -
+  success; agent duyệt lượt 47863157577 (`23e2b0a`) bằng `duyet-moi-truong.py` - success. Đo: `/api/v1/health` 200 (cả tên cũ
+  sounddb.tsudev.com), `/api/v1/me` + `/api/v1/me/entitlements` 401 (`requireUser` chặn `/api/v1/me/*` trước khi tìm route - route đã
+  gỡ, không cần 404), chân trang "© 2026 TsuMIND".
 - [ ] Phiếu mở chưa xử lý (04/12): UT1 (CI + release.yml đã gỡ ở PR đồng bộ v13.51.0; còn khối nền tảng website), NB1R, NN1, TK1-ADR3,
   HD-0007 (đổi sang tsumind), HD-0011, DP-0001/0003/0005, XD-0002, FM1, HD3/HD4R/HD9R/HH1, KN5R/KN9R, RQ1.
 - [ ] **PRO3 + SYN1** (gộp 01/12, ADR-0009, kế hoạch `docs/PLAN.md` Phase S1-S7): bỏ đồng bộ đám mây ở app/máy chủ/web

@@ -17,6 +17,19 @@
   23/12. Số đo quét sâu: `logs/RA_QUET.md` dòng 11/12. tsuguard `backup_test.dart:92,118`: đã xem (che chuỗi) là lời gọi
   `saveSession(session(...))` của dữ liệu test - P1 xác nhận lại rồi khai ngoại lệ.
 
+- [ ] **XD-0054 / HD-0007 / HD-0174 (ủy quyền chủ dự án 11/12, làm trước P2)**: XONG bước 1 (PR #106): `sound.tsumind.com` là host chuẩn (200),
+  `sound.tsudev.com` + `sounddb.tsudev.com` là bí danh (API cho app đã cài, trang tĩnh chuyển 307/`theme.js`); canonical/robots/security.txt/
+  check-dist/deploy.yml đã đổi. Bước nghiệm thu của Deploy đỏ vì domain mới chưa lan sau `sleep 10` (tăng thành vòng thử lại khi sửa deploy.yml
+  lần sau). **CÒN LÀM (nhánh mới, một Phase mỗi ngữ cảnh)**: (a) đổi TsuDEV/tsudev.com ⇒ TsuMIND/tsumind.com ở chuỗi web `vi.ts`/`en.ts`, `Trang.astro`
+  (chân trang, title `| TsuMIND`, `og:site_name`), `DauTsuDev.astro` + ảnh `logo-tsudev-*` (sinh bởi `brand-assets.mjs`; có lockup TsuMIND ở
+  `~/projects/tsudev/apps/*/public/brand`), `check-dist.mjs` khuôn title, app `app_vi/en.arb` + `settings_page.dart` + `common.dart` (`TsuDevMark`),
+  `tsudev_mark_test.dart`, README/CONTRIBUTING/SECURITY/AGENTS/docs; (b) `allowlist-legacy.txt` đã có ở gốc (nhánh đã đóng, chưa commit - tạo lại: `^logs/`,
+  `^CHANGELOG.md:`, `^docs/adr/00[01]`) + `TMNC-EXCEPTION` cho: `com.tsudev.sounddb` (applicationId/bundle/kênh, ràng buộc DL1 - đổi mất dữ liệu máy
+  thật), `CompanyName` Windows, OIDC `tsudev.com/oidc` (gỡ ở P4), kho `tsudev-theme`/`tsudev.pagesize.*` (localStorage/prefs), `packaging/package.json`
+  (winget `tsudev.SoundDb`, scoop `tsudev-sound-db` - đổi cùng phiếu XD-0002/DP-0003); (c) `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh`
+  đạt rồi thêm vào CI (`ci.yml`); (d) sửa `docs/DEPLOYMENT.md` mục 4.1 (tệp biến `sound-db-upload-202612.env`, dùng công cụ Edit); (e) HD-0174: gỡ
+  macOS/Linux/iOS ở `vi.ts`, `en.ts`, `TaiVe.astro` (mảng `nenTang`), README, + CI `check-nen-tang-dung.py`; (f) phiếu `WEB` cho `tsumind` + điền
+  Kết quả XD-0054/HD-0007/HD-0174, đóng phiếu. Đăng nhập web OIDC lỗi trên host mới tới P4 (client chỉ đăng ký redirect tên cũ).
 - [ ] **Phase S7 - còn thử hai máy Tsu Link** (Android + Windows cùng Wi-Fi): đo 0 byte ra internet ĐẠT 08/12 (`logs/qa/20261208/`),
   bản sao PRO3/SYN1 ĐÓNG. Cần bản Windows có S6 ⇒ làm ở lần phát hành kế (thẻ `v26.12.DDNN`, release.yml chỉ Android + Windows) hoặc
   máy Windows có Flutter. Lưu ý: bản thật trên điện thoại có phiên thử "Phiên đo 00:02 08/12/2026" (đo nhầm gói, báo chủ dự án).

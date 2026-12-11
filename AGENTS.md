@@ -44,6 +44,11 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
   Không có âm thanh, không vị trí.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (GitHub `tsumind-tsudev`).
 
+- **Token nền tảng (ADR-0003, xếp tầng 12/12/2026, phiếu TK1-ADR3)**: deploy production = **tầng 0** (`.github/workflows/deploy.yml`, `environment: production`,
+  Environment secret `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` của repo này). Máy agent = **tầng 1** `~/.config/tsumind/cloudflare-tsumind-pages.env`
+  (Workers/D1, tài khoản TsuMIND; `--kiem` chỉ đọc trước khi ghi). KHÔNG dùng token hạ tầng `cloudflare.env` để deploy. Không có token tầng 2 (không
+  R2/zone riêng, không dự án khách). `account_id` đặt qua `CLOUDFLARE_ACCOUNT_ID` (không ghi vào repo). Khoá ký Android ngoài phạm vi (DP-0005).
+
 ### B.2. Chạy trong 5 phút
 
 Xem `README.md` mục "Chạy trong 5 phút". Tóm tắt:
@@ -69,7 +74,6 @@ npx npm@11 install && npm test && npm run build
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
 | Logo vector (24/11/2026, phiếu LG2) lấy từ nhánh `feat/logo-vector-xoa-nen` của tsudev (commit 2ad4016, chưa merge lúc chép) - SHA-256 ghi ở `brand.json` | tsudev.com chưa phục vụ `/eco/sounddb*.svg` (404 lúc chép); nội dung sinh từ CHÍNH `source/logo-sound-db.png` | Khi tsudev merge + deploy: so SHA-256 ba tệp `/eco/sounddb*.svg` với `assets/brand/source/mark*.svg`, lệch ⇒ chép lại + chạy dây chuyền |
-| Lời xin quyền micro iOS/macOS (`NSMicrophoneUsageDescription`) chỉ tiếng Việt; app/web đã vi + en (20/11/2026) | Bản dịch `InfoPlist.strings` cần thêm nhóm biến thể vào dự án Xcode, không làm được trên máy dev Linux | Thêm `en.lproj/InfoPlist.strings` khi có phiên trên macOS (cùng đợt nộp App Store) |
 | Tìm/lọc Lịch sử (24/11/2026, app + web) xếp theo thời gian, không theo điểm liên quan (`SEARCH_AND_FILTER.md` mục 5); không facet, không tìm gần đúng; API giữ `items/total` + thêm `meta.query_normalized` | Lịch sử là dữ liệu đo của chính người dùng, vài nghìn dòng; người dùng nhớ phiên theo thời điểm. Khớp = mọi từ (đã bỏ dấu) nằm trong `search_norm` (tính lúc ghi) | Xét lại khi có yêu cầu thật hoặc số phiên một người > 10.000 |
 | `.tsulic` (04/12/2026, ADR-0010): `revokedIds` rỗng - app chưa đọc bản kê phiên bản đã ký nên `revoked_lic` chưa có hiệu lực; `license_keys.dart` RỖNG tới khi chủ dự án cấp khoá công khai `tsu-lic-<năm>` | App cập nhật qua cửa hàng/winget/scoop, không tự tải bản kê; khoá riêng chỉ chủ dự án giữ | Khi app có bước kiểm bản kê (DP-0003/updater) ⇒ lưu `revoked_lic` gần nhất và truyền vào `ProService(revokedIds:)`; khoá ⇒ thêm vào `tsuLicensePublicKeys` |
 | Không ghim chứng chỉ (pinning) | Dữ liệu D2, không phải D3 (`LANGUAGE_SELECTION.md` mục 4) | Xét lại nếu dữ liệu nâng lên D3 |

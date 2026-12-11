@@ -42,22 +42,9 @@
   sao lưu lại theo `docs/DEPLOYMENT.md` 4.1 (keystore và mật khẩu ở HAI nơi).
 - [ ] DL1 (mức CAO, ràng buộc): KHÔNG đổi `CompanyName` Windows (`TsuDEV`), `APPLICATION_ID` Linux `com.tsudev.sounddb`,
   bundle ID macOS khi chưa có bước chép thư mục dữ liệu lần chạy đầu (mẫu qulythuchi PR #111) - mất CSDL + kho bí mật.
-- [ ] 👤 Nghiệm thu Pro bằng tài khoản tsudev thật: đăng nhập web → Tài khoản hiện "Bản miễn phí"/"TsuDEV Pro tới ...";
-  `wrangler tail` không có `entitlements_unavailable`. (Khoá RP đã đăng ký - đo 20/11, phiếu PRO2 mục 5.) Đo 20/11 23:15:
-  D1 có 1 tài khoản (tạo 23:01, 1 phiên web) nhưng bảng `entitlements` RỖNG ⇒ chưa từng gọi `/api/v1/me` thành công
-  hoặc kênh RP lỗi; tail 30 phút không có lượt mở trang Tài khoản. Từ bước B đổi tên miền: đăng nhập lại ở sound.tsudev.com.
 - [ ] GP1 Google Play Console (`logs/handover/20261120-GP1_*`): 2.1 kiểm mã micro ĐẠT; bước 1-7 trên Play Console chưa làm.
 - [ ] DM1 đổi tên miền: scoop-bucket #26 + homebrew-tap #13 đã đổi homepage; tsudev PR #348 (thẻ tsudev.com/apps, logo) chờ
   CI. Homepage trong .deb/.rpm (pkg.tsudev.com) tự đổi ở bản phát hành KẾ TIẾP - không cần làm gì thêm.
-- [ ] Play Billing `tsudev_pro`/`nam` + ủng hộ trong app bản Play (chờ tsudev B2).
-- [ ] `NSMicrophoneUsageDescription` tiếng Anh (`en.lproj/InfoPlist.strings`) - cần phiên trên macOS (AGENTS.md B.4).
-- [ ] Phiếu V1 bước 3-4: chờ scoop-bucket, homebrew-tap, linux-packages chuyển sang tên tệp chuẩn (phiếu điều phối
-  `~/projects/logs/handover/20261123-SDB-V1_*`) ⇒ đổi `packaging/package.json`, bỏ tên cũ ở `release.yml`. Đo 23/11
-  19:55 (`gh api`): CHƯA repo nào chuyển; scoop + cask còn ở 26.11.1705 (chưa tự lên 26.11.2301) ⇒ giữ tên cũ.
-
-- [ ] 👤 QR3 E2E trên máy thật: máy tính đăng nhập tsudev.com ⇒ Tài khoản ⇒ Đăng nhập trên điện thoại ⇒ app Sound Db
-  "Quét để đăng nhập" (ADR-0008). DK2: chờ duyệt nhãn tín nhiệm. Dependabot npm (TS 7, vitest 5): cần `astro check` hỗ
-  trợ TS 7 + `vitest-pool-workers` hỗ trợ vitest 5 trước khi nhận (PR #48 đã revert).
 - [ ] **Việc 👤 có agent hỗ trợ** (phiếu 11 P1): Required reviewers ĐÃ BẬT (👤 chạy 25/11, AGENTS.md B.5), worktree sound-db-qa11 ĐÃ GỠ (bản sao
   `logs/qa/qa11-worktree-20261125/`), **QA-11 ĐÓNG** (👤 chấp nhận ~0,3 lõi; đo lại ở bản phát hành kế tiếp), Pro nghiệm thu, QR3 E2E,
   TalkBack. SignPath: đo 0/6 (25/11) ⇒ KHÔNG nộp.
@@ -68,12 +55,6 @@
   Thêm: đo thời gian Argon2id (E2E1 rủi ro 2) + kiểm giao diện tiếng Anh trên máy thật. 23/11: Phase 1 xong; 24/11:
   Phase 2-3 xong trừ đăng nhập/đồng bộ + TalkBack nghe thật (👤); QA-07..10 đã sửa (PR #41), QA-11 mở. Phase 5: phát
   hành bản sửa (versionCode arm64 = số dựng + 2000, phải > 26114303 đang cài trên máy).
-- [ ] 👤 Đăng nhập tsudev: ĐÃ HẾT TẮC (22:20 17/11) - `/auth/web/start` → `/oidc/auth` 303 → `/oidc/interaction/<uid>`
-  307 → `tsudev.com/login` 200. Còn nghiệm thu bằng tài khoản tsudev thật của chủ dự án: đăng nhập web
-  (sounddb.tsudev.com → Đăng nhập) + app, rồi đồng bộ hai thiết bị. Agent không có tài khoản ⇒ không tự làm được.
-- [ ] 👤 Duyệt `xuat-ban` của linux-packages khi có run mới cho 26.11.2301.
-- [ ] Phiếu V1 (khuôn phiên bản thống nhất): chờ `tsudev-standards` v3.7.0 ⇒ sync, bản chuyển tiếp phát hành cả
-  tên tệp cũ + mới (`{os}-{arch}`, `SHA256SUMS.txt`), phiếu cho scoop-bucket + homebrew-tap. Kế hoạch: phiếu V1 mục 6.
 - [ ] winget: PR vào microsoft/winget-pkgs (bộ phân loại từng chặn - để chủ dự án)
 
 ## Đang thực hiện

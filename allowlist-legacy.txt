@@ -1,0 +1,5 @@
+^logs/
+^CHANGELOG.md:
+^docs/adr/000[1-9]-
+^docs/adr/0010-
+^docs/adr/0011-

@@ -300,7 +300,7 @@ Nghiệm thu: `check-logo-nen.py --css` 0 vi phạm trong CI; ảnh chụp thậ
 
 Mô hình: **Sonnet**.
 
-- [ ] Kiểm `curl -sI https://sound.tsumind.com` (chế độ 6b); chưa gắn ⇒ thêm custom domain vào `wrangler.jsonc` rồi deploy; canonical,
+- [x] (11/12, PR #106, Deploy 48813103682: host mới 200, tên cũ 307) Kiểm `curl -sI https://sound.tsumind.com` (chế độ 6b); chưa gắn ⇒ thêm custom domain vào `wrangler.jsonc` rồi deploy; canonical,
   `og:url`, `sitemap.xml`, `robots.txt` (`Sitemap:` tuyệt đối), link README/app/`packaging` sang `sound.tsumind.com`; tên cũ giữ 301.
 - [ ] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt (ngoại lệ `allowlist-legacy.txt`), bật trong CI;
   `apps/app/test/tsudev_mark_test.dart`, `DauTsuDev.astro` đổi tên.

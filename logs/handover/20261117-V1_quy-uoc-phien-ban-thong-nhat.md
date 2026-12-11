@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261117-V1 (phiếu toàn hệ; bản sao đặt ở `logs/handover/` của từng repo)
 - **Từ**: phiên tsudev-27 (repo tsudev), 17/11/2026, theo yêu cầu trực tiếp của chủ dự án
 - **Đến**: phiên kế tiếp của MỌI repo trên máy (thứ tự ở mục 4)
-- **Trạng thái**: MỞ - mỗi repo ghi "Đã đọc" + PR + thẻ đầu tiên theo khuôn mới vào mục 6 của BẢN SAO trong repo mình
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) - - mỗi repo ghi "Đã đọc" + PR + thẻ đầu tiên theo khuôn mới vào mục 6 của BẢN SAO trong repo mình
 
 ## 1. Vấn đề (đo 17/11/2026)
 
@@ -108,3 +108,7 @@ Tám kiểu đặt thẻ cùng tồn tại, khó so sánh/đối chiếu phiên 
   `SHA256SUMS` lẫn `SHA256SUMS.txt` (`release.yml` khối "Tên tệp chuẩn + tệp kiểm", PR #36). Bước 3: phiếu điều phối
   `~/projects/logs/handover/20261123-SDB-V1_sound-db-ten-tep-chuan.md` cho scoop-bucket, homebrew-tap, linux-packages;
   `packaging/package.json` chưa đổi (linux-packages đọc từ `main`). Bước 4 chờ ba repo xác nhận.
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Khuôn tên thẻ/tệp mới đã áp ở release.yml (thẻ v<YY>.<M>.<DDNN>).

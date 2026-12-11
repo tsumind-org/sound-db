@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261125-UI2 (phiếu con của `~/projects/logs/handover/20261125-UI2_ra-soat-giao-dien-web-toan-he.md`)
 - **Từ**: chủ dự án (25/11/2026), phát bởi phiên `tsudev-3e` - **Đến**: agent của repo `sound-db`
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Phạm vi**: A + B (thuộc hệ sinh thái TsuDEV)
 - **Ủy quyền**: chủ dự án cho agent TỰ MỞ TRÌNH DUYỆT (Playwright/Chromium headless) để rà website của repo này.
 
@@ -40,3 +40,7 @@
     quay khung hình production: 1366 px h1 một dòng ngay khung đầu, CLS 0,049 ⇒ 0,0001, LCP 1876 ⇒ 1108 ms; 360 px CLS 0,
     LCP 1040 ms; quét `scripts/web/ui2-sweep.cjs` production 16 trang × 3 khổ × Sáng/Tối = **96/96 đạt**. Phiếu con này
     coi như XONG phần A + B; còn Lighthouse INP (không đo được ở headless) và ảnh cửa hàng chế độ Sáng khi nộp.
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Rà soát giao diện web đã thay bằng P8/P9.

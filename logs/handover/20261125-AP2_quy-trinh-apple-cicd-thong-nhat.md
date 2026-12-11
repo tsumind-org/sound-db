@@ -1,6 +1,6 @@
 # PHIẾU ĐIỀU PHỐI AP2 - Quy trình Apple (iOS, iPadOS, macOS) thống nhất cho mọi project: CI/CD từ Ubuntu, ký, TestFlight
 
-- **Mã phiếu**: 20261125-AP2 - **Từ**: điều phối `projects-4c`, 25/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-AP2 - **Từ**: điều phối `projects-4c`, 25/11/2026 - **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Yêu cầu chủ dự án (25/11/2026)**: mọi project TsuDEV có bản Apple được xây dựng và phát triển theo MỘT quy trình
   triển khai thống nhất, chuyên nghiệp: dựng trên GitHub Actions macOS, tự ký và đẩy lên TestFlight/App Store, cài được
   trên iPhone (kể cả iPhone 8 dùng thử), iPad, Mac; làm hoàn toàn từ Ubuntu/WSL2, không cần Mac.
@@ -75,3 +75,7 @@ Mọi repo có `ios/` đạt DoD `APPLE_CICD.md` mục 15 (trừ dòng TestFligh
 - 25/11/2026 - projects-4c: mở phiếu. Bộ quy ước v6.2.0 (`APPLE_CICD.md`, `scripts/apple/`, `templates/apple/`),
   workflow dùng chung `tsudev-org/.github`. Bản sao phiếu vào `logs/handover/` của 5 repo có iOS (chưa commit - phiên
   repo tự commit cùng PR AP2).
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Apple (iOS/macOS) DỪNG theo ADR-0009.

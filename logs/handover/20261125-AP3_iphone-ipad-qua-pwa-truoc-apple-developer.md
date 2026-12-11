@@ -1,6 +1,6 @@
 # PHIẾU ĐIỀU PHỐI AP3 - iPhone/iPad dùng bản web cài được (PWA) tới khi có Apple Developer Program (02/2027)
 
-- **Mã phiếu**: 20261125-AP3 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-AP3 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Quyết định chủ dự án (25/11/2026)**: Apple Developer Program đăng ký **tháng 02/2027**. Tới lúc đó mọi project ưu tiên
   phương án/nền tảng tối ưu chi phí nhất, nhưng mọi app/tool cho hệ Apple (đặc biệt iPhone/iPad) vẫn tải, cài, dùng được
   bình thường.
@@ -63,3 +63,7 @@ Mọi hàng mục 3 ✅ hoặc "không áp dụng" có lý do; HOẶC H1 xong v�
 
 - 25/11/2026 - projects-05: mở phiếu; tsudev-standards v6.3.0 PR #81; bản sao vào `logs/handover/` của 5 repo có iOS
   (chưa commit - phiên repo tự commit cùng PR AP2/AP3). Không có phiên đang mở ở 5 repo đó.
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+iOS/PWA DỪNG theo ADR-0009.

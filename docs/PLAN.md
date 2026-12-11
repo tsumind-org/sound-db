@@ -199,9 +199,9 @@ Nghiệm thu: `check-install-update.sh` thoát 0 trên nhánh và trên `main` t
 
 Mô hình: **Sonnet** (việc giấy tờ). Có thể làm song song với P2 (chỉ chạm `logs/`).
 
-- [ ] `tsu-phieu kiem`; `tsu-phieu don --kiem` rồi `--xoa` (phiếu đủ điều kiện); xoá 11 nhánh xa đã gộp (`git push origin --delete`,
+- [x] `tsu-phieu kiem`; `tsu-phieu don --kiem` rồi `--xoa` (phiếu đủ điều kiện); xoá 11 nhánh xa đã gộp (`git push origin --delete`,
   chỉ nhánh đã gộp vào `main`).
-- [ ] Điền Kết quả + ĐÓNG (đã làm thực tế hoặc thừa sau ADR-0008/0009/0010/0024/0030): HD-0194 (S8 #89), HD-0011 (v0.17.0), PRO1, PRO2
+- [x] Điền Kết quả + ĐÓNG (11/12: 27 phiếu đóng; DM1 còn việc ngoài repo, bàn giao 06 đóng; PRO2/LG1/QR3 đã đóng từ trước) (đã làm thực tế hoặc thừa sau ADR-0008/0009/0010/0024/0030): HD-0194 (S8 #89), HD-0011 (v0.17.0), PRO1, PRO2
   (nghiệm thu bằng tài khoản thừa), E2E1 (đồng bộ đám mây đã bỏ), QR1 + QR3, LG4 (không còn đăng nhập app), 03 glibc Linux + AP2 + AP3
   (nền tảng dừng, ADR-0009), V1 (khuôn tên tệp đã áp ở release.yml - kiểm), DM1 (còn việc ngoài repo ⇒ chuyển phiếu cho repo giữ), TM7XR,
   TMP1, CT0, HD3 + KN9R (thay bằng ADR-0024), LG1/LG2 (chuyển phần còn lại sang P8), bàn giao 05/06/07/08/09/11 (mục còn dở chép vào STATE
@@ -210,6 +210,8 @@ Mô hình: **Sonnet** (việc giấy tờ). Có thể làm song song với P2 (c
   B.1 (deploy đã qua CI `deploy.yml` - tầng 0), sổ hạn ⇒ đóng hoặc ghi 👤 thiếu token.
 - [ ] Gọn `logs/STATE.md` hàng đợi: bỏ dòng đã thừa (Pro tài khoản, QR3, đăng nhập tsudev, macOS `InfoPlist`, linux-packages, homebrew),
   dòng 👤 khoá công khai `.tsulic` ⇒ thay bằng "thừa sau HD-0095" khi P5 xong; `AGENTS.md` B.4 bỏ dòng macOS/`.tsulic` khi tương ứng.
+
+Ghi chú 11/12: `tsu-phieu don --kiem` chưa có phiếu đủ điều kiện xoá (phải đóng + commit cuối > 30 ngày) ⇒ xoá sau 11/01/2027; nhánh xa đã gộp = 0 (đã dọn từ trước). Còn lại của P3: KN5R, TK1-ADR3, DM1, gọn STATE.
 
 Nghiệm thu: `gh-ra-quet.sh` báo `phieu_cu` <= số phiếu còn việc thật (dự kiến <= 15), `nhanh_gop=0`; `tsu-phieu kiem` đạt; mọi phiếu đóng
 có Kết quả.

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD3-sound-db (`HD` - quy tắc dùng chung mọi repo)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: repo `sound-db` (`sound-db`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Ưu tiên / hạn**: cao - áp ngay từ phiên kế; sync bộ quy ước trong 7 ngày (10/12/2026)
 - **Chuẩn**: bộ quy ước `13.3.0` - `AGENT_PROTOCOL.md` v2.16.0 mục 6.3.1, ADR-0011 mục 2.2 điểm 5, `GIT_WORKFLOW.md` v2.3.0 mục 4.5
   (trước khi phát hành đọc trên nhánh `hd3-tu-duyet-tai-khoan-may` của tsumind-standards)
@@ -41,3 +41,7 @@ lên GitHub, chỉ phê duyệt những yêu cầu đó; yêu cầu từ tài kh
 
 - **Đã làm**:
 - **Ngày**:
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Thay bằng ADR-0024 (tự duyệt gộp).

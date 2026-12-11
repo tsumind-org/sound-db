@@ -1,7 +1,7 @@
 # PHIẾU BÀN GIAO 20261125-11 - sound-db, cuối phiên `sound-db-ff` (25/11/2026)
 
 - **Từ**: agent-sound phiên `sound-db-ff` - **Đến**: phiên agent-sound kế tiếp (+ 👤 chủ dự án ở mục 4)
-- **Thời điểm**: trưa 25/11/2026 - **Trạng thái**: MỞ - **Thay phiếu**: `20261125-10` (mục 3 bẫy của 10 + mục 5 của 09
+- **Thời điểm**: trưa 25/11/2026 - **Trạng thái**: ĐÓNG (11/12/2026, P3) - - **Thay phiếu**: `20261125-10` (mục 3 bẫy của 10 + mục 5 của 09
   vẫn áp dụng)
 - **Git**: `main` sạch sau PR tài liệu của phiếu này; `logs/LOCKS.md` trống; chuẩn **v6.0.0**.
 - **Máy thật**: SM-M325FV `RF8T80J6WVF` ĐANG CẮM (adb.exe thấy máy). Gói chính = **26.11.2501** (26114501), gói
@@ -112,3 +112,7 @@ việc có bằng chứng.
 8. KẾT THÚC: STATE + phiếu bàn giao mới (khuôn như phiếu 11, có prompt), PR + merge, `akb close` + `akb sync --project
    sound-db`, main sạch, LOCKS trống, dừng tiến trình nền. Báo cáo: xong gì (số đo), còn gì, việc 👤.
 ```
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Bàn giao cũ; việc còn dở đã chép vào STATE/PLAN (Phase P1-P11).

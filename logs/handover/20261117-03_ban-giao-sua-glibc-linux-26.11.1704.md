@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261117-03
 - **Từ**: agent-sound - **Đến**: phiên kế tiếp của repo `sound-db` / chủ dự án (mục 3)
 - **Thời điểm**: 17:55 17/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Nhánh git**: `main` sạch, đã đẩy. Không nhánh dở. `logs/LOCKS.md` trống, không tiến trình nền.
 
 ## 1. Việc đã làm xong
@@ -92,3 +92,7 @@ cục bộ làm 2 test hỏng ở máy dev). Mục 2 gạch đầu tiên và m�
 ## 6. Trạng thái cổng kiểm
 
 CI `main` xanh (PR #2, #3: 10/10 check); Release 26.11.1704 7/7 job đạt; linux-packages #30 12/12 đạt.
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Linux đã DỪNG (ADR-0009); không phát hành Linux nữa.

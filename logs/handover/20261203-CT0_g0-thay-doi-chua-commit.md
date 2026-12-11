@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-CT0 (`HD` - chuyển bố cục `~/projects` theo ADR-0010)
 - **Từ**: tsumind-standards (phiên `tsudev-standards-87`, điều phối) - **Đến**: `sound-db`
 - **Thời điểm**: 04:36 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Ưu tiên / hạn**: vừa - trước lô CT5 của repo này (không trả lời sau 24 giờ ⇒ repo để lô sau, KHÔNG chuyển hộ)
 - **AKB**: không
 
@@ -64,3 +64,7 @@ Worktree:
 
 - 04/12/2026 (phiên sound-db-65): mọi phiếu `logs/handover/*` chưa commit (22 tệp tới 04/12) commit vào PR #88 (S4) rồi gộp main;
   không nhánh chưa đẩy, không worktree. Phiếu chưa xử lý xong vẫn MỞ trong tệp của chính nó (xem `logs/STATE.md`).
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Thay đổi chưa commit đã xử lý.

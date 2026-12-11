@@ -1,7 +1,7 @@
 # PHIẾU BÀN GIAO 20261125-09 - sound-db, cuối phiên `sound-db-56` (25/11/2026)
 
 - **Từ**: agent-sound phiên `sound-db-56` - **Đến**: phiên agent-sound kế tiếp (+ 👤 chủ dự án ở mục 4)
-- **Thời điểm**: rạng sáng 25/11/2026 - **Trạng thái**: MỞ - **Thay phiếu**: `20261124-08` (mục 4 bẫy của 07 + 08 vẫn áp dụng)
+- **Thời điểm**: rạng sáng 25/11/2026 - **Trạng thái**: ĐÓNG (11/12/2026, P3) - - **Thay phiếu**: `20261124-08` (mục 4 bẫy của 07 + 08 vẫn áp dụng)
 - **Git**: `main` sạch sau PR #60 + PR tài liệu của phiếu này; `logs/LOCKS.md` trống; không nhánh dở của phiên.
 - **Máy thật**: SM-M325FV `RF8T80J6WVF` cắm USB (adb.exe Windows, đã uỷ quyền). Gói chính `com.tsudev.sounddb` =
   **26.11.2401 chính thức** (versionCode 26114401, dữ liệu thật 2 phiên 21/11). Gói `com.tsudev.sounddb.profile` = bản
@@ -162,3 +162,7 @@ Bạn là agent-sound, repo ~/projects/sound-db. Trả lời tiếng Việt. Là
    `akb close <SES> "<tóm tắt>"` + `akb sync --project sound-db`, main sạch, LOCKS trống, dừng tiến trình nền của chính
    phiên. Báo cáo cuối: đã xong gì (kèm số đo), còn gì, việc 👤.
 ```
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Bàn giao cũ, đã thay bằng phiếu sau; mục còn dở đã ở STATE/PLAN.

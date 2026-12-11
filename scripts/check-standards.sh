@@ -3,7 +3,7 @@
 # check-standards.sh - CỔNG KIỂM QUY ƯỚC.
 #
 # Chạy được ở hai nơi:
-#   - Trong chính repo tsumind-standards (kiểm cả token và MANIFEST).
+#   - Trong chính repo tsudev-standards (kiểm cả token và MANIFEST).
 #   - Trong repo con đã đồng bộ (tự tìm bộ quy ước ở ./.standards).
 #
 # Cách dùng:

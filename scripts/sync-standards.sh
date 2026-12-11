@@ -34,7 +34,7 @@
 # gọi ra ngoài.
 set -euo pipefail
 
-# D-18 (v10.7.0, 30/11/2026): org/repo đã đổi tên, mặc định là tên mới. URL cũ tsudev-org/tsumind-standards chỉ còn
+# D-18 (v10.7.0, 30/11/2026): org/repo đã đổi tên, mặc định là tên mới. URL cũ tsudev-org/tsudev-standards chỉ còn
 # chuyển hướng tới bước 5 (TSUMIND_MIGRATION.md mục 0.6) - repo con MUST nâng lên >= v10.7.0 trước bước đó.
 REPO="tsumind-org/tsumind-standards"
 REF="main"
@@ -86,7 +86,7 @@ trap cleanup EXIT
 echo "Đang tải $REPO @ $REF ..."
 "${FETCH[@]}" "https://codeload.github.com/${REPO}/tar.gz/${REF}" > "$TMP/src.tar.gz"
 tar -xzf "$TMP/src.tar.gz" -C "$TMP"
-# Tên thư mục trong tarball theo tên repo hiện tại (tsumind-standards, sau D-18 là tsumind-standards).
+# Tên thư mục trong tarball theo tên repo hiện tại (tsudev-standards, sau D-18 là tsumind-standards).
 SRC="$(find "$TMP" -maxdepth 1 -type d -name '*-standards-*' | head -1)"
 [[ -n "$SRC" ]] || { echo "Không giải nén được bản tải về." >&2; exit 1; }
 

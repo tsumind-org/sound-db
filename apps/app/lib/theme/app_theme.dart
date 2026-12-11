@@ -41,45 +41,51 @@ extension SdbThemeContext on BuildContext {
 /// Gộp chủ đề Pro (Q2) lên bảng của Sound Db: chỉ 16 vai trò nền/viền/nhấn của [TsuProPalette]. Chữ, trạng thái, lớp
 /// phủ và màu biểu đồ (ngưỡng an toàn/cảnh báo/nguy hiểm của mức đo) giữ nguyên để ý nghĩa màu không đổi.
 SdbPalette withProTheme(SdbPalette p, TsuProPalette q) => SdbPalette(
-      bgBase: q.bgBase,
-      bgSurface: q.bgSurface,
-      bgSubtle: q.bgSubtle,
-      bgHover: q.bgHover,
-      border: q.border,
-      borderStrong: q.borderStrong,
-      borderControl: p.borderControl,
-      textPrimary: p.textPrimary,
-      textSecondary: p.textSecondary,
-      textMuted: p.textMuted,
-      textLink: q.textLink,
-      primary: q.primary,
-      primaryHover: q.primaryHover,
-      primaryActive: q.primaryActive,
-      onPrimary: q.onPrimary,
-      focusRing: q.focusRing,
-      accent: q.accent,
-      glow: q.glow,
-      iconInfo: q.iconInfo,
-      iconNav: q.iconNav,
-      success: p.success,
-      warning: p.warning,
-      danger: p.danger,
-      info: p.info,
-      onStatus: p.onStatus,
-      overlay: p.overlay,
-      chartLine: p.chartLine,
-      chartFill: p.chartFill,
-      chartPeak: p.chartPeak,
-      chartGrid: p.chartGrid,
-      chartAxis: p.chartAxis,
-      chartLevelSafe: p.chartLevelSafe,
-      chartLevelCaution: p.chartLevelCaution,
-      chartLevelDanger: p.chartLevelDanger,
-    );
+  bgBase: q.bgBase,
+  bgSurface: q.bgSurface,
+  bgSubtle: q.bgSubtle,
+  bgHover: q.bgHover,
+  border: q.border,
+  borderStrong: q.borderStrong,
+  borderControl: p.borderControl,
+  textPrimary: p.textPrimary,
+  textSecondary: p.textSecondary,
+  textMuted: p.textMuted,
+  textLink: q.textLink,
+  primary: q.primary,
+  primaryHover: q.primaryHover,
+  primaryActive: q.primaryActive,
+  primaryFrom: q.primary,
+  primaryTo: q.primaryActive,
+  primaryShadow: q.primary.withValues(alpha: 0.26),
+  highlight: q.accent,
+  onPrimary: q.onPrimary,
+  focusRing: q.focusRing,
+  accent: q.accent,
+  glow: q.glow,
+  iconInfo: q.iconInfo,
+  iconNav: q.iconNav,
+  success: p.success,
+  warning: p.warning,
+  danger: p.danger,
+  info: p.info,
+  onStatus: p.onStatus,
+  overlay: p.overlay,
+  chartLine: p.chartLine,
+  chartFill: p.chartFill,
+  chartPeak: p.chartPeak,
+  chartGrid: p.chartGrid,
+  chartAxis: p.chartAxis,
+  chartLevelSafe: p.chartLevelSafe,
+  chartLevelCaution: p.chartLevelCaution,
+  chartLevelDanger: p.chartLevelDanger,
+);
 
 /// [pro] = chủ đề Pro đang áp (đã qua `tsuResolveProTheme`), null = bảng mặc định.
 ThemeData buildTheme(Brightness brightness, {TsuProTheme? pro}) {
-  final base = brightness == Brightness.dark ? SdbPalette.dark : SdbPalette.light;
+  final base = brightness == Brightness.dark
+      ? SdbPalette.dark
+      : SdbPalette.light;
   final p = pro == null ? base : withProTheme(base, pro.of(brightness));
   // UI1: khai ĐỦ cặp *Container (thiếu ⇒ M3 vẽ icon/chip đã chọn bằng onSecondary trắng trên nền nhạt, 1,2:1).
   final scheme = tsuCompleteContainers(
@@ -144,20 +150,26 @@ ThemeData buildTheme(Brightness brightness, {TsuProTheme? pro}) {
     inputDecorationTheme: InputDecorationTheme(
       border: border,
       enabledBorder: border,
-      focusedBorder: border.copyWith(borderSide: BorderSide(color: p.focusRing, width: 2)),
+      focusedBorder: border.copyWith(
+        borderSide: BorderSide(color: p.focusRing, width: 2),
+      ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: p.primary,
         foregroundColor: p.onPrimary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SdbRadius.control)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(SdbRadius.control),
+        ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: p.textPrimary,
         side: BorderSide(color: p.borderControl),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SdbRadius.control)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(SdbRadius.control),
+        ),
       ),
     ),
     // UI1 + DESIGN_SYSTEM mục 1: theme dùng chung của tsumind_ui (TsuNavColors ném lỗi khi biểu tượng/nền < 3:1);

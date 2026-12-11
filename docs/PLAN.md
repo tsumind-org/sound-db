@@ -129,3 +129,237 @@ sẵn sàng sớm ⇒ GitHub Releases. Đây là lần nộp đầu của Sound 
   không tạo tài khoản; quyền truy cập cho người duyệt: không cần đăng nhập).
 - [ ] Từ 26/12/2026: báo trước chủ dự án, mở trình duyệt cho chủ dự án tự đăng nhập, agent điền theo hồ sơ trong repo (GP1 bước 1-7).
 - Tiêu chí: hồ sơ trong repo là nguồn sự thật, khớp bản AAB gửi; không thao tác Play Console trước 26/12/2026.
+
+## Đợt Q13 - Bảo mật, cổng cài đặt, gỡ tài khoản/Pro, chỉ tiếng Việt, logo, một lần phát hành (lập 11/12/2026)
+
+Đầu vào: bộ quy ước v13.87.0 (nhánh `chore/dong-bo-quy-uoc-13-87`, chưa commit), `logs/RA_QUET.md` 21:35 11/12, phiếu MỞ trong
+`logs/handover/`. Số đo xuất phát: `check-standards.sh` không TRƯỢT (LƯU Ý: thiếu `app-integrity.json`, `network-egress.json`, mục
+`## Kế hoạch huy hiệu`); `check-install-update.sh` TRƯỢT (chặn merge từ **23/12/2026**); `check-logo-nen.py` 5 vi phạm + AVIF/WebP cần
+Pillow; `check-nen-tang-dung.py` 0 vi phạm; `.standards/tokens` đổi. Nền tảng: chỉ Windows + Android (ADR-0009); sản phẩm chỉ tiếng
+Việt (ADR-0021); Play Console chỉ từ 26/12/2026.
+
+Thứ tự theo phụ thuộc + rủi ro: bảo mật trước ⇒ cổng có hạn 23/12 ⇒ dọn phiếu ⇒ GỠ mã (tài khoản máy chủ, Pro, tiếng Anh) ⇒ mới
+làm luồng cập nhật, UI, logo, web ⇒ hồ sơ ⇒ MỘT lần phát hành ở cuối (P11). Các Phase app (P5-P8) chỉ chạy `flutter test` tại máy +
+CI PR; không dựng release giữa chừng. Việc 👤 ghi STATE, không chặn Phase khác.
+
+Kết luận kiểm phiếu cũ (đo 11/12): **NB1R làm HD-0027 thành thừa** - app đã gỡ đăng nhập ở S8 (không còn OIDC trong `apps/app`);
+còn đăng nhập chỉ ở web (`dang-nhap.astro`, `bang-dieu-khien.astro`) + Worker (`src/auth/*`, `src/me/*`, `OIDC_ISSUER` trong
+`wrangler.jsonc`). P4 gỡ hẳn ⇒ không còn issuer để đổi ⇒ HD-0027 đóng "không áp dụng - đã gỡ OIDC" (chỉ đổi host bản kê nếu P7
+gọi bản kê, dùng thẳng `tsumind.com`). Tương tự phiếu 01 (client OIDC), QR1/QR3, LG4, PRO1, PRO2 nghiệm thu, E2E1 trở thành thừa.
+HD-0194 (gộp kênh RP/entitlements Pro) đã làm thực tế ở S8 (PR #89, migration 0005, XK-0003) ⇒ chỉ điền Kết quả + đóng.
+HD-0011 (`tsumind_ui` >= v0.13.0) đã thực tế: app ghim v0.17.0 (`024666b`) ⇒ điền + đóng. FM1 (Chivo Mono web) đã có
+`apps/web/src/styles/fonts-mono.css` + `public/fonts/OFL-ChivoMono.txt` ⇒ kiểm mục 4 rồi đóng. HD-0174: cổng 0 vi phạm ⇒ chỉ thêm bước CI
++ đóng (P9). UT1: CI/release đã gỡ macOS/iOS/Linux (PR #96) ⇒ còn khối nền tảng website + PLAN (P9).
+
+## Phase P1 - Bảo mật + commit đồng bộ quy ước v13.87.0 (RQ1, SEC3, GH1, HD-0050 phần còn lại)
+
+Mô hình: **Opus** (bảo mật, quyết định dismiss/ghi THREAT_MODEL). Làm ĐẦU TIÊN, gộp luôn việc đồng bộ đang treo.
+
+- [ ] Sinh lại token theo `.standards/tokens` mới: `node scripts/build-tokens.mjs`; test token/tương phản app + web xanh (bộ sinh có danh
+  sách vai trò cố định ⇒ thêm `primary-from`, `primary-to`, `primary-shadow`, `highlight` - HD-0147 mục 2 ý 1).
+- [ ] tsuguard 2 phát hiện lịch sử `apps/app/test/backup_test.dart`: xác minh là chuỗi giả (`test-...-not-real`). Giả ⇒ đổi sang giá trị rõ
+  là giả + khai ngoại lệ đúng chuẩn tsuguard; **nghi thật ⇒ HARD STOP 12.1 điểm 4(c)**, báo chủ dự án, phiếu `XK`, không xoá lịch sử.
+- [ ] `npm audit` 8 (4 cao có bản vá) ⇒ nâng/`overrides` tới 0 cao; Dependabot alert `css-what` (medium) đóng bằng bản vá.
+- [ ] `cargo audit` 3 ⇒ nâng crate hoặc ghi lý do (không có bản vá) vào `docs/THREAT_MODEL.md` + `audit.toml` có hạn xét lại.
+- [ ] PR Dependabot #81, #82: gom vào PR của máy (`git cherry-pick -x`) hoặc đóng kèm lý do (MAJOR ⇒ PR nâng cấp riêng, ADR-0004/0024);
+  workflow `Dependabot Updates` đỏ trên `main`: đọc log, sửa cấu hình `.github/dependabot.yml`.
+- [ ] Code scanning Scorecard 4 cao quá 7 ngày (Vulnerabilities, Maintained, CodeReview, BranchProtection): Vulnerabilities tự hết
+  sau 2 ý trên; 3 cảnh báo quy trình ⇒ dismiss có lý do + mục `THREAT_MODEL.md` (không nới ruleset).
+- [ ] HD-0050 còn: rà STATE dòng "lệnh gộp bị chặn" (KN-0028) ⇒ sửa/gỡ; điền Kết quả + đóng HD-0050.
+- [ ] Chạy lại `.standards/scripts/gh-ra-quet.sh --sau --cong --ghi-nhat-ky`, `check-standards.sh`; PR `chore(standards): đồng bộ
+  v13.87.0 + vá bảo mật`; gộp qua `duyet-pr.py` (làn C nếu chạm workflow: `--ra-doc-lap` của subagent opus).
+
+Nghiệm thu: dòng mới `logs/RA_QUET.md` có `audit` 0 mức cao, `db=0`, `prbot=0`, `wf=0`, `tsuguard=0` (hoặc ngoại lệ có lý do),
+`cs` chỉ còn cảnh báo đã dismiss có lý do; CI xanh; RQ1 mục 7 điền số trước/sau ⇒ RQ1, SEC3, GH1 (dòng sound-db) ĐÓNG.
+
+## Phase P2 - Cổng cài đặt + cập nhật một chạm: khai báo và bộ cài Windows theo người dùng (HD-0075, DP-0003, INT1; HẠN 22/12/2026)
+
+Mô hình: **Opus** (đường cài/dữ liệu đã phát hành - bẫy DL1 mất dữ liệu). PHẢI gộp trước 23/12/2026.
+
+- [ ] Đọc `APP_INTEGRITY.md` 0.1, 2.1, 2.6, 2.7, 8.1 và `INSTALL_LOCATIONS.md` 1-3, 6-7; chạy
+  `.standards/scripts/check-install-update.sh --root .` ghi từng dòng TRƯỢT vào PR.
+- [ ] Kiểm kê thật (bảng vào DP-0003 Kết quả): Windows hiện phát hành `.zip` (`release.yml` dòng 81, chưa có `.exe`); thư mục dữ liệu hiện tại
+  (`CompanyName` `TsuDEV` ⇒ `%APPDATA%\TsuDEV\...`), Android sandbox.
+- [ ] Bộ cài Windows `.exe` theo người dùng (Inno: `PrivilegesRequired=lowest`, KHÔNG `PrivilegesRequiredOverridesAllowed`, đích
+  `%LOCALAPPDATA%\Programs\TsuMIND\SoundDb`), chỉ x64 (KN5R); bước `release.yml` dựng + ký như gói hiện tại; giữ `.zip` cho scoop tới khi
+  manifest đổi.
+- [ ] Dữ liệu sang `%APPDATA%\TsuMIND\SoundDb`: bước chép lần chạy đầu (mẫu qulythuchi #111, `INSTALL_LOCATIONS.md` 6) + test nâng cấp
+  (CSDL + kho bí mật còn nguyên). Không đổi `CompanyName`/định danh trước khi có bước chép (DL1) ⇒ đóng DL1 khi test đạt.
+- [ ] `app-integrity.json` ở gốc từ mẫu: `channels`, `install_scope` (`per-user` Windows, `sandbox` Android), `silent_update` +
+  `update_gate.silent_test` (trỏ test 6 ca của P7) hoặc `na` có lý do đúng chuẩn, `update_gate.badge` (P7), `version_raise` tạm `na`
+  tới P11 nếu cổng cho phép (HD-0087 hạn 01/01/2027).
+- [ ] `release.yml`: gọi `.standards/scripts/check-install-update.sh` TRƯỚC bước tạo Release.
+- [ ] Nếu cổng đòi tệp test `silent_test` tồn tại và chạy ⇒ làm P7 NGAY sau P2, vẫn trước 23/12 (đẩy P3-P6 lùi).
+
+Nghiệm thu: `check-install-update.sh` thoát 0 trên nhánh và trên `main` trước 23/12; `check-standards.sh` 5e không còn LƯU Ý cổng cài
+đặt; test nâng cấp thư mục dữ liệu xanh. Đóng HD-0075, DP-0003, INT1 (phần khai báo), DL1.
+
+## Phase P3 - Dọn phiếu cũ, nhánh, STATE (DP-0001, CT0 và phiếu thừa)
+
+Mô hình: **Sonnet** (việc giấy tờ). Có thể làm song song với P2 (chỉ chạm `logs/`).
+
+- [ ] `tsu-phieu kiem`; `tsu-phieu don --kiem` rồi `--xoa` (phiếu đủ điều kiện); xoá 11 nhánh xa đã gộp (`git push origin --delete`,
+  chỉ nhánh đã gộp vào `main`).
+- [ ] Điền Kết quả + ĐÓNG (đã làm thực tế hoặc thừa sau ADR-0008/0009/0010/0024/0030): HD-0194 (S8 #89), HD-0011 (v0.17.0), PRO1, PRO2
+  (nghiệm thu bằng tài khoản thừa), E2E1 (đồng bộ đám mây đã bỏ), QR1 + QR3, LG4 (không còn đăng nhập app), 03 glibc Linux + AP2 + AP3
+  (nền tảng dừng, ADR-0009), V1 (khuôn tên tệp đã áp ở release.yml - kiểm), DM1 (còn việc ngoài repo ⇒ chuyển phiếu cho repo giữ), TM7XR,
+  TMP1, CT0, HD3 + KN9R (thay bằng ADR-0024), LG1/LG2 (chuyển phần còn lại sang P8), bàn giao 05/06/07/08/09/11 (mục còn dở chép vào STATE
+  rồi đóng), UI2, SEC2 (kiểm trang security), 04 logo riêng (đã có logo riêng LG1).
+- [ ] KN5R: kiểm 5j đạt, thêm `docs/vi/PHAT-TRIEN.md` theo mẫu, mục 5 "không áp dụng" ⇒ đóng. TK1-ADR3: xếp tầng token trong `AGENTS.md`
+  B.1 (deploy đã qua CI `deploy.yml` - tầng 0), sổ hạn ⇒ đóng hoặc ghi 👤 thiếu token.
+- [ ] Gọn `logs/STATE.md` hàng đợi: bỏ dòng đã thừa (Pro tài khoản, QR3, đăng nhập tsudev, macOS `InfoPlist`, linux-packages, homebrew),
+  dòng 👤 khoá công khai `.tsulic` ⇒ thay bằng "thừa sau HD-0095" khi P5 xong; `AGENTS.md` B.4 bỏ dòng macOS/`.tsulic` khi tương ứng.
+
+Nghiệm thu: `gh-ra-quet.sh` báo `phieu_cu` <= số phiếu còn việc thật (dự kiến <= 15), `nhanh_gop=0`; `tsu-phieu kiem` đạt; mọi phiếu đóng
+có Kết quả.
+
+## Phase P4 - Gỡ tài khoản/đăng nhập web + máy chủ, khai đường mạng (NB1R; HD-0027 và phiếu 01 thành thừa)
+
+Mô hình: **Opus** (xác thực, migration D1 production, dữ liệu cá nhân).
+
+- [ ] Kiểm kê đường mạng (bảng vào NB1R Kết quả): app (`url_launcher`, tsulink LAN E4, `in_app_purchase_android` E3 - gỡ ở P5), web,
+  Worker. `allowBackup`, quyền mạng Android.
+- [ ] Web: gỡ `dang-nhap.astro`, `bang-dieu-khien.astro` (+ bản `/en/`), `src/scripts/dang-nhap.ts`, chữ "Tài khoản" ở header; trang
+  quyền riêng tư ghi "không thu thập, không gửi dữ liệu; mạng chỉ để kiểm phiên bản/tải cập nhật"; 301 hai đường cũ về trang chủ.
+- [ ] Worker: gỡ `src/auth/*`, `src/me/*`, `OIDC_ISSUER`, secret phiên; giữ phục vụ tĩnh, `/do/` CSP, `/api/v1/health`. Migration mới
+  `0006_*` DROP bảng người dùng/thiết bị/nhật ký (0001-0005 bất biến) - 👤 xác nhận xoá (D1 chỉ có tài khoản thử của chủ dự án; ghi nhật ký
+  xoá theo ADR-0008 mục 3, Luật 91/2025/QH15).
+- [ ] `network-egress.json` từ mẫu (E1 bản kê `tsumind.com`, E2 GitHub Releases, E3 Play, E4 LAN tsulink, `neutral_hosts`/`scan_exclude` có
+  lý do); `.standards/scripts/check-network-egress.sh` đạt; thêm vào CI.
+- [ ] Phiếu `XD`/`HD` tới `tsumind-org/tsumind`: gỡ client OIDC `sounddb` (hai redirect) khỏi `OAuthClient`; `AGENTS.md` B.1/B.5 bỏ mục
+  đăng nhập. HD-0027 + phiếu 01 ⇒ Kết quả "không áp dụng - đã gỡ OIDC" + ĐÓNG.
+- [ ] Test máy chủ (vitest-pool-workers): `/auth/*`, `/api/v1/me*` 404; `npm test && npm run build`, `astro check`.
+
+Nghiệm thu: `git grep -iE "oidc|OIDC_ISSUER|/auth/|dang-nhap"` (trừ `.standards/`, migrations cũ, CHANGELOG, ADR) rỗng;
+`check-network-egress.sh` + `check-standards.sh` 5f ĐẠT; deploy (👤 hoặc `duyet-moi-truong.py`) + đo `/api/v1/health` 200. NB1R ĐÓNG
+(phần chế độ máy bay + đo proxy chạy lại ở P11).
+
+## Phase P5 - App + web: gỡ TsuMIND Pro, nút Ủng hộ, modal trước khi ra ngoài app (HD-0095)
+
+Mô hình: **Sonnet** (kế hoạch rõ trong phiếu); lên Opus nếu danh sách trắng URL/scheme có ca mơ hồ.
+
+- [ ] Gỡ `apps/app/lib/pro/*` (`.tsulic`, `license_keys.dart`, `store_pro.dart`, `pro_page.dart`), `in_app_purchase_android` +
+  quyền `com.android.vending.BILLING`, chủ đề/huy hiệu Pro, nhắc gia hạn, chuỗi Pro trong `app_vi.arb`; lần chạy đầu xoá khoá `tsu.pro_*`
+  (mở rộng `legacy_cleanup.dart`). Biến thể dựng `SOUNDDB_STORE=play` không có nút Ủng hộ (bỏ khi dựng).
+- [ ] Nút Ủng hộ chỉ ở Cài đặt + Giới thiệu, modal nguyên văn `.standards/docs/templates/UNG_HO_VA_MO_NGOAI_APP.md` mục 2 ⇒
+  `tsumind.com/ung-ho?app=sounddb`.
+- [ ] Mọi lời gọi `url_launcher` qua MỘT hàm mở-ngoài có modal (focus "Huỷ", Esc/quay lại = Huỷ) + danh sách trắng ghim trong mã; test đủ
+  bảng ca mục 3 điểm 9 (scheme cửa hàng, URL tuần tự hoá lại). Dùng `tsumind_ui` nếu đã có bản có modal, chưa có thì tự viết.
+- [ ] Web: bỏ khối/liên kết Pro, `tsumind.com/pro`; `THREAT_MODEL.md` bỏ giả mạo `.tsulic`, thêm "URL ngoài danh sách trắng"; AGENTS.md B.4/B.5
+  bỏ dòng Pro; ADR repo mới ghi thay ADR-0009/0010 phần Pro (theo ADR-0030 bộ quy ước).
+- [ ] `flutter analyze --fatal-infos`, `flutter test`; `npm test && npm run build`.
+
+Nghiệm thu: `git grep -iE "tsulic|pro_until|TsuBadge|ProPurchase|billing|tsumind\.com/pro"` (trừ `.standards/`, CHANGELOG, ADR cũ) rỗng; test
+modal + danh sách trắng xanh trong CI. HD-0095 ĐÓNG ở P11 (sau phát hành); việc 👤 khoá công khai `.tsulic` (HD-0013) bỏ khỏi STATE.
+
+## Phase P6 - Chỉ tiếng Việt: app + web (HD-0018)
+
+Mô hình: **Sonnet**. PR riêng `refactor(i18n): chỉ giữ tiếng Việt (ADR-0021)`.
+
+- [ ] App: xoá `app_en.arb` + `app_localizations_en.dart`, `flutter gen-l10n`; `supportedLocales` chỉ `vi`; bỏ mục chọn Ngôn ngữ; lựa chọn đã
+  lưu `en` ⇒ vi; test khởi động: hệ thống `en` ⇒ giao diện tiếng Việt; `core/format.dart` cố định `vi`.
+- [ ] Web: xoá `src/i18n/en.ts`, `src/pages/en/`, `public/lang.js`, `hreflang`, bộ chuyển ngôn ngữ; `lang="vi"`; Worker 301 `/en/*` ⇒
+  đường tương ứng (bỏ bản `/en/do/` khỏi `run_worker_first` + route `/en/do/*`); sitemap chỉ vi.
+- [ ] README, ghi chú phát hành, manifest winget/scoop (`packaging/package.json`): chỉ tiếng Việt. AGENTS.md B.5 mục i18n + B.4 dòng
+  `NSMicrophoneUsageDescription` (iOS dừng) cập nhật.
+
+Nghiệm thu: không còn tệp chuỗi EN do repo viết (`git ls-files | grep -iE "(_en\.|/en/|en\.ts)"` rỗng ngoài `.standards/`); analyze/test/
+build/`astro check` xanh. HD-0018 ĐÓNG ở P11.
+
+## Phase P7 - Luồng cập nhật một chạm + huy hiệu bản cũ trong app (HD-0075 phần app, HD9R, INT1 phần cổng phiên bản)
+
+Mô hình: **Opus** (kiểm chữ ký bản kê, tải + cài gói). Nếu P2 phát hiện cổng đòi test này ⇒ làm ngay sau P2, trước 23/12.
+
+- [ ] Đọc bản kê đã ký `tsumind.com/.well-known/tsudev/versions.json` (E1, kiểm chữ ký JWKS ghim; host mới, không `tsudev.com`); so
+  `min`/`latest`, `paused`; modal "Cập nhật ngay" (qua hàm mở-ngoài của P5 chỉ khi phải ra cửa hàng).
+- [ ] Windows: tải `.exe` đúng x64, kiểm SHA-256/chữ ký, chạy cài im lặng theo người dùng, khởi động lại. Android (bản GitHub): tải APK đúng
+  ABI, kiểm, giao `PackageInstaller` (hệ thống vẫn hỏi - ghi giới hạn vào `app-integrity.json`); bản Play ⇒ API cập nhật của cửa hàng.
+- [ ] Test 6 ca cập nhật một chạm (`APP_INTEGRITY.md` 2.7) + huy hiệu: `k`=0 không, 1 vàng, >=2 đỏ, thiếu `recent` ⇒ vàng; ghép icon
+  `ghep-huy-hieu.mjs --hc`, hiện ở khay/overlay Windows + trong app.
+- [ ] `app-integrity.json`: `update_gate.silent_test`, `update_gate.badge`; `revokedIds` thừa (Pro đã gỡ) ⇒ bỏ dòng AGENTS.md B.4.
+
+Nghiệm thu: test 6 ca + huy hiệu xanh; `check-install-update.sh` + `check-standards.sh` 5e ĐẠT không LƯU Ý; HD9R, INT1 ĐÓNG.
+
+## Phase P8 - Logo, icon, giao diện kính nhẹ (HD-0116, HD-0153, HD-0147, LG2 phần còn lại)
+
+Mô hình: **Sonnet**; bố cục/giao diện mới ⇒ hỏi chủ dự án trước khi chốt (mục 6.5).
+
+- [ ] Sửa 5 vi phạm `check-logo-nen.py`: logo nguồn SVG/PNG trong suốt >= 512 px, không chữ, không ô nền; đối chiếu SHA-256 `/eco/sounddb*.svg`
+  (B.4 dòng logo) rồi chạy lại `apps/web/scripts/brand-assets.mjs`; icon OS/maskable/adaptive giữ nền đặc, thu vừa vùng an toàn (40%,
+  66/108dp); đủ mật độ `.ico` 16-256, favicon 16/32/96, apple-touch 180, PWA 192/512.
+- [ ] CSS: bỏ `border-radius`/`clip-path`/`mask`/`object-fit: cover` trên logo trong suốt (web + `apps/app/lib/widgets/common.dart`).
+- [ ] CI: bước `pip install Pillow==<ghim>` + `python3 -I .standards/scripts/check-logo-nen.py assets/brand apps/web/public --css apps/web/src`.
+- [ ] App theo `DESIGN_SYSTEM.md` 5.1: nút chính gradient, kính mờ chỉ thanh đầu/menu/hộp thoại, tương phản cao ⇒ nền đặc (dùng `tsumind_ui`
+  bản mới nếu có - HD-0138); test tương phản + ảnh vàng cập nhật.
+- [ ] Ảnh chụp thật: đầu trang web 390/1280 px Sáng/Tối, favicon tab, icon app Windows + Android (lưu `logs/qa/<ngày>/`).
+- [ ] Phiếu `WEB` tới `tsumind-org/tsumind` kèm đường logo trong suốt.
+
+Nghiệm thu: `check-logo-nen.py --css` 0 vi phạm trong CI; ảnh chụp thật trọn hình; test app xanh. HD-0116, HD-0153, HD-0147, LG2 ĐÓNG.
+
+## Phase P9 - Website: tên miền TsuMIND, khối nền tảng, khai báo kiến trúc (HD-0007, TMD1, XD-0002, UT1, NN1, HD-0174, FM1, HD4R web)
+
+Mô hình: **Sonnet**.
+
+- [ ] Kiểm `curl -sI https://sound.tsumind.com` (chế độ 6b); chưa gắn ⇒ thêm custom domain vào `wrangler.jsonc` rồi deploy; canonical,
+  `og:url`, `sitemap.xml`, `robots.txt` (`Sitemap:` tuyệt đối), link README/app/`packaging` sang `sound.tsumind.com`; tên cũ giữ 301.
+- [ ] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt (ngoại lệ `allowlist-legacy.txt`), bật trong CI;
+  `apps/app/test/tsudev_mark_test.dart`, `DauTsuDev.astro` đổi tên.
+- [ ] Trang tải về: chỉ Windows (`.exe` + `winget install --id <id> -e` / `scoop install tsumind/sound-db`, nút sao chép) + Android; danh
+  sách nền tảng là MỘT mảng; CI `check-nen-tang-dung.py apps/web/src apps/app/lib/l10n/app_vi.arb README.md`.
+- [ ] `docs/ARCHITECTURE.md`: "Nền tảng theo giai đoạn" + "Website sản phẩm" (hero, thứ tự khối); `AGENTS.md` B.1 hai dòng (NN1);
+  đối chiếu 6 quy tắc `LANGUAGE_SELECTION.md` 5.2 ⇒ khoảng trống ghi Phase mới.
+- [ ] FM1 mục 4 (số 0 trơn, chữ có dấu trong khối mã) kiểm.
+- [ ] Phiếu `WEB` cho website chính (URL mới, danh sách nền tảng); nhắn phiên `homebrew-tap` (XD-0002 - dù macOS dừng, homepage cask cũ).
+
+Nghiệm thu: `sound.tsumind.com` 200 + header bảo mật; `check-naming.sh` strict + `check-nen-tang-dung.py` đạt trong CI. HD-0007, TMD1,
+XD-0002, UT1, NN1, HD-0174, FM1 ĐÓNG.
+
+## Phase P10 - Hồ sơ: huy hiệu, cửa hàng, liên tục khoá ký (HH1, HD4R, DP-0010, DP-0005)
+
+Mô hình: **Sonnet** (tài liệu). Xong TRƯỚC 26/12/2026 (DP-0010).
+
+- [ ] `docs/certification/openssf-best-practices.md` (BP 16974: `repo_url`/`homepage_url` tên mới, chạy thử `bp-wsl.cjs fill` trước),
+  `microsoft-store.md`, `google-play.md` (C8).
+- [ ] `docs/store/google-play.md` khớp bản P11: không tài khoản, không mua hàng trong app (Pro đã gỡ), micro xử lý tại máy, An toàn dữ
+  liệu "không thu thập", URL `/privacy`, không cần URL xoá tài khoản, người duyệt không cần đăng nhập.
+- [ ] DP-0005: kiểm kê khoá ký tự quản (APK đã đổi khoá XK-0007, `.exe` chưa ký) ⇒ `docs/key-continuity/` hoặc "không áp dụng" + lý do.
+
+Nghiệm thu: `check-standards.sh` 5i ĐẠT; HH1, HD4R ĐÓNG; DP-0010 còn mở chỉ cho Phase ⏰ Play Console.
+
+## Phase P11 - Phát hành duy nhất + nghiệm thu máy thật + đóng phiếu (HD-0087, S7 Tsu Link, NB1R/HD-0095/HD-0018 đóng)
+
+Mô hình: **Sonnet**; rà soát trước phát hành ⇒ subagent **Opus**.
+
+- [ ] HD-0087: `app-integrity.json` `version_raise`, chép `kenh-phat-hanh.yml`, job `nang-latest` sau job xuất bản trong `release.yml`;
+  `nang-ban-ke.py --dry-run`; ruleset thẻ `v*`; phiếu `XD` về bộ quy ước để đặt Environment `versions` (👤/điều phối), `--kiem` ĐẠT.
+- [ ] CHANGELOG + thẻ `v26.12.DDNN` (versionCode arm64 = số dựng + 2000, > 26.12.1101); 👤/agent duyệt Environment `release`.
+- [ ] Máy thật Android: chế độ máy bay đủ tính năng trừ kiểm cập nhật; đo byte theo UID = 0 ngoài E1-E5 (NB1R); cài đè bản cũ ⇒ dữ liệu còn.
+- [ ] Windows: cài `.exe` theo người dùng, dữ liệu chép từ thư mục cũ (P2), cập nhật một chạm từ bản trước; S7 hai máy Tsu Link (ghép QR,
+  hai chiều, xung đột, tường lửa).
+- [ ] `versions.json` công khai thấy `latest` = bản vừa phát hành; điền Kết quả + ĐÓNG HD-0095, HD-0018, HD-0087, NB1R; S7 `[x]`.
+
+Nghiệm thu: Release có `.exe` + APK + SHA256SUMS ký; `check-install-update.sh` thoát 0 trong `release.yml`; mọi phiếu trong đợt Q13 ĐÓNG
+hoặc ghi lý do còn mở; STATE + AKB cập nhật.
+
+## Kế hoạch huy hiệu
+
+| Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
+| --- | --- | --- | --- | --- | --- |
+| C1 | OpenSSF Best Practices | passing (id 16974) ⇒ silver; sửa `homepage_url` sang `sound.tsumind.com` | `docs/certification/openssf-best-practices.md` | 31/01/2027 | agent (👤 đăng nhập) |
+| C2 | OpenSSF Scorecard | `scorecard.yml` có; 4 cảnh báo cao xử lý ở P1 | `docs/THREAT_MODEL.md` | 18/12/2026 | agent |
+| C3 | Chữ ký + chứng thực bản phát hành | APK ký; thêm attestation/SBOM ở P11 | `.github/workflows/release.yml` | P11 | agent |
+| C4 | Microsoft Store | chưa (chỉ đường miễn phí) | `docs/certification/microsoft-store.md` | sau P11 | 👤 + agent |
+| C5 | winget / Scoop | Scoop có; winget chờ (bộ phân loại từng chặn) | `packaging/package.json` | sau P11 | agent (👤 nếu bị chặn) |
+| C6 | Ký mã Windows (SignPath) | chưa: đo 0/6 điều kiện (25/11) | - | xét lại 03/2027 | 👤 |
+| C7 | WDSI báo nhầm | khi có tệp bị gắn cờ | `docs/store/antivirus.md` | theo sự cố | agent + 👤 |
+| C8 | Google Play Console | chưa: lần nộp đầu từ 26/12/2026 | `docs/store/google-play.md` | 26/12/2026 | 👤 + agent |
+| C9 | Search Console + Bing (Domain `tsumind.com`) | website đạt mục 2.2 sau P9 | `apps/web/public/robots.txt` | P9 | phiên điều phối + agent |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+
+## Việc 👤 của đợt Q13 (không chặn Phase khác)
+
+- P4: xác nhận xoá dữ liệu tài khoản trên D1 production (migration 0006) + duyệt deploy.
+- P8/P9: duyệt giao diện kính nhẹ + trang tải về mới trước khi gộp (mục 6.5 - giao diện).
+- P10: đăng nhập bestpractices.dev; P11: cầm máy Android + Windows cùng Wi-Fi cho Tsu Link, TalkBack nghe thật.
+- P11: phiên điều phối đặt Environment `versions` (`dat-versions-env.sh`); Play Console chỉ từ 26/12/2026 (Phase ⏰).

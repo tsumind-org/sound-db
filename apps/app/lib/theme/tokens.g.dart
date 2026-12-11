@@ -26,6 +26,10 @@ class SdbPalette {
     required this.glow,
     required this.iconInfo,
     required this.iconNav,
+    required this.primaryFrom,
+    required this.primaryTo,
+    required this.primaryShadow,
+    required this.highlight,
     required this.success,
     required this.warning,
     required this.danger,
@@ -62,6 +66,10 @@ class SdbPalette {
   final Color glow;
   final Color iconInfo;
   final Color iconNav;
+  final Color primaryFrom;
+  final Color primaryTo;
+  final Color primaryShadow;
+  final Color highlight;
   final Color success;
   final Color warning;
   final Color danger;
@@ -98,6 +106,10 @@ class SdbPalette {
     glow: Color(0x1A4B7403),
     iconInfo: Color(0xFF4B7403),
     iconNav: Color(0xFF3E6102),
+    primaryFrom: Color(0xFF4B7403),
+    primaryTo: Color(0xFF324F01),
+    primaryShadow: Color(0x424B7403),
+    highlight: Color(0xFF365501),
     success: Color(0xFF15803D),
     warning: Color(0xFFB45309),
     danger: Color(0xFFDC2626),
@@ -135,6 +147,10 @@ class SdbPalette {
     glow: Color(0x247DB530),
     iconInfo: Color(0xFF7DB530),
     iconNav: Color(0xFF92C35B),
+    primaryFrom: Color(0xFF95C65E),
+    primaryTo: Color(0xFF7DB530),
+    primaryShadow: Color(0x427DB530),
+    highlight: Color(0xFFAFD985),
     success: Color(0xFF4ADE80),
     warning: Color(0xFFFBBF24),
     danger: Color(0xFFF87171),

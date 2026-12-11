@@ -1,0 +1,6 @@
+# Ngoại lệ tsuguard (SECURITY_BASELINE 4.5.1 điểm 5). Mỗi mục có lý do; không dùng fingerprint (HMAC theo khoá máy).
+
+[[allow]]
+rule = "tsuguard-generic-password"
+path = '''^apps/app/test/backup_test\.dart$'''
+reason = "Dương tính giả (P1, 11/12/2026): cụm mật khẩu của bản sao lưu .tsubak THỬ trong test đơn vị, dùng với FakeArchive trong bộ nhớ; không phải bí mật thật (app không tài khoản, không gọi máy chủ). Commit 441d09d dòng 92 và 118."

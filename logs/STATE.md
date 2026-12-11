@@ -13,8 +13,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **ĐỢT Q13 (11/12) - LÀM TRƯỚC MỌI MỤC KHÁC**: `docs/PLAN.md` Phase P1 → P11, một Phase mỗi ngữ cảnh. **P1 XONG 11/12** (PR #104 gộp `60cbcfc`: audit 0, tsuguard 0 có ngoại lệ, 3 cảnh báo Scorecard dismiss, Dependabot #81/#82 gom). **Kế tiếp: P2** (Opus). HẠN: cổng cài đặt (P2) gộp trước
-  23/12. Số đo quét sâu: `logs/RA_QUET.md` dòng 11/12. tsuguard `backup_test.dart:92,118`: đã xem (che chuỗi) là lời gọi
+- [ ] **ĐỢT Q13 (11/12) - LÀM TRƯỚC MỌI MỤC KHÁC**: `docs/PLAN.md` Phase P1 → P11, một Phase mỗi ngữ cảnh. **P2 XONG 11/12** (nhánh `feat/p2-di-tru-du-lieu-windows`: chép dữ liệu `TsuDEV`⇒`TsuMIND` + test 7 ca, `Runner.rc`, bộ cài Inno, `app-integrity.json` `silent_update` tạm `na`, cổng trong `release.yml`; DL1 đóng; HD-0075/INT1 còn chờ P7; việc 👤 P11: cài đè bản cũ trên Windows thật). **P1 XONG 11/12** (PR #104 gộp `60cbcfc`: audit 0, tsuguard 0 có ngoại lệ, 3 cảnh báo Scorecard dismiss, Dependabot #81/#82 gom). **Kế tiếp: P3** (P7 làm trước 23/12 nếu có thể). Số đo quét sâu: `logs/RA_QUET.md` dòng 11/12. tsuguard `backup_test.dart:92,118`: đã xem (che chuỗi) là lời gọi
   `saveSession(session(...))` của dữ liệu test - P1 xác nhận lại rồi khai ngoại lệ.
 
 - [x] **XD-0054 / HD-0007 / HD-0174 ĐÃ ĐÓNG 11/12** (PR #106, #108): host chuẩn `sound.tsumind.com`; TsuMIND thay TsuDEV; `allowlist-legacy.txt` + CI

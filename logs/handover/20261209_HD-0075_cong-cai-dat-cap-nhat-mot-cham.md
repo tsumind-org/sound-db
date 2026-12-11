@@ -43,6 +43,6 @@ và tự cài đúng bản cho hệ điều hành/kiến trúc; cài/lưu/cập 
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
+- **Đã làm** (một phần, Phase P2 11/12/2026): app-integrity.json, bộ cài theo người dùng, cổng trong release.yml, cổng thoát 0. CÒN: Phase P7 (silent_update thật + test + huy hiệu) nên phiếu CHƯA đóng.
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:

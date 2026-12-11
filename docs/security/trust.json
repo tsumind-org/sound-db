@@ -22,25 +22,25 @@
     {
       "id": "E4",
       "status": "RFC 9116",
-      "url": "https://sound.tsudev.com/.well-known/security.txt",
+      "url": "https://sound.tsumind.com/.well-known/security.txt",
       "measured": "2026-11-25"
     },
     {
       "id": "E5",
       "status": "A+ (4/4 endpoints)",
-      "url": "https://www.ssllabs.com/ssltest/analyze.html?d=sound.tsudev.com&hideResults=on",
+      "url": "https://www.ssllabs.com/ssltest/analyze.html?d=sound.tsumind.com&hideResults=on",
       "measured": "2026-11-25"
     },
     {
       "id": "E6",
       "status": "A+ (140, 12/12)",
-      "url": "https://developer.mozilla.org/en-US/observatory/analyze?host=sound.tsudev.com",
+      "url": "https://developer.mozilla.org/en-US/observatory/analyze?host=sound.tsumind.com",
       "measured": "2026-11-25"
     },
     {
       "id": "E7",
-      "status": "header max-age=63072000; includeSubDomains; preload - tsudev.com: pending (submitted 2026-11-25)",
-      "url": "https://hstspreload.org/?domain=tsudev.com",
+      "status": "header max-age=63072000; includeSubDomains; preload - tsumind.com: pending (submitted 2026-11-25)",
+      "url": "https://hstspreload.org/?domain=tsumind.com",
       "measured": "2026-11-25"
     },
     {

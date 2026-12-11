@@ -14,7 +14,7 @@ import 'device_sync_page.dart';
 import 'calibration.dart';
 
 /// Website sản phẩm (Giới thiệu).
-const siteUrl = String.fromEnvironment('SOUNDDB_SITE', defaultValue: 'https://sound.tsudev.com');
+const siteUrl = String.fromEnvironment('SOUNDDB_SITE', defaultValue: 'https://sound.tsumind.com');
 
 const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.12.0101');
 
@@ -158,9 +158,9 @@ class SettingsPage extends StatelessWidget {
                 onTap: () => launchUrl(Uri.parse(siteUrl), mode: LaunchMode.externalApplication),
               ),
               ListTile(
-                leading: const TsuDevMark(size: 24),
-                title: const Text('tsudev.com'),
-                onTap: () => launchUrl(Uri.parse('https://tsudev.com'), mode: LaunchMode.externalApplication),
+                leading: const TsuMindMark(size: 24),
+                title: const Text('tsumind.com'),
+                onTap: () => launchUrl(Uri.parse('https://tsumind.com'), mode: LaunchMode.externalApplication),
               ),
               const SizedBox(height: SdbSpacing.s8),
             ],

@@ -18,7 +18,7 @@ export const acceptedIssuers = (env: Env): string[] => [env.PUBLIC_ORIGIN, ...al
 
 /**
  * `/auth/*` gọi ở host phụ ⇒ chuyển nguyên đường + query về host chuẩn: cookie gắn yêu cầu đăng nhập và cookie phiên
- * web phải nằm cùng host với `redirect_uri` đã đăng ký ở tsudev.com. 307 giữ nguyên phương thức.
+ * web phải nằm cùng host với `redirect_uri` đã đăng ký ở tsumind.com. 307 giữ nguyên phương thức.
  */
 export const authOnCanonicalHost: MiddlewareHandler<AppEnv> = async (c, next) => {
   const url = new URL(c.req.url);

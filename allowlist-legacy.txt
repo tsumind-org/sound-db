@@ -1,5 +1,37 @@
 ^logs/
 ^CHANGELOG.md:
-^docs/adr/000[1-9]-
-^docs/adr/0010-
-^docs/adr/0011-
+^docs/adr/00[01][0-9]-
+# Tên cũ còn bắt buộc (HD-0007, TMNC-EXCEPTION theo tệp). Mỗi nhóm có lý do; gỡ khi hết ràng buộc.
+# DL1: định danh nền tảng đã phát hành - đổi ⇒ máy cài sẵn mất dữ liệu/kho bí mật (cần bước chép dữ liệu lần chạy đầu).
+^apps/app/android/
+^apps/app/ios/
+^apps/app/macos/
+^apps/app/linux/
+^apps/app/windows/
+^apps/app/lib/services/
+^apps/app/test/mic_permission_settings_test\.dart:
+^apps/app/integration_test/
+^scripts/android/
+^packaging/package\.json:
+# Khoá lưu cục bộ đã có trên máy người dùng (localStorage/SharedPreferences)
+^apps/web/public/theme\.js:
+^apps/app/lib/features/history/history_page\.dart:
+# Máy chủ: IdP OIDC tsudev.com + host cũ cho app đã cài; gỡ ở Phase P4 (NB1R)
+^services/sync-api/
+^apps/web/src/scripts/dang-nhap\.ts:
+# Mã Play Billing đã khai; gỡ ở Phase P5 (HD-0095)
+^apps/app/lib/pro/store_pro\.dart:
+^apps/app/pubspec\.yaml:
+# Bản sao từ bộ quy ước, công cụ mượn repo cũ, nhãn font, tên tổ chức GitHub cũ trong hướng dẫn ký
+^\.gitignore:
+^scripts/check-standards\.sh:
+^scripts/sync-standards\.sh:
+^scripts/web/
+^apps/web/src/styles/fonts
+^apps/web/public/_headers:
+^apps/web/src/i18n/.*:.*tsudev-org
+^AGENTS\.md:
+^docs/PLAN\.md:
+^docs/DEPLOYMENT\.md:
+^docs/THREAT_MODEL\.md:
+^apps/web/src/views/TaiVe\.astro:

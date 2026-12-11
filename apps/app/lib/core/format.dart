@@ -1,4 +1,4 @@
-/// Định dạng hiển thị theo ngôn ngữ đang hiển thị (PRODUCT_POLICY mục 1.3). Tiếng Việt theo quy ước tsudev: số
+/// Định dạng hiển thị theo ngôn ngữ đang hiển thị (PRODUCT_POLICY mục 1.3). Tiếng Việt theo quy ước tsumind: số
 /// thập phân dấu phẩy, ngày `DD/MM/YYYY`, ngày giờ `HH:mm DD/MM/YYYY`. Tiếng Anh: dấu chấm thập phân, ngày ISO
 /// `YYYY-MM-DD` (không mơ hồ ngày/tháng), ngày giờ `YYYY-MM-DD HH:mm`. Mọi màn hình đi qua đây.
 library;

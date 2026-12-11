@@ -241,7 +241,7 @@ async function main() {
   const W = 1200;
   const H = 630;
   const L = 300;
-  // Hoạ tiết chữ ký (tsudev-standards v5.0.0 DESIGN_SYSTEM 1.2.4) - cùng hình với hero website.
+  // Hoạ tiết chữ ký (tsumind-standards v5.0.0 DESIGN_SYSTEM 1.2.4) - cùng hình với hero website.
   const motif = CFG.ogMotif === 'song-am'
     ? `<g fill="none" stroke="${CFG.ogMotifColor}" stroke-width="2" opacity="0.14">${songAm(W, 420)
         .map((l) => `<path d="${l.d}" opacity="${l.opacity}" transform="translate(0 ${H - 420 - 30})"/>`)
@@ -285,8 +285,8 @@ async function main() {
   emit(flutter('windows/runner/resources/app_icon.ico'), await ico(rounded));
   // Icon trong bundle (data/flutter_assets/assets/brand/icon-512.png): tệp .desktop của gói Linux dùng.
   emit(flutter('assets/brand/icon-512.png'), await at(512));
-  // Dấu hiệu TsuDEV đặt trước liên kết tới tsudev.com trong app (BRAND_ASSETS 4.1.0) - cùng nguồn với chân trang web.
-  emit(flutter('assets/brand/tsudev-mark.png'), await png(96, fs.readFileSync(path.join(WEB, 'public/brand/logo-tsudev-256.png'))));
+  // Dấu hiệu TsuMIND đặt trước liên kết tới tsumind.com trong app (BRAND_ASSETS 4.1.0) - cùng nguồn với chân trang web.
+  emit(flutter('assets/brand/tsumind-mark.png'), await png(96, fs.readFileSync(path.join(WEB, 'public/brand/logo-tsumind-256.png'))));
 
   // --- Ghi hoặc kiểm.
   const bad = [];

@@ -20,7 +20,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Giao diện và token | `.standards/docs/DESIGN_SYSTEM.md` |
 | Bảng bản ghi, bộ chọn số bản ghi | `.standards/docs/DATA_TABLE.md` |
 | Logo, favicon, icon ứng dụng | `.standards/docs/BRAND_ASSETS.md` |
-| tsudev.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
+| tsumind.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
 | Cấu trúc thư mục | `.standards/docs/PROJECT_STRUCTURE.md` |
 | Chọn ngôn ngữ, framework | `.standards/docs/LANGUAGE_SELECTION.md` |
 | Hạ tầng 0 đồng | `.standards/docs/FREE_TIER_STACK.md` |
@@ -30,7 +30,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Khả năng truy cập | `.standards/docs/ACCESSIBILITY.md` |
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
-xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
+xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ## Phần B - Riêng của repo này
 
@@ -39,10 +39,10 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Loại**: app di động + phần mềm desktop + website + dịch vụ (monorepo, hình trạng B của `PROJECT_STRUCTURE.md`)
 - **Stack**: Rust (lõi DSP + WASM), Dart/Flutter (app), Astro + TypeScript (web), Cloudflare Workers + D1 + Hono
   (máy chủ). Chi tiết và lý do: `docs/ARCHITECTURE.md`.
-- **Hạng xác thực**: app KHÔNG tài khoản (ADR-0010, Phase S8); web còn đăng nhập tsudev.com (OIDC) cho Bảng điều khiển tới phiếu NB1R.
+- **Hạng xác thực**: app KHÔNG tài khoản (ADR-0010, Phase S8); web còn đăng nhập tsumind.com (OIDC) cho Bảng điều khiển tới phiếu NB1R.
 - **Mức phân loại dữ liệu cao nhất**: D2 (tài khoản trên máy chủ; dữ liệu đo cá nhân CHỈ trên thiết bị - ADR-0009).
   Không có âm thanh, không vị trí.
-- **Người liên hệ khi có sự cố**: chủ dự án tsudev (GitHub `tsudev-tsudev`).
+- **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (GitHub `tsumind-tsudev`).
 
 ### B.2. Chạy trong 5 phút
 
@@ -68,7 +68,7 @@ npx npm@11 install && npm test && npm run build
 
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
-| Logo vector (24/11/2026, phiếu LG2) lấy từ nhánh `feat/logo-vector-xoa-nen` của tsudev (commit 2ad4016, chưa merge lúc chép) - SHA-256 ghi ở `brand.json` | tsudev.com chưa phục vụ `/eco/sounddb*.svg` (404 lúc chép); nội dung sinh từ CHÍNH `source/logo-sound-db.png` | Khi tsudev merge + deploy: so SHA-256 ba tệp `/eco/sounddb*.svg` với `assets/brand/source/mark*.svg`, lệch ⇒ chép lại + chạy dây chuyền |
+| Logo vector (24/11/2026, phiếu LG2) lấy từ nhánh `feat/logo-vector-xoa-nen` của tsumind (commit 2ad4016, chưa merge lúc chép) - SHA-256 ghi ở `brand.json` | tsumind.com chưa phục vụ `/eco/sounddb*.svg` (404 lúc chép); nội dung sinh từ CHÍNH `source/logo-sound-db.png` | Khi tsudev merge + deploy: so SHA-256 ba tệp `/eco/sounddb*.svg` với `assets/brand/source/mark*.svg`, lệch ⇒ chép lại + chạy dây chuyền |
 | Lời xin quyền micro iOS/macOS (`NSMicrophoneUsageDescription`) chỉ tiếng Việt; app/web đã vi + en (20/11/2026) | Bản dịch `InfoPlist.strings` cần thêm nhóm biến thể vào dự án Xcode, không làm được trên máy dev Linux | Thêm `en.lproj/InfoPlist.strings` khi có phiên trên macOS (cùng đợt nộp App Store) |
 | Tìm/lọc Lịch sử (24/11/2026, app + web) xếp theo thời gian, không theo điểm liên quan (`SEARCH_AND_FILTER.md` mục 5); không facet, không tìm gần đúng; API giữ `items/total` + thêm `meta.query_normalized` | Lịch sử là dữ liệu đo của chính người dùng, vài nghìn dòng; người dùng nhớ phiên theo thời điểm. Khớp = mọi từ (đã bỏ dấu) nằm trong `search_norm` (tính lúc ghi) | Xét lại khi có yêu cầu thật hoặc số phiên một người > 10.000 |
 | `.tsulic` (04/12/2026, ADR-0010): `revokedIds` rỗng - app chưa đọc bản kê phiên bản đã ký nên `revoked_lic` chưa có hiệu lực; `license_keys.dart` RỖNG tới khi chủ dự án cấp khoá công khai `tsu-lic-<năm>` | App cập nhật qua cửa hàng/winget/scoop, không tự tải bản kê; khoá riêng chỉ chủ dự án giữ | Khi app có bước kiểm bản kê (DP-0003/updater) ⇒ lưu `revoked_lic` gần nhất và truyền vào `ProService(revokedIds:)`; khoá ⇒ thêm vào `tsuLicensePublicKeys` |

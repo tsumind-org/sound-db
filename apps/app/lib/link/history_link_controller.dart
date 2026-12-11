@@ -5,7 +5,7 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 import 'history_link.dart';
 
 /// [TsuLinkController] của Sound Db: bọc phần nối `tsulink` chung ([inner], `LinkNodeController`) và giữ Lịch sử khớp
-/// với kho Tsu Link (ADR-0011).
+/// với kho TsuLink (ADR-0011).
 ///
 /// - [open]: giữ khoá multicast ([setMulticast]), mở cổng, đẩy thay đổi của máy này để máy khác tới lấy được.
 /// - [sync] (máy này gọi): đẩy trước, đồng bộ, rồi kéo về Lịch sử.

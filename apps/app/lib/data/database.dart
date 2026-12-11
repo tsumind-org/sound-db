@@ -235,7 +235,7 @@ class LocalStore {
     _ => throw ArgumentError('loại bản ghi lạ: $kind'),
   };
 
-  /// Áp bản ghi từ nguồn ngoài (nhập `.tsubak`, Tsu Link - ADR-0009) theo "ghi sau thắng": bỏ qua nếu bản cục bộ
+  /// Áp bản ghi từ nguồn ngoài (nhập `.tsubak`, TsuLink - ADR-0009) theo "ghi sau thắng": bỏ qua nếu bản cục bộ
   /// mới hơn hoặc cùng mốc (nhập lại cùng tệp không ghi gì). Không còn máy chủ nên không xét `dirty`: bản đã nhập
   /// trước (`dirty = 0`) mới hơn cũng không bị tệp cũ đè.
   Future<bool> applyRemote(SyncRecord remote) async {
@@ -247,9 +247,9 @@ class LocalStore {
   /// Như [applyRemote] cho cả lô trong MỘT giao dịch (lỗi giữa chừng ⇒ không áp bản nào) và chỉ báo [changes] một
   /// lần (Lịch sử không tải lại theo từng bản ghi). Trả số bản đã áp.
   ///
-  /// [pending]: bản áp vẫn cần đẩy sang Tsu Link (`dirty = 1` - nhập `.tsubak`); bản nhận từ Tsu Link thì không.
+  /// [pending]: bản áp vẫn cần đẩy sang TsuLink (`dirty = 1` - nhập `.tsubak`); bản nhận từ TsuLink thì không.
   ///
-  /// [repairOlder] (Tsu Link): bản cục bộ MỚI HƠN bản nhận ⇒ đánh dấu `dirty` để đẩy lại - kho tsulink chọn theo thứ tự
+  /// [repairOlder] (TsuLink): bản cục bộ MỚI HƠN bản nhận ⇒ đánh dấu `dirty` để đẩy lại - kho tsulink chọn theo thứ tự
   /// ghi (HLC), nên bản cũ ghi sau có thể đã đè bản mới trong kho chung (ADR-0011 mục 3).
   Future<int> applyRemoteAll(List<SyncRecord> records, {bool pending = false, bool repairOlder = false}) async {
     final applied = await _db.transaction((tx) async {
@@ -312,8 +312,8 @@ class LocalStore {
     return out;
   }
 
-  /// Phiên đo cần đẩy sang Tsu Link (ADR-0011): `dirty = 1` (sửa/lưu ở máy này, nhập từ `.tsubak`), hoặc mọi phiên khi
-  /// [all] (lần đẩy đầu - phiên nhập trước bản có Tsu Link mang `dirty = 0`). Bản đã xoá chỉ mang bia mộ như
+  /// Phiên đo cần đẩy sang TsuLink (ADR-0011): `dirty = 1` (sửa/lưu ở máy này, nhập từ `.tsubak`), hoặc mọi phiên khi
+  /// [all] (lần đẩy đầu - phiên nhập trước bản có TsuLink mang `dirty = 0`). Bản đã xoá chỉ mang bia mộ như
   /// [exportRecords].
   Future<List<SyncRecord>> sessionsToPush({bool all = false}) async {
     final rows = await _db.query('sessions', where: all ? null : 'dirty = 1', orderBy: 'updated_at, id');
@@ -329,7 +329,7 @@ class LocalStore {
     ];
   }
 
-  /// Số phiên còn chờ đẩy sang Tsu Link.
+  /// Số phiên còn chờ đẩy sang TsuLink.
   Future<int> countPendingSessions() async =>
       Sqflite.firstIntValue(await _db.rawQuery('SELECT COUNT(*) FROM sessions WHERE dirty = 1')) ?? 0;
 

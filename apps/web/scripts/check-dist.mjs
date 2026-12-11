@@ -1,4 +1,4 @@
-// Kiểm bản build (ECOSYSTEM_IDENTITY.md mục 2.2 và 4): title đúng khuôn, og:site_name = TsuDEV, canonical,
+// Kiểm bản build (ECOSYSTEM_IDENTITY.md mục 2.2 và 4): title đúng khuôn, og:site_name = TsuMIND, canonical,
 // description 120-160 ký tự, KHÔNG script/CSS nội tuyến (CSP script-src/style-src 'self'), theme.js nạp chặn trước
 // stylesheet, bộ chọn giao diện đúng hợp đồng, liên kết mở tab mới có rel đủ, không em-dash/en-dash, liên kết nội bộ không gãy.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -8,12 +8,12 @@ import { fileURLToPath } from 'node:url';
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const loi = [];
 const lienKet = [];
-// ADR-0009 + PRODUCT_POLICY 3.7.4-3.7.5: website sản phẩm KHÔNG bán (màn mua có câu định vị + ô xác nhận ở tsudev.com/pro),
+// ADR-0009 + PRODUCT_POLICY 3.7.4-3.7.5: website sản phẩm KHÔNG bán (màn mua có câu định vị + ô xác nhận ở tsumind.com/pro),
 // không còn "đồng bộ/sao lưu đám mây", không chữ "phi lợi nhuận/non-profit/từ thiện", không logo Bộ Công Thương.
 const CAM = [
   [/đồng bộ (và sao lưu )?(lên )?đám mây|sao lưu đám mây|cloud (sync|backup)|sync(ed)? to the cloud/i, 'nói đồng bộ/sao lưu đám mây (ADR-0009)'],
   [/phi lợi nhuận|non-?profit|từ thiện|tax-deductible|khấu trừ thuế/i, 'chữ cấm 3.7.4'],
-  [/online\.gov\.vn|logoSaleNoti|Bộ Công Thương/i, 'logo/liên kết Bộ Công Thương (3.7.5 - chỉ tsudev.com)'],
+  [/online\.gov\.vn|logoSaleNoti|Bộ Công Thương/i, 'logo/liên kết Bộ Công Thương (3.7.5 - chỉ tsumind.com)'],
 ];
 function duyet(thuMuc) {
   for (const e of readdirSync(thuMuc, { withFileTypes: true })) {
@@ -43,8 +43,8 @@ function kiemTra(tep, html) {
   const chuHienThi = boScript(html);
   for (const [mau, ly] of CAM) if (mau.test(chuHienThi)) loi.push(`${ten}: ${ly}`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
-  if (!/^(.+ - )?Sound Db \| TsuDEV$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
-  if (!html.includes('<meta property="og:site_name" content="TsuDEV">')) loi.push(`${ten}: thiếu og:site_name TsuDEV`);
+  if (!/^(.+ - )?Sound Db \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
+  if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
   if (!/<link rel="canonical" href="https:\/\/sound\.tsumind\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
@@ -91,7 +91,7 @@ for (const [ten, duong] of lienKet) {
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết gãy ${duong}`);
 }
 // SEC2 / RFC 9116: security.txt còn hạn và hạn ≤ 1 năm (tính từ lúc build - CI đỏ trước khi tệp hết hạn), Contact đầu
-// tiên là security@tsumind.com, Policy trỏ /security/. Mẫu: tsudev test/securityTxt.test.ts.
+// tiên là security@tsumind.com, Policy trỏ /security/. Mẫu: tsumind test/securityTxt.test.ts.
 const secTxt = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
 const het = Date.parse(secTxt.match(/^Expires:\s*(\S+)/m)?.[1] ?? '');
 const NAM = 365 * 24 * 3600 * 1000;

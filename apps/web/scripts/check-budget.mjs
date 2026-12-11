@@ -1,4 +1,4 @@
-// Ngân sách tốc độ web (tsudev-standards v5.1.0 LANGUAGE_SELECTION.md mục 5.1): JS tải ban đầu mỗi trang <= 170 KB gzip.
+// Ngân sách tốc độ web (tsumind-standards v5.1.0 LANGUAGE_SELECTION.md mục 5.1): JS tải ban đầu mỗi trang <= 170 KB gzip.
 // Đếm script nội tuyến + script `src` cùng nguồn trong dist/ (module tải động như WASM của /do/ không tính là ban đầu).
 // LCP/CLS cần trình duyệt đo thật - chưa có trong CI (phiếu 20261124-QR1, STD-SYNC).
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';

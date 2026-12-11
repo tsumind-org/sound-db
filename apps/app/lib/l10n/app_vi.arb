@@ -106,7 +106,7 @@
   "audioNeverLeavesHint": "Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.",
   "sectionAbout": "Giới thiệu",
   "logoSemantics": "Logo Sound Db",
-  "versionLine": "Phiên bản {version} · Một sản phẩm của TsuDEV",
+  "versionLine": "Phiên bản {version} · Một sản phẩm của TsuMIND",
   "@versionLine": {
     "placeholders": {
       "version": {
@@ -401,7 +401,7 @@
   },
   "proFreeLine": "Bản miễn phí: mọi chức năng đo đều mở; dữ liệu chỉ lưu trên thiết bị này, không gửi lên internet.",
   "proPlaySoon": "Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.",
-  "supportTsudev": "Ủng hộ tác giả",
+  "supportTsuMind": "Ủng hộ tác giả",
   "proPayNote": "Thanh toán bằng VietQR trên trang web. Mua xong bạn nhận giấy phép .tsulic - nhập ở đây bằng tệp, dán mã hoặc quét QR.",
   "proCheckAgain": "Kiểm tra lại gói Pro",
   "historySearchHint": "Tìm theo nhãn, ghi chú, thiết bị",

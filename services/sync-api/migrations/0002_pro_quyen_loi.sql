@@ -1,4 +1,4 @@
--- PRO1/PRO2 (PRODUCT_POLICY 7): quyền lợi TsuDEV Pro đệm theo tài khoản. Nguồn sự thật là tsudev.com:
+-- PRO1/PRO2 (PRODUCT_POLICY 7): quyền lợi TsuMIND Pro đệm theo tài khoản. Nguồn sự thật là tsumind.com:
 -- JWS quyền lợi qua kênh RP (`GET /api/rp/entitlements/{sub}`) hoặc `pro_until` qua kênh trạng thái.
 -- Đệm tối đa 24 giờ (7.4); xoá dữ liệu đám mây chỉ sau khi kênh trạng thái xác nhận (xoá có xác minh).
 CREATE TABLE entitlements (

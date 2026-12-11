@@ -1,9 +1,9 @@
 ---
-// Khung chung: <head> theo ECOSYSTEM_IDENTITY mục 2.2, đầu trang, chân trang nối về tsudev.com (mục 4).
+// Khung chung: <head> theo ECOSYSTEM_IDENTITY mục 2.2, đầu trang, chân trang nối về tsumind.com (mục 4).
 import '../styles/fonts.css';
 import '../styles/fonts-mono.css';
 import '../styles/fonts-display.css';
-// Lớp nền chung + lớp bản sắc sounddb (tsudev-standards v5.0.0, DESIGN_SYSTEM 1.2.1) - KHÔNG chép mã màu vào CSS riêng.
+// Lớp nền chung + lớp bản sắc sounddb (tsumind-standards v5.0.0, DESIGN_SYSTEM 1.2.1) - KHÔNG chép mã màu vào CSS riêng.
 import '../../../../.standards/tokens/tokens.css';
 import '../../../../.standards/tokens/products.css';
 import '../styles/tokens.css';
@@ -24,7 +24,7 @@ interface Props {
 const { lang, tieuDe, moTa, duongDan, anChiMuc = false, motNgonNgu = false } = Astro.props;
 const d = t(lang);
 const k = d.khung;
-const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuDEV` : `${SAN_PHAM} | TsuDEV`;
+const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuMIND` : `${SAN_PHAM} | TsuMIND`;
 const url = `${SITE}${dd(lang, duongDan)}`;
 const nam = new Date().getFullYear();
 const menu = [
@@ -39,7 +39,7 @@ const cheDo = [
   { ma: 'system', ten: k.cheDo.system, icon: '<rect x="2.8" y="4.4" width="18.4" height="12.2" rx="1.6"/><path d="M8.6 20.2h6.8M12 16.6v3.6"/>' },
 ];
 const dangO = (href: string) => duongDan.startsWith(href);
-import DauTsuDev from '../components/DauTsuDev.astro';
+import DauTsuMind from '../components/DauTsuMind.astro';
 ---
 <!doctype html>
 <html lang={lang} data-theme="dark" data-product="sounddb" data-mot-ngon-ngu={motNgonNgu ? '' : undefined}>
@@ -61,7 +61,7 @@ import DauTsuDev from '../components/DauTsuDev.astro';
     <link rel="canonical" href={url}>
     {!motNgonNgu && LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${SITE}${dd(l, duongDan)}`}>)}
     {!motNgonNgu && <link rel="alternate" hreflang="x-default" href={`${SITE}${duongDan}`}>}
-    <meta property="og:site_name" content="TsuDEV">
+    <meta property="og:site_name" content="TsuMIND">
     <meta property="og:type" content="website">
     <meta property="og:locale" content={d.meta.ogLocale}>
     <meta property="og:title" content={tieuDe ? `${tieuDe} - ${SAN_PHAM}` : SAN_PHAM}>
@@ -105,17 +105,17 @@ import DauTsuDev from '../components/DauTsuDev.astro';
       <div class="khung">
         <div class="chan-trang__trong">
           <div>
-            <a class="thuong-hieu thuong-hieu--nho" href="https://tsudev.com" target="_blank" rel="noopener noreferrer">
-              <picture><source srcset="/brand/logo-tsudev-48.avif 1x, /brand/logo-tsudev-96.avif 2x" type="image/avif"><source srcset="/brand/logo-tsudev-48.webp 1x, /brand/logo-tsudev-96.webp 2x" type="image/webp"><img src="/brand/logo-tsudev-256.png" alt="" width="28" height="28" loading="lazy" decoding="async"></picture>
-              <span>TsuDEV</span>
+            <a class="thuong-hieu thuong-hieu--nho" href="https://tsumind.com" target="_blank" rel="noopener noreferrer">
+              <picture><source srcset="/brand/logo-tsumind-48.avif 1x, /brand/logo-tsumind-96.avif 2x" type="image/avif"><source srcset="/brand/logo-tsumind-48.webp 1x, /brand/logo-tsumind-96.webp 2x" type="image/webp"><img src="/brand/logo-tsumind-256.png" alt="" width="28" height="28" loading="lazy" decoding="async"></picture>
+              <span>TsuMIND</span>
             </a>
             <p set:html={k.gioiThieu} />
           </div>
           <nav aria-label={k.heSinhThai}>
             <ul class="chan-trang__lien-ket">
-              <li><a href="https://tsudev.com/terms" target="_blank" rel="noopener noreferrer"><DauTsuDev />{k.dieuKhoan}</a></li>
-              <li><a href="https://tsudev.com/privacy" target="_blank" rel="noopener noreferrer"><DauTsuDev />{k.riengTu}</a></li>
-              <li><a href="https://tsudev.com/projects" target="_blank" rel="noopener noreferrer"><DauTsuDev />{k.sanPhamKhac}</a></li>
+              <li><a href="https://tsumind.com/terms" target="_blank" rel="noopener noreferrer"><DauTsuMind />{k.dieuKhoan}</a></li>
+              <li><a href="https://tsumind.com/privacy" target="_blank" rel="noopener noreferrer"><DauTsuMind />{k.riengTu}</a></li>
+              <li><a href="https://tsumind.com/projects" target="_blank" rel="noopener noreferrer"><DauTsuMind />{k.sanPhamKhac}</a></li>
             </ul>
           </nav>
           <nav aria-label={k.duAn}>

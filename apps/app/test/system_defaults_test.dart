@@ -1,4 +1,4 @@
-// tsudev-standards PRODUCT_POLICY mục 1.2 + 1.4: giao diện lần chạy đầu theo hệ thống, máy đã cài không đổi đột ngột.
+// tsumind-standards PRODUCT_POLICY mục 1.2 + 1.4: giao diện lần chạy đầu theo hệ thống, máy đã cài không đổi đột ngột.
 import 'dart:io';
 
 import 'package:flutter/material.dart';

@@ -12,9 +12,9 @@ export const vi = {
     menu: { do: 'Đo trên web', huongDan: 'Hướng dẫn', baoMat: 'Bảo mật', taiKhoan: 'Tài khoản' },
     maNguon: 'Mã nguồn',
     taiVe: 'Tải về',
-    gioiThieu: `Sound Db là máy đo âm thanh của hệ sinh thái TsuDEV, mã nguồn mở theo
+    gioiThieu: `Sound Db là máy đo âm thanh của hệ sinh thái TsuMIND, mã nguồn mở theo
       <a href="${REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">giấy phép Apache 2.0</a>.`,
-    heSinhThai: 'Hệ sinh thái TsuDEV',
+    heSinhThai: 'Hệ sinh thái TsuMIND',
     dieuKhoan: 'Điều khoản sử dụng',
     riengTu: 'Chính sách riêng tư',
     sanPhamKhac: 'Sản phẩm khác',
@@ -32,8 +32,8 @@ export const vi = {
     veTrangChu: 'Về trang chủ',
   },
   chu: {
-    moTa: 'Sound Db: máy đo âm thanh chính xác cho Android, iOS, Windows, macOS, Linux và web. Đo dB, phổ tần số, octave, cao độ, liều tiếng ồn.',
-    nhan: 'Một sản phẩm của TsuDEV',
+    moTa: 'Sound Db: máy đo âm thanh chính xác cho Windows, Android và trình duyệt web. Đo mức dB, phổ tần số, octave, cao độ, liều tiếng ồn.',
+    nhan: 'Một sản phẩm của TsuMIND',
     tieuDe: 'Đo âm thanh <span class="nhan-mau">chính xác</span>, trên mọi thiết bị',
     dan: `Sound Db đo mức âm, phổ tần số, dải octave và cao độ ngay trên thiết bị của bạn. Âm thanh không bao giờ rời
       máy, lịch sử đo chỉ lưu trên thiết bị của bạn. Miễn phí, mã nguồn mở, không quảng cáo.`,
@@ -154,12 +154,12 @@ export const vi = {
     chuaCo: 'Chưa có / không áp dụng',
     thieu: {
       E8: 'chưa có - bản Windows chưa được ký Authenticode; chưa nộp đơn SignPath Foundation (cần chủ dự án điền đơn và xác nhận email). Hiện dùng SHA-256 và chứng thực nguồn gốc ở trên.',
-      E9: 'chưa nộp - Sound Db không bán hàng trên website; việc nộp do tsudev.com làm cho cả hệ.',
+      E9: 'chưa nộp - Sound Db không bán hàng trên website; việc nộp do tsumind.com làm cho cả hệ.',
     },
   },
   baoMat: {
     tieuDe: 'Bảo mật và quyền riêng tư',
-    moTa: 'Cách Sound Db bảo vệ dữ liệu: âm thanh không rời thiết bị, đăng nhập TsuDEV bằng PKCE, token mã hóa, tự xóa dữ liệu và báo lỗ hổng.',
+    moTa: 'Cách Sound Db bảo vệ dữ liệu: âm thanh không rời thiết bị, đăng nhập TsuMIND bằng PKCE, token mã hóa, tự xóa dữ liệu và báo lỗ hổng.',
     noiDung: `
     <h2>Dữ liệu nào được thu</h2>
     <ul>
@@ -173,7 +173,7 @@ export const vi = {
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
     <h2>Đăng nhập</h2>
-    <p>Sound Db không giữ mật khẩu. Đăng nhập qua tài khoản TsuDEV (Google, GitHub hoặc email) bằng OpenID Connect với
+    <p>Sound Db không giữ mật khẩu. Đăng nhập qua tài khoản TsuMIND (Google, GitHub hoặc email) bằng OpenID Connect với
       PKCE trong trình duyệt hệ thống, không bao giờ qua khung nhúng. Token làm mới nằm trong kho bí mật của hệ điều
       hành, xoay vòng sau mỗi lần dùng; nếu một token đã dùng bị dùng lại, thiết bị đó bị đăng xuất ngay.</p>
     <h2>Quyền của bạn</h2>
@@ -188,25 +188,22 @@ export const vi = {
   },
   dangNhap: {
     tieuDe: 'Đăng nhập',
-    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuDEV (Google, GitHub hoặc email) để hiện huy hiệu Pro và quản lý thiết bị. Không bắt buộc: đo không cần đăng nhập.',
+    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuMIND (Google, GitHub hoặc email) để hiện huy hiệu Pro và quản lý thiết bị. Không bắt buộc: đo không cần đăng nhập.',
     loi: 'Đăng nhập không thành công hoặc đã bị hủy. Hãy thử lại.',
     dan: `Đăng nhập là tuỳ chọn: để hiện huy hiệu TsuMIND Pro và quản lý thiết bị. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
-      tsudev.com cho chọn <strong>Google</strong>, <strong>GitHub</strong> hoặc <strong>tài khoản TsuDEV</strong>.`,
-    tiepTuc: 'Tiếp tục với tài khoản TsuDEV',
-    chuaCo: 'Chưa có tài khoản? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsudev.com</a>.',
+      tsumind.com cho chọn <strong>Google</strong>, <strong>GitHub</strong> hoặc <strong>tài khoản TsuMIND</strong>.`,
+    tiepTuc: 'Tiếp tục với tài khoản TsuMIND',
+    chuaCo: 'Chưa có tài khoản? <a href="https://tsumind.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsumind.com</a>.',
   },
   taiVe: {
     tieuDe: 'Tải về',
-    moTa: 'Tải Sound Db cho Android, iOS, Windows, macOS và Linux. Mỗi tệp cài đều công bố SHA-256 để bạn tự kiểm chứng trước khi cài đặt.',
+    moTa: 'Tải Sound Db cho Windows và Android, hoặc đo ngay trên trình duyệt. Mỗi tệp cài đều công bố SHA-256 để bạn tự kiểm chứng trước khi cài đặt.',
     h1: 'Tải về Sound Db',
     banMoi: 'Bản mới nhất: <strong>{v}</strong>. Mọi bản được dựng tự động trên GitHub Actions từ mã nguồn công khai, kèm SHA-256 và chứng thực nguồn gốc. Không muốn cài đặt? <a href="/do/">Đo ngay trên trình duyệt</a>.',
     cot: ['Nền tảng', 'Yêu cầu', 'Kênh'],
     nenTang: [
       ['Windows', 'Windows 10/11 x64', 'Tệp .zip, giải nén rồi chạy sound_db.exe'],
-      ['macOS', 'macOS 12 trở lên (Intel và Apple Silicon)', 'Tệp .zip chứa Sound Db.app (chưa ký Apple: chuột phải > Mở)'],
-      ['Linux', 'x64 (Debian 12, Ubuntu 22.04, Fedora trở lên)', 'Gói APT/DNF (mục Cài bằng lệnh) hoặc tệp .tar.gz'],
       ['Android', 'Android 7.0 trở lên (arm64 và x86_64)', 'Tệp .apk ký số trên trang phát hành (cho phép cài từ nguồn ngoài). Đã cài bản trước 26.12.1101: xuất dữ liệu ở Cài đặt › Sao lưu và chuyển máy, gỡ bản cũ rồi cài lại (khoá ký đã đổi)'],
-      ['iOS và iPadOS', 'iOS 15 trở lên', 'App Store - đang chuẩn bị'],
     ] as [string, string, string][],
     moPhatHanh: 'Mở trang phát hành',
     caiBangLenh: 'Cài bằng lệnh',
@@ -229,7 +226,7 @@ export const vi = {
     goi: 'Gói TsuMIND Pro',
     proTrenThietBi: 'TsuMIND Pro được kiểm ngay trên app (giấy phép .tsulic hoặc cửa hàng ứng dụng), không gắn với tài khoản. Mua trên web xong, bạn nhận tệp .tsulic để nhập vào app.',
     mienPhi: `Sound Db miễn phí, đủ mọi chức năng; lịch sử đo chỉ lưu trên thiết bị của bạn, không bao giờ gửi lên internet.
-          TsuMIND Pro là tuỳ chọn để ủng hộ tác giả, đổi lại tài khoản có huy hiệu Pro. Mua trên tsudev.com.`,
+          TsuMIND Pro là tuỳ chọn để ủng hộ tác giả, đổi lại tài khoản có huy hiệu Pro. Mua trên tsumind.com.`,
     xemPro: 'Xem gói Pro',
     ungHo: 'Ủng hộ tác giả',
     taiJson: 'Tải dữ liệu tài khoản (JSON)',

@@ -1,4 +1,4 @@
-// tsudev-standards PRODUCT_POLICY mục 1.1 + 1.4: lần chạy đầu theo ngôn ngữ hệ thống (chưa hỗ trợ ⇒ tiếng Anh),
+// tsumind-standards PRODUCT_POLICY mục 1.1 + 1.4: lần chạy đầu theo ngôn ngữ hệ thống (chưa hỗ trợ ⇒ tiếng Anh),
 // lựa chọn trong Cài đặt thắng và có "Theo hệ thống"; máy đã cài bản chỉ tiếng Việt không đổi đột ngột.
 import 'dart:convert';
 import 'dart:io';

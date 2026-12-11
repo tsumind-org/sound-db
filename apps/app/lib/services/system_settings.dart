@@ -20,7 +20,7 @@ class SystemSettings {
     }
   }
 
-  /// Android lọc gói multicast trên Wi-Fi khi app không giữ `MulticastLock` ⇒ khám phá Tsu Link không thấy máy nào.
+  /// Android lọc gói multicast trên Wi-Fi khi app không giữ `MulticastLock` ⇒ khám phá TsuLink không thấy máy nào.
   /// Giữ CHỈ khi màn Đồng bộ thiết bị mở (LOCAL_SYNC L4); nền tảng khác không cần.
   static Future<void> setMulticastLock(bool hold) async {
     if (!supported) return;

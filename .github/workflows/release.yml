@@ -15,6 +15,11 @@ jobs:
     runs-on: ubuntu-24.04
     outputs: { v: '${{ steps.v.outputs.v }}' }
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      # Cổng chặn phát hành (INSTALL_LOCATIONS.md mục 7, APP_INTEGRITY.md 8.1): trượt ⇒ không dựng, không tạo Release.
+      - name: Cổng cài đặt + cập nhật một chạm
+        run: .standards/scripts/check-install-update.sh
       - id: v
         run: |
           v="${GITHUB_REF_NAME#v}"
@@ -78,7 +83,12 @@ jobs:
               done ;;
             windows)
               flutter build windows "${args[@]}"
-              (cd build/windows/x64/runner/Release && 7z a "$GITHUB_WORKSPACE/out/sound-db_${V}_x64-windows.zip" . >/dev/null) ;;
+              (cd build/windows/x64/runner/Release && 7z a "$GITHUB_WORKSPACE/out/sound-db_${V}_x64-windows.zip" . >/dev/null)
+              # Bộ cài theo người dùng (INSTALL_LOCATIONS.md mục 3): Inno Setup có sẵn trên windows-2025; thiếu ⇒ dừng, không cài ngầm.
+              iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+              [ -x "$iscc" ] || { echo "::error::Không thấy Inno Setup 6 trên máy chạy"; exit 1; }
+              "$iscc" "/DAppVersion=$V" "/DSourceDir=$(cygpath -w "$PWD/build/windows/x64/runner/Release")" \
+                "/DOutDir=$(cygpath -w "$GITHUB_WORKSPACE/out")" "$(cygpath -w "$GITHUB_WORKSPACE/packaging/windows/sound-db.iss")" ;;
           esac
       - name: Xóa khóa ký khỏi máy chạy
         if: always() && matrix.target == 'android'

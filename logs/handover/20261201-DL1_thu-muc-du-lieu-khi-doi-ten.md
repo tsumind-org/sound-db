@@ -1,7 +1,7 @@
 # Phiếu DL1 - Đổi `CompanyName` / định danh app làm "mất" dữ liệu người dùng (TM7) - sound-db
 
 - **Từ**: agent-qulythuchi, 01/12/2026 (chủ dự án uỷ quyền lập phiếu cho repo liên quan)
-- **Trạng thái**: MỞ - **Mức**: CAO (mất dữ liệu người dùng âm thầm, không cổng CI nào bắt)
+- **Trạng thái**: ĐÃ ĐÓNG 11/12/2026 (bước chép + test: Phase P2; kiểm tay trên Windows thật ở P11) - **Mức**: CAO (mất dữ liệu người dùng âm thầm, không cổng CI nào bắt)
 - **Căn cứ**: qulythuchi PR #111 + `docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md` (phân tích + mã mẫu),
   AKB `LES-20261201-1835-d44c`, `.standards/docs/TSUMIND_MIGRATION.md` (B8 định danh app)
 
@@ -31,3 +31,10 @@ macOS bundle ID (app sandbox) / Android `applicationId` = `com.tsudev.sounddb`. 
 ## 3. Kết quả (agent repo điền)
 
 -
+
+## Kết quả (11/12/2026, Phase P2)
+
+- `lib/data/legacy_dir_native.dart` chép `%APPDATA%\TsuDEV\Sound Db` ⇒ `%APPDATA%\TsuMIND\Sound Db` trước mọi truy cập lưu trữ; dấu hoàn tất
+  `.tsumind-migrated` ghi cuối; nhận cả máy chưa từng dùng Tsu Link (không có kho khoá, chỉ có CSDL). `Runner.rc` `CompanyName` ⇒ `TsuMIND`.
+- Test `apps/app/test/legacy_dir_test.dart` (7 ca: chép đủ gồm `-wal`, thiếu kho khoá, không đè khi đã xong, chạy lại, bị ngắt giữa chừng,
+  không có dữ liệu cũ, cùng thư mục) xanh. Việc 👤 ở P11: cài đè bản cũ trên Windows thật, xác nhận Lịch sử còn nguyên.

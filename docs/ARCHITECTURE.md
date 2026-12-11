@@ -84,6 +84,20 @@ trong một ngày; (5) D2; (6) tài khoản Cloudflare của chủ dự án, `SE
   `updated_at`. Chỉ mạng nội bộ, cổng chỉ mở khi màn hiện (E4).
 - **Đăng nhập app**: ADR-0003.
 
+## 5b. Vị trí cài đặt và dữ liệu (INSTALL_LOCATIONS.md, Phase P2, 11/12/2026)
+
+| Loại | Windows | Android |
+| --- | --- | --- |
+| Chương trình | `%LOCALAPPDATA%\Programs\TsuMIND\SoundDb` (bộ cài Inno `packaging/windows/sound-db.iss`, `PrivilegesRequired=lowest`, không UAC); bản `.zip` di động giữ cho Scoop | hộp cát hệ điều hành |
+| Dữ liệu người dùng | `%APPDATA%\TsuMIND\Sound Db` (`CompanyName` `TsuMIND` + `ProductName` `Sound Db` trong `Runner.rc`; CSDL `sound_db.sqlite`, kho khoá `flutter_secure_storage.dat`) | hộp cát (`getApplicationSupportDirectory`) |
+| Bộ đệm/nhật ký | không có | `getCacheDir()` |
+| Lối tắt | Start Menu `TsuMIND\Sound Db` | launcher |
+
+`ProductName` giữ `Sound Db` (có dấu cách, như qulythuchi) vì thư mục dữ liệu cũ `%APPDATA%\TsuDEV\Sound Db` dựa vào tên này. Bản trước P2 lưu ở <!-- TMNC-EXCEPTION -->
+`%APPDATA%\TsuDEV\Sound Db`: lần chạy đầu `migrateLegacyAppDir()` (`apps/app/lib/data/legacy_dir_native.dart`, gọi đầu `main()`) CHÉP (không chuyển) <!-- TMNC-EXCEPTION -->
+sang thư mục mới, ghi dấu `.tsumind-migrated` cuối cùng; thư mục cũ giữ làm dự phòng tới TM11. Lỗi chép ⇒ màn lỗi, không tạo CSDL trống.
+Công cụ đóng gói Inno nằm trong phạm vi đọc của cổng `check-install-update.sh` (đạt).
+
 ## 6. Mô hình mối đe dọa
 
 | Mối đe dọa | Biện pháp |

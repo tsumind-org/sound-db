@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "product": "sounddb",
+  "channels": ["github", "scoop", "winget", "play"],
+  "platforms": ["windows", "android"],
+  "install_scope": "per-user",
+  "silent_update": { "na": "Luồng cập nhật một chạm (mục 2.7) và test 6 ca làm ở Phase P7 (PLAN.md), trước 23/12/2026; tới lúc đó bản cài chỉ cập nhật qua winget/scoop/cửa hàng" },
+  "version_raise": { "na": "Chưa nâng bản kê qua CI; làm ở Phase P11 cùng bản phát hành duy nhất (HD-0087, hạn 01/01/2027)" }
+}

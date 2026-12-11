@@ -176,20 +176,21 @@ Nghiệm thu: dòng mới `logs/RA_QUET.md` có `audit` 0 mức cao, `db=0`, `pr
 
 Mô hình: **Opus** (đường cài/dữ liệu đã phát hành - bẫy DL1 mất dữ liệu). PHẢI gộp trước 23/12/2026.
 
-- [ ] Đọc `APP_INTEGRITY.md` 0.1, 2.1, 2.6, 2.7, 8.1 và `INSTALL_LOCATIONS.md` 1-3, 6-7; chạy
+- [x] Đọc `APP_INTEGRITY.md` 0.1, 2.1, 2.6, 2.7, 8.1 và `INSTALL_LOCATIONS.md` 1-3, 6-7; chạy
   `.standards/scripts/check-install-update.sh --root .` ghi từng dòng TRƯỢT vào PR.
-- [ ] Kiểm kê thật (bảng vào DP-0003 Kết quả): Windows hiện phát hành `.zip` (`release.yml` dòng 81, chưa có `.exe`); thư mục dữ liệu hiện tại
+- [x] Kiểm kê thật (bảng vào DP-0003 Kết quả): Windows hiện phát hành `.zip` (`release.yml` dòng 81, chưa có `.exe`); thư mục dữ liệu hiện tại
   (`CompanyName` `TsuDEV` ⇒ `%APPDATA%\TsuDEV\...`), Android sandbox.
-- [ ] Bộ cài Windows `.exe` theo người dùng (Inno: `PrivilegesRequired=lowest`, KHÔNG `PrivilegesRequiredOverridesAllowed`, đích
+- [x] Bộ cài Windows `.exe` theo người dùng (Inno: `PrivilegesRequired=lowest`, KHÔNG `PrivilegesRequiredOverridesAllowed`, đích
   `%LOCALAPPDATA%\Programs\TsuMIND\SoundDb`), chỉ x64 (KN5R); bước `release.yml` dựng + ký như gói hiện tại; giữ `.zip` cho scoop tới khi
   manifest đổi.
-- [ ] Dữ liệu sang `%APPDATA%\TsuMIND\SoundDb`: bước chép lần chạy đầu (mẫu qulythuchi #111, `INSTALL_LOCATIONS.md` 6) + test nâng cấp
+- [x] Dữ liệu sang `%APPDATA%\TsuMIND\SoundDb`: bước chép lần chạy đầu (mẫu qulythuchi #111, `INSTALL_LOCATIONS.md` 6) + test nâng cấp
   (CSDL + kho bí mật còn nguyên). Không đổi `CompanyName`/định danh trước khi có bước chép (DL1) ⇒ đóng DL1 khi test đạt.
-- [ ] `app-integrity.json` ở gốc từ mẫu: `channels`, `install_scope` (`per-user` Windows, `sandbox` Android), `silent_update` +
+- [x] `app-integrity.json` ở gốc từ mẫu: `channels`, `install_scope` (`per-user` Windows, `sandbox` Android), `silent_update` +
   `update_gate.silent_test` (trỏ test 6 ca của P7) hoặc `na` có lý do đúng chuẩn, `update_gate.badge` (P7), `version_raise` tạm `na`
   tới P11 nếu cổng cho phép (HD-0087 hạn 01/01/2027).
-- [ ] `release.yml`: gọi `.standards/scripts/check-install-update.sh` TRƯỚC bước tạo Release.
+- [x] `release.yml`: gọi `.standards/scripts/check-install-update.sh` TRƯỚC bước tạo Release.
 - [ ] Nếu cổng đòi tệp test `silent_test` tồn tại và chạy ⇒ làm P7 NGAY sau P2, vẫn trước 23/12 (đẩy P3-P6 lùi).
+  → 11/12: cổng CHẤP NHẬN `silent_update: {"na": ...}` tạm, nên P7 không bắt buộc ngay sau P2; vẫn PHẢI xong trước 01/01/2027 và nên trước 23/12 (kênh winget/scoop cần một chạm).
 
 Nghiệm thu: `check-install-update.sh` thoát 0 trên nhánh và trên `main` trước 23/12; `check-standards.sh` 5e không còn LƯU Ý cổng cài
 đặt; test nâng cấp thư mục dữ liệu xanh. Đóng HD-0075, DP-0003, INT1 (phần khai báo), DL1.

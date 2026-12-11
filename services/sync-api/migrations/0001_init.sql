@@ -2,7 +2,7 @@
 -- muốn đổi thì tạo tệp mới.
 
 -- Người dùng = danh tính tsudev (sub của OIDC). Không lưu mật khẩu, không lưu
--- token của tsumind.com.
+-- token của tsudev.com.
 CREATE TABLE users (
   id TEXT PRIMARY KEY,
   oidc_sub TEXT NOT NULL UNIQUE,
@@ -15,7 +15,7 @@ CREATE TABLE users (
   last_login_at INTEGER NOT NULL
 );
 
--- Yêu cầu đăng nhập đang chờ tsumind.com trả về (một lần, sống 10 phút).
+-- Yêu cầu đăng nhập đang chờ tsudev.com trả về (một lần, sống 10 phút).
 CREATE TABLE login_requests (
   state_hash TEXT PRIMARY KEY,
   binder_hash TEXT NOT NULL,

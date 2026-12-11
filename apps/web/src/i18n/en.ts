@@ -192,7 +192,7 @@ export const en: Dict = {
     dan: `Signing in is optional: it shows your TsuMIND Pro badge and lets you manage devices. Measurement history stays on your device. The tsumind.com sign-in
       page lets you choose <strong>Google</strong>, <strong>GitHub</strong> or a <strong>TsuMIND account</strong>.`,
     tiepTuc: 'Continue with TsuMIND account',
-    chuaCo: 'No account yet? <a href="https://tsumind.com/register" target="_blank" rel="noopener noreferrer">Register at tsumind.com</a>.',
+    chuaCo: 'No account yet? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Register at tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
   },
   taiVe: {
     tieuDe: 'Download',

@@ -193,7 +193,7 @@ export const vi = {
     dan: `Đăng nhập là tuỳ chọn: để hiện huy hiệu TsuMIND Pro và quản lý thiết bị. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
       tsumind.com cho chọn <strong>Google</strong>, <strong>GitHub</strong> hoặc <strong>tài khoản TsuMIND</strong>.`,
     tiepTuc: 'Tiếp tục với tài khoản TsuMIND',
-    chuaCo: 'Chưa có tài khoản? <a href="https://tsumind.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsumind.com</a>.',
+    chuaCo: 'Chưa có tài khoản? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
   },
   taiVe: {
     tieuDe: 'Tải về',

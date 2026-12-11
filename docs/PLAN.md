@@ -206,12 +206,12 @@ Mô hình: **Sonnet** (việc giấy tờ). Có thể làm song song với P2 (c
   (nền tảng dừng, ADR-0009), V1 (khuôn tên tệp đã áp ở release.yml - kiểm), DM1 (còn việc ngoài repo ⇒ chuyển phiếu cho repo giữ), TM7XR,
   TMP1, CT0, HD3 + KN9R (thay bằng ADR-0024), LG1/LG2 (chuyển phần còn lại sang P8), bàn giao 05/06/07/08/09/11 (mục còn dở chép vào STATE
   rồi đóng), UI2, SEC2 (kiểm trang security), 04 logo riêng (đã có logo riêng LG1).
-- [ ] KN5R: kiểm 5j đạt, thêm `docs/vi/PHAT-TRIEN.md` theo mẫu, mục 5 "không áp dụng" ⇒ đóng. TK1-ADR3: xếp tầng token trong `AGENTS.md`
+- [x] KN5R: kiểm 5j đạt, thêm `docs/vi/PHAT-TRIEN.md` theo mẫu, mục 5 "không áp dụng" ⇒ đóng. TK1-ADR3: xếp tầng token trong `AGENTS.md`
   B.1 (deploy đã qua CI `deploy.yml` - tầng 0), sổ hạn ⇒ đóng hoặc ghi 👤 thiếu token.
-- [ ] Gọn `logs/STATE.md` hàng đợi: bỏ dòng đã thừa (Pro tài khoản, QR3, đăng nhập tsudev, macOS `InfoPlist`, linux-packages, homebrew),
+- [x] Gọn `logs/STATE.md` hàng đợi: bỏ dòng đã thừa (Pro tài khoản, QR3, đăng nhập tsudev, macOS `InfoPlist`, linux-packages, homebrew),
   dòng 👤 khoá công khai `.tsulic` ⇒ thay bằng "thừa sau HD-0095" khi P5 xong; `AGENTS.md` B.4 bỏ dòng macOS/`.tsulic` khi tương ứng.
 
-Ghi chú 11/12: `tsu-phieu don --kiem` chưa có phiếu đủ điều kiện xoá (phải đóng + commit cuối > 30 ngày) ⇒ xoá sau 11/01/2027; nhánh xa đã gộp = 0 (đã dọn từ trước). Còn lại của P3: KN5R, TK1-ADR3, DM1, gọn STATE.
+Ghi chú 11/12: `tsu-phieu don --kiem` chưa có phiếu đủ điều kiện xoá (phải đóng + commit cuối > 30 ngày) ⇒ xoá sau 11/01/2027; nhánh xa đã gộp = 0 (đã dọn từ trước). 12/12: KN5R, TK1-ADR3 đóng, STATE gọn; DM1 còn mở (việc ngoài repo, chờ bản phát hành kế).
 
 Nghiệm thu: `gh-ra-quet.sh` báo `phieu_cu` <= số phiếu còn việc thật (dự kiến <= 15), `nhanh_gop=0`; `tsu-phieu kiem` đạt; mọi phiếu đóng
 có Kết quả.

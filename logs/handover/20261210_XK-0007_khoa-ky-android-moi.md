@@ -1,7 +1,7 @@
 # PHIẾU XOAY KHOÁ - khoá ký Android Sound Db
 
 - **Mã phiếu**: XK-0007
-- **Trạng thái**: ĐÓNG (11/12/2026) - còn 👤 huỷ khoá cũ
+- **Trạng thái**: ĐÓNG (11/12/2026); khoá cũ đã huỷ
 - **Từ**: phiên bộ quy ước (phiếu cha XK3) - **Đến**: phiên `sound-db` - **Thời điểm**: 10/12/2026
 - **Mức độ**: Cao - **Hạn**: phát hành trước 26/12/2026 (trước lần nộp Google Play đầu tiên)
 - **Căn cứ**: chủ dự án ủy quyền trực tiếp 10/12/2026 "tạo khoá Android mới cho Sound Db trước 26/12". Ủy quyền chỉ cho khoá này.
@@ -41,3 +41,5 @@ chỉ vài lượt tải ⇒ đổi lúc này ít ảnh hưởng nhất.
 - 10/12/2026 - tạo khoá, sao lưu, đặt CI (mục 2) - đã thu hồi cũ: CHƯA (khoá ký Android không thu hồi được; hết tác dụng khi bản mới thay bản cũ).
 
 Xong thì đổi Trạng thái -> ĐÓNG và nhắn phiên bộ quy ước (dòng D2 của XK3).
+
+11/12/2026 - chủ dự án ủy quyền huỷ khoá Android cũ: đã `shred` keystore cũ và tệp biến đi kèm. Bản sao lưu `age` ngày 02/12 trên ổ E: còn (đã mã hoá). Còn tồn: `docs/DEPLOYMENT.md` mục 4.1, dòng lệnh ký thử vẫn trỏ tên tệp biến cũ (thêm hậu tố `-202612`).

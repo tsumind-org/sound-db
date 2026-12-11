@@ -45,7 +45,7 @@ function kiemTra(tep, html) {
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Sound Db \| TsuDEV$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuDEV">')) loi.push(`${ten}: thiếu og:site_name TsuDEV`);
-  if (!/<link rel="canonical" href="https:\/\/sound\.tsudev\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
+  if (!/<link rel="canonical" href="https:\/\/sound\.tsumind\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
@@ -91,15 +91,15 @@ for (const [ten, duong] of lienKet) {
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết gãy ${duong}`);
 }
 // SEC2 / RFC 9116: security.txt còn hạn và hạn ≤ 1 năm (tính từ lúc build - CI đỏ trước khi tệp hết hạn), Contact đầu
-// tiên là security@tsudev.com, Policy trỏ /security/. Mẫu: tsudev test/securityTxt.test.ts.
+// tiên là security@tsumind.com, Policy trỏ /security/. Mẫu: tsudev test/securityTxt.test.ts.
 const secTxt = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
 const het = Date.parse(secTxt.match(/^Expires:\s*(\S+)/m)?.[1] ?? '');
 const NAM = 365 * 24 * 3600 * 1000;
 if (!Number.isFinite(het)) loi.push('security.txt: thiếu/sai Expires');
 else if (het <= Date.now()) loi.push(`security.txt: Expires đã qua (${new Date(het).toISOString()}) - gia hạn`);
 else if (het - Date.now() > NAM + 24 * 3600 * 1000) loi.push('security.txt: Expires xa hơn 1 năm (RFC 9116 khuyên < 1 năm)');
-if (secTxt.match(/^Contact:\s*(\S+)/m)?.[1] !== 'mailto:security@tsudev.com') loi.push('security.txt: Contact đầu tiên phải là mailto:security@tsudev.com');
-if (!/^Policy: https:\/\/sound\.tsudev\.com\/security\/$/m.test(secTxt)) loi.push('security.txt: Policy phải trỏ /security/');
+if (secTxt.match(/^Contact:\s*(\S+)/m)?.[1] !== 'mailto:security@tsumind.com') loi.push('security.txt: Contact đầu tiên phải là mailto:security@tsumind.com');
+if (!/^Policy: https:\/\/sound\.tsumind\.com\/security\/$/m.test(secTxt)) loi.push('security.txt: Policy phải trỏ /security/');
 // SEC2: mỗi bằng chứng có liên kết https của bên thứ ba + ngày đo thật (không ở tương lai, không chỗ trống chờ điền);
 // trang /security (vi + en) hiện đủ mục.
 const tin = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../docs/security/trust.json'), 'utf8'));
@@ -111,7 +111,7 @@ for (const e of tin.evidence) {
 }
 for (const [trang, chu] of [['security/index.html', 'Báo lỗ hổng'], ['en/security/index.html', 'Report a vulnerability']]) {
   const html = readFileSync(join(dist, trang), 'utf8');
-  if (!html.includes(chu) || !html.includes('mailto:security@tsudev.com')) loi.push(`${trang}: thiếu mục ${chu}`);
+  if (!html.includes(chu) || !html.includes('mailto:security@tsumind.com')) loi.push(`${trang}: thiếu mục ${chu}`);
   for (const e of tin.evidence) if (!html.includes(e.url.replace(/&/g, '&amp;'))) loi.push(`${trang}: thiếu liên kết ${e.id}`);
 }
 if (loi.length) {

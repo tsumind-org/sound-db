@@ -100,7 +100,7 @@ void main() {
       await tester.scrollUntilVisible(find.text('Sáng'), 200, scrollable: caiDat);
       await go('Sáng');
       expect(s.settings.theme.name, 'light');
-      // Danh sách Cài đặt dài (có ô TsuDEV Pro): cuộn ngược lên tới mục Hiệu chuẩn.
+      // Danh sách Cài đặt dài (có ô TsuMIND Pro): cuộn ngược lên tới mục Hiệu chuẩn.
       await tester.scrollUntilVisible(find.text('Hiệu chuẩn micro'), -100, scrollable: caiDat);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Hiệu chuẩn micro'));

@@ -6,7 +6,7 @@ import '../services/system_settings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.g.dart';
 
-/// Màn quét mã QR (giấy phép `.tsulic`, ghép đôi Tsu Link): quyền camera xin lúc mở màn này (khi người dùng bấm), không
+/// Màn quét mã QR (giấy phép `.tsulic`, ghép đôi TsuLink): quyền camera xin lúc mở màn này (khi người dùng bấm), không
 /// lúc mở app. Trả chuỗi đọc được (bên gọi tự kiểm), `null` khi người dùng quay lại.
 class QrScanPage extends StatefulWidget {
   const QrScanPage({super.key, required this.title, required this.hint, required this.maxLength});

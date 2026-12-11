@@ -10,7 +10,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    // Tsu Link: Android lọc gói multicast trên Wi-Fi nếu không giữ MulticastLock ⇒ khám phá không thấy máy nào. Chỉ giữ
+    // TsuLink: Android lọc gói multicast trên Wi-Fi nếu không giữ MulticastLock ⇒ khám phá không thấy máy nào. Chỉ giữ
     // khi màn Đồng bộ thiết bị mở (LOCAL_SYNC L4), nhả khi rời màn/huỷ activity.
     private var multicastLock: WifiManager.MulticastLock? = null
 

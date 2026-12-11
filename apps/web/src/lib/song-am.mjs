@@ -1,4 +1,4 @@
-// Hoạ tiết chữ ký `song-am` (sóng âm) của Sound Db - tsudev-standards v5.0.0 DESIGN_SYSTEM 1.2.4: TĨNH, vẽ bằng
+// Hoạ tiết chữ ký `song-am` (sóng âm) của Sound Db - tsumind-standards v5.0.0 DESIGN_SYSTEM 1.2.4: TĨNH, vẽ bằng
 // accent/glow của sản phẩm, độ phủ <= 15%. Dùng chung cho hero website (src/views/TrangChu.astro) và og-image
 // (scripts/brand-assets.mjs) để hai nơi cùng một hình. Trả về danh sách thuộc tính `d` của <path> (toạ độ SVG).
 

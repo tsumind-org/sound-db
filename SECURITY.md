@@ -10,7 +10,7 @@ cho lỗi nghiêm trọng trong 30 ngày. Quy trình chung: [`.standards/SECURIT
 
 - **Âm thanh không rời thiết bị**: chỉ xử lý trong bộ nhớ, không ghi âm. Số đo và lịch sử cũng chỉ ở trên thiết bị, không lên máy chủ.
 - **Không gọi mạng khi chưa đăng nhập**; công tắc *Chế độ ngoại tuyến hoàn toàn* chặn mọi kết nối.
-- **Đăng nhập**: OIDC Authorization Code + PKCE S256 tới tsudev.com qua trình duyệt hệ thống (không WebView);
+- **Đăng nhập**: OIDC Authorization Code + PKCE S256 tới tsumind.com qua trình duyệt hệ thống (không WebView);
   `state` gắn với trình duyệt bằng cookie `__Host-`, `nonce` kiểm trong `id_token` (ES256, JWKS theo `kid`).
 - **Token app**: access JWT 15 phút; refresh token mờ, chỉ lưu SHA-256, xoay vòng mỗi lần dùng, dùng lại token đã
   xoay ⇒ thu hồi cả thiết bị. Refresh token trên máy nằm trong kho bí mật của hệ điều hành.
@@ -40,7 +40,7 @@ Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) ma
 - **Audio never leaves the device**: samples are processed in memory only and never recorded. Measurements and
   history also stay on the device; nothing is uploaded to the server. Without sign-in the app makes no network request, and a *fully offline* switch blocks all
   connections.
-- **Sign-in**: OIDC Authorization Code + PKCE S256 against tsudev.com in the system browser (no WebView); `state`
+- **Sign-in**: OIDC Authorization Code + PKCE S256 against tsumind.com in the system browser (no WebView); `state`
   bound to the browser with a `__Host-` cookie, `nonce` checked in the ES256 `id_token` (JWKS by `kid`, only `ES256`).
 - **App tokens**: HS256 access JWT valid 15 minutes (fixed algorithm list); opaque refresh tokens stored only as
   SHA-256, rotated on every use, and reuse of a rotated token revokes the whole device. On the device the refresh

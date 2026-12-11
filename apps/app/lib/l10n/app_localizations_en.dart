@@ -221,7 +221,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String versionLine(String version) {
-    return 'Version $version · A TsuDEV product';
+    return 'Version $version · A TsuMIND product';
   }
 
   @override
@@ -599,7 +599,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Buying TsuMIND Pro in Google Play is coming in the next update.';
 
   @override
-  String get supportTsudev => 'Support the author';
+  String get supportTsuMind => 'Support the author';
 
   @override
   String get proPayNote =>

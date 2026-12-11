@@ -4,7 +4,7 @@
 
 | Thành phần | Ở đâu | Lệnh |
 | --- | --- | --- |
-| Website + API | Cloudflare Worker `sound-db`, Custom Domain `sound.tsudev.com` | `npm run deploy` |
+| Website + API | Cloudflare Worker `sound-db`, Custom Domain `sound.tsumind.com` | `npm run deploy` |
 | Cơ sở dữ liệu | Cloudflare D1 `sound-db`, vùng `apac` | migration tự áp trong `deploy` |
 | App | GitHub Releases (`.github/workflows/release.yml`) | đẩy tag `v<phiên bản>` |
 
@@ -17,8 +17,8 @@ openssl rand -base64 24 | npx wrangler secret put IP_HASH_SALT --config services
 npm run deploy
 ```
 
-Token Cloudflare cần quyền: Workers Scripts Edit, Workers Routes Edit (zone tsudev.com), D1 Edit, DNS Edit (zone
-tsudev.com - để Custom Domain tự tạo bản ghi). Đặt bằng `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` trong shell,
+Token Cloudflare cần quyền: Workers Scripts Edit, Workers Routes Edit (zone tsumind.com), D1 Edit, DNS Edit (zone
+tsumind.com - để Custom Domain tự tạo bản ghi). Đặt bằng `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` trong shell,
 không ghi vào repo.
 
 Nhận token/secret từ chủ dự án (phiếu SEC1): KHÔNG dán vào chat, tệp hay lệnh `!`. Agent chạy `tsu-nhan-bi-mat` (nền),
@@ -33,7 +33,7 @@ tsu-nhan-bi-mat --min 35 --max 90 --stdout | gh secret set CLOUDFLARE_API_TOKEN 
 
 Đọc giá trị đã lưu: `set -a; . ~/.config/tsumind/cloudflare.env; set +a` - không `cat`, không đưa vào tham số lệnh.
 
-Đăng ký client OIDC ở TsuDEV (chỉ OWNER, chèn bảng - TsuDEV `docs/auth.md` mục 8):
+Đăng ký client OIDC ở TsuMIND (chỉ OWNER, chèn bảng - TsuMIND `docs/auth.md` mục 8):
 
 ```sql
 INSERT INTO "OAuthClient" (id, name, "redirectUris", "postLogoutRedirectUris", scopes)
@@ -43,11 +43,11 @@ VALUES ('sounddb', 'Sound Db', ARRAY['https://sound.tsudev.com/auth/callback', '
 ## 3. Nghiệm thu sau mỗi lần triển khai
 
 ```bash
-curl -s https://sound.tsudev.com/api/v1/health                     # {"ok":true,...}
-curl -sI https://sound.tsudev.com/do/ | grep -i content-security   # có 'wasm-unsafe-eval', đúng MỘT dòng
-curl -sI https://sound.tsudev.com/ | grep -i content-security      # KHÔNG có wasm-unsafe-eval
-curl -s -o /dev/null -w '%{http_code}\n' https://sound.tsudev.com/api/v1/me   # 401
-curl -sI https://sound.tsudev.com/auth/web/start | grep -i '^location: https://tsudev'   # (sau khi đăng ký client)
+curl -s https://sound.tsumind.com/api/v1/health                     # {"ok":true,...}
+curl -sI https://sound.tsumind.com/do/ | grep -i content-security   # có 'wasm-unsafe-eval', đúng MỘT dòng
+curl -sI https://sound.tsumind.com/ | grep -i content-security      # KHÔNG có wasm-unsafe-eval
+curl -s -o /dev/null -w '%{http_code}\n' https://sound.tsumind.com/api/v1/me   # 401
+curl -sI https://sound.tsumind.com/auth/web/start | grep -i '^location: https://tsudev'   # (sau khi đăng ký client)
 ```
 
 Mã 200 không chứng minh trang có nội dung: mở `/do/`, bấm Bắt đầu đo, thấy số nhảy.
@@ -68,7 +68,7 @@ Mã 200 không chứng minh trang có nội dung: mở `/do/`, bấm Bắt đầ
 | `apps/app/android/key.properties` | trong repo, gitignore, 600 | Gradle đọc khi dựng release tại máy; CI tự tạo từ 4 secret Environment `release` |
 | ~~Khoá RP~~ | ĐÃ GỠ 04/12/2026 (ADR-0010, XK-0003): xoá tệp cục bộ + secret Worker `RP_PRIVATE_JWK` | Quyền lợi Pro không còn qua máy chủ |
 
-Ký thử (không in bí mật): `set -a; . ~/.config/tsumind/sound-db-upload.env; set +a`, rồi `jarsigner -keystore "$ANDROID_KEYSTORE"
+Ký thử (không in bí mật): `set -a; . ~/.config/tsumind/sound-db-upload-202612.env; set +a`, rồi `jarsigner -keystore "$ANDROID_KEYSTORE"
 -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD -signedjar mau-signed.jar mau.jar "$ANDROID_KEY_ALIAS"`
 và `keytool -printcert -jarfile mau-signed.jar` phải ra đúng SHA-256 ở trên.
 

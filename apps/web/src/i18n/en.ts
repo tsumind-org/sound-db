@@ -11,9 +11,9 @@ export const en: Dict = {
     menu: { do: 'Measure on the web', huongDan: 'Guide', baoMat: 'Security', taiKhoan: 'Account' },
     maNguon: 'Source code',
     taiVe: 'Download',
-    gioiThieu: `Sound Db is the sound meter of the TsuDEV ecosystem, open source under the
+    gioiThieu: `Sound Db is the sound meter of the TsuMIND ecosystem, open source under the
       <a href="${REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 license</a>.`,
-    heSinhThai: 'TsuDEV ecosystem',
+    heSinhThai: 'TsuMIND ecosystem',
     dieuKhoan: 'Terms of use',
     riengTu: 'Privacy policy',
     sanPhamKhac: 'Other products',
@@ -31,8 +31,8 @@ export const en: Dict = {
     veTrangChu: 'Back to home',
   },
   chu: {
-    moTa: 'Sound Db: an accurate sound meter for Android, iOS, Windows, macOS, Linux and the web. Measure dB, frequency spectrum, octaves, pitch, noise dose.',
-    nhan: 'A TsuDEV product',
+    moTa: 'Sound Db: an accurate sound meter for Windows, Android and the web browser. Measure dB level, frequency spectrum, octaves, pitch, noise dose.',
+    nhan: 'A TsuMIND product',
     tieuDe: 'Measure sound <span class="nhan-mau">accurately</span>, on every device',
     dan: `Sound Db measures sound level, frequency spectrum, octave bands and pitch right on your device. Audio never
       leaves the device, and measurement history stays on your device. Free, open source, no ads.`,
@@ -153,12 +153,12 @@ export const en: Dict = {
     chuaCo: 'Not yet / not applicable',
     thieu: {
       E8: 'not yet - the Windows build is not Authenticode-signed; no SignPath Foundation application has been filed (the project owner must fill in the form and confirm by email). SHA-256 and provenance attestation above apply meanwhile.',
-      E9: 'not filed - Sound Db does not sell anything on its website; filing is handled by tsudev.com for the whole ecosystem.',
+      E9: 'not filed - Sound Db does not sell anything on its website; filing is handled by tsumind.com for the whole ecosystem.',
     },
   },
   baoMat: {
     tieuDe: 'Security and privacy',
-    moTa: 'How Sound Db protects your data: audio never leaves the device, TsuDEV sign-in with PKCE, encrypted tokens, automatic data deletion and vulnerability reports.',
+    moTa: 'How Sound Db protects your data: audio never leaves the device, TsuMIND sign-in with PKCE, encrypted tokens, automatic data deletion and vulnerability reports.',
     noiDung: `
     <h2>What data is collected</h2>
     <ul>
@@ -172,7 +172,7 @@ export const en: Dict = {
       <li>No ad tracking, no location, no selling of data.</li>
     </ul>
     <h2>Sign-in</h2>
-    <p>Sound Db stores no passwords. You sign in with a TsuDEV account (Google, GitHub or email) through OpenID Connect with
+    <p>Sound Db stores no passwords. You sign in with a TsuMIND account (Google, GitHub or email) through OpenID Connect with
       PKCE in the system browser, never in an embedded frame. Refresh tokens live in the OS secret store and rotate after every
       use; if a used token is replayed, that device is signed out immediately.</p>
     <h2>Your rights</h2>
@@ -187,25 +187,22 @@ export const en: Dict = {
   },
   dangNhap: {
     tieuDe: 'Sign in',
-    moTa: 'Sign in to Sound Db with your TsuDEV account (Google, GitHub or email) to show your Pro badge and manage devices. Optional: measuring needs no sign-in.',
+    moTa: 'Sign in to Sound Db with your TsuMIND account (Google, GitHub or email) to show your Pro badge and manage devices. Optional: measuring needs no sign-in.',
     loi: 'Sign-in failed or was cancelled. Please try again.',
-    dan: `Signing in is optional: it shows your TsuMIND Pro badge and lets you manage devices. Measurement history stays on your device. The tsudev.com sign-in
-      page lets you choose <strong>Google</strong>, <strong>GitHub</strong> or a <strong>TsuDEV account</strong>.`,
-    tiepTuc: 'Continue with TsuDEV account',
-    chuaCo: 'No account yet? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Register at tsudev.com</a>.',
+    dan: `Signing in is optional: it shows your TsuMIND Pro badge and lets you manage devices. Measurement history stays on your device. The tsumind.com sign-in
+      page lets you choose <strong>Google</strong>, <strong>GitHub</strong> or a <strong>TsuMIND account</strong>.`,
+    tiepTuc: 'Continue with TsuMIND account',
+    chuaCo: 'No account yet? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Register at tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
   },
   taiVe: {
     tieuDe: 'Download',
-    moTa: 'Download Sound Db for Android, iOS, Windows, macOS and Linux. Every installer comes with a published SHA-256 so you can verify it before installing.',
+    moTa: 'Download Sound Db for Windows and Android, or measure in your browser. Every installer comes with a published SHA-256 so you can verify it before installing.',
     h1: 'Download Sound Db',
     banMoi: 'Latest version: <strong>{v}</strong>. Every build is produced automatically on GitHub Actions from the public source code, with SHA-256 and provenance attestation. Prefer not to install? <a href="/en/do/">Measure in your browser</a>.',
     cot: ['Platform', 'Requirements', 'Channel'],
     nenTang: [
       ['Windows', 'Windows 10/11 x64', '.zip file, extract and run sound_db.exe'],
-      ['macOS', 'macOS 12 or later (Intel and Apple Silicon)', '.zip with Sound Db.app (not Apple-signed yet: right-click > Open)'],
-      ['Linux', 'x64 (Debian 12, Ubuntu 22.04, Fedora or later)', 'APT/DNF package (see Install from the command line) or .tar.gz file'],
       ['Android', 'Android 7.0 or later (arm64 and x86_64)', 'Signed .apk on the releases page (allow installing from unknown sources). If you have a version older than 26.12.1101: export your data in Settings › Backup, uninstall it, then install again (the signing key changed)'],
-      ['iOS and iPadOS', 'iOS 15 or later', 'App Store - in preparation'],
     ],
     moPhatHanh: 'Open the releases page',
     caiBangLenh: 'Install from the command line',
@@ -228,7 +225,7 @@ export const en: Dict = {
     goi: 'TsuMIND Pro plan',
     proTrenThietBi: 'TsuMIND Pro is checked inside the app (a .tsulic license or the app store), not tied to an account. After buying on the web you receive a .tsulic file to import into the app.',
     mienPhi: `Sound Db is free, with every feature; measurement history stays on your device and is never sent to the
-          internet. TsuMIND Pro is an optional way to support the author, and your account gets the Pro badge. Buy on tsudev.com.`,
+          internet. TsuMIND Pro is an optional way to support the author, and your account gets the Pro badge. Buy on tsumind.com.`,
     xemPro: 'See Pro plan',
     ungHo: 'Support the author',
     taiJson: 'Download account data (JSON)',

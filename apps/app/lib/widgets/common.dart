@@ -117,19 +117,19 @@ class NoticeBanner extends StatelessWidget {
 void showMessage(BuildContext context, String text) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text), behavior: SnackBarBehavior.floating));
 
-/// Dấu hiệu TsuDEV đặt trước mọi liên kết tới tsudev.com (tsudev-standards v5.1.0 BRAND_ASSETS 4.1.0): >= 16 px,
-/// nhãn trợ năng "TsuDEV". Ảnh sinh bởi apps/web/scripts/brand-assets.mjs (cùng nguồn chân trang web).
-class TsuDevMark extends StatelessWidget {
-  const TsuDevMark({super.key, this.size = 20});
+/// Dấu hiệu TsuMIND đặt trước mọi liên kết tới tsumind.com (tsumind-standards v5.1.0 BRAND_ASSETS 4.1.0): >= 16 px,
+/// nhãn trợ năng "TsuMIND". Ảnh sinh bởi apps/web/scripts/brand-assets.mjs (cùng nguồn chân trang web).
+class TsuMindMark extends StatelessWidget {
+  const TsuMindMark({super.key, this.size = 20});
 
   final double size;
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/brand/tsudev-mark.png',
+    'assets/brand/tsumind-mark.png',
     width: size,
     height: size,
-    semanticLabel: 'TsuDEV',
+    semanticLabel: 'TsuMIND',
     filterQuality: FilterQuality.medium,
   );
 }

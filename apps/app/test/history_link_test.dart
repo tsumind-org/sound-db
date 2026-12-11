@@ -1,4 +1,4 @@
-// Đồng bộ Lịch sử qua Tsu Link (PLAN Phase S6, ADR-0011, LOCAL_SYNC.md mục 10 phần CRDT): kho tsulink giả trong bộ nhớ
+// Đồng bộ Lịch sử qua TsuLink (PLAN Phase S6, ADR-0011, LOCAL_SYNC.md mục 10 phần CRDT): kho tsulink giả trong bộ nhớ
 // (LWW theo mốc ghi như HLC của tsulink) - mạng, ghép đôi, mật mã thật kiểm ở `history_link_native_test.dart`.
 import 'dart:async';
 import 'dart:convert';
@@ -175,7 +175,7 @@ void main() {
     expect(a.records.writes, 2);
   });
 
-  test('hồ sơ hiệu chuẩn KHÔNG đi qua Tsu Link (gắn micro từng máy)', () async {
+  test('hồ sơ hiệu chuẩn KHÔNG đi qua TsuLink (gắn micro từng máy)', () async {
     final a = await _Device.open();
     await a.store.saveCalibration(
       CalibrationProfile(id: 'c1', name: 'Micro trong', offsetDb: 1.5, method: 'manual', updatedAt: DateTime.utc(2026)),

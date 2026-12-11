@@ -491,7 +491,7 @@ abstract class AppLocalizations {
   /// No description provided for @versionLine.
   ///
   /// In vi, this message translates to:
-  /// **'Phiên bản {version} · Một sản phẩm của TsuDEV'**
+  /// **'Phiên bản {version} · Một sản phẩm của TsuMIND'**
   String versionLine(String version);
 
   /// No description provided for @proUntil.
@@ -1118,11 +1118,11 @@ abstract class AppLocalizations {
   /// **'Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.'**
   String get proPlaySoon;
 
-  /// No description provided for @supportTsudev.
+  /// No description provided for @supportTsuMind.
   ///
   /// In vi, this message translates to:
   /// **'Ủng hộ tác giả'**
-  String get supportTsudev;
+  String get supportTsuMind;
 
   /// No description provided for @proPayNote.
   ///

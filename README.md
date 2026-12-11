@@ -2,13 +2,13 @@
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16974/badge)](https://www.bestpractices.dev/projects/16974)
 
-Máy đo âm thanh chính xác của hệ sinh thái [TsuDEV](https://tsudev.com): mức âm (dB) theo IEC 61672-1, phổ
+Máy đo âm thanh chính xác của hệ sinh thái [TsuMIND](https://tsumind.com): mức âm (dB) theo IEC 61672-1, phổ
 tần số FFT, phổ đồ, dải octave 1/1 và 1/3 (IEC 61260-1), cao độ/nốt nhạc, liều tiếp xúc tiếng ồn, bộ phát tín
-hiệu và hiệu chuẩn - trên **Android, iOS, Windows, macOS, Linux** và **trình duyệt**.
+hiệu và hiệu chuẩn - trên **Windows, Android** và **trình duyệt**.
 Miễn phí, mã nguồn mở; dữ liệu đo chỉ ở trên thiết bị của bạn (ADR-0009). TsuMIND Pro là tuỳ chọn để ủng hộ tác giả
 (huy hiệu Pro trên tài khoản), không mở khoá chức năng đo nào.
 
-- Website: <https://sound.tsudev.com> · máy đo trên web: <https://sound.tsudev.com/do/>
+- Website: <https://sound.tsumind.com> · máy đo trên web: <https://sound.tsumind.com/do/>
 - Hạng sản phẩm: **B - app có kết nối** (`.standards/docs/AUTH_AND_ACCOUNT.md` mục 1): mọi chức năng đo chạy
   ngoại tuyến ở chế độ khách; đăng nhập chỉ để hiện huy hiệu TsuMIND Pro.
 - Giấy phép: [Apache 2.0](LICENSE).
@@ -21,7 +21,7 @@ Miễn phí, mã nguồn mở; dữ liệu đo chỉ ở trên thiết bị củ
 | `packages/dsp-dart` | Bản Dart của lõi, phải khớp `conformance/vectors.json` | Dart |
 | `apps/app` | App di động + desktop | Flutter 3.47.9 (`.fvmrc`) |
 | `apps/web` | Website + máy đo trên trình duyệt + bảng điều khiển tài khoản | Astro, TypeScript |
-| `services/sync-api` | Đăng nhập (RP OIDC của tsudev.com), token app, quyền lợi Pro (không giữ dữ liệu đo); phục vụ luôn website tĩnh | Cloudflare Workers + D1, Hono |
+| `services/sync-api` | Đăng nhập (RP OIDC của tsumind.com), token app, quyền lợi Pro (không giữ dữ liệu đo); phục vụ luôn website tĩnh | Cloudflare Workers + D1, Hono |
 | `tokens/` | Khối token riêng (bảng đen tuyền + xanh logo, màu biểu đồ) ghép lên `.standards/tokens` | JSON |
 
 Kiến trúc và lý do chọn: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Phương pháp đo và giới hạn:
@@ -57,7 +57,7 @@ Bí mật thật (Cloudflare, khoá ký...) chỉ nhận bằng `tsu-nhan-bi-mat
 ## Cổng kiểm
 
 ```bash
-./scripts/check-standards.sh                 # quy ước tsudev
+./scripts/check-standards.sh                 # quy ước tsumind
 ./scripts/sync-standards.sh --check          # bản sao .standards/ còn nguyên vẹn
 node scripts/build-tokens.mjs --check        # token sinh ra khớp nguồn + tương phản WCAG AA
 node apps/web/scripts/brand-assets.mjs --check
@@ -65,15 +65,15 @@ node apps/web/scripts/brand-assets.mjs --check
 
 ## English summary
 
-Sound Db (Apache-2.0) is the precision sound level meter of the [TsuDEV](https://tsudev.com) ecosystem: sound level
+Sound Db (Apache-2.0) is the precision sound level meter of the [TsuMIND](https://tsumind.com) ecosystem: sound level
 (dB) per IEC 61672-1 with A/C/Z frequency and Fast/Slow/Impulse time weightings, Leq, percentiles and noise dose,
 FFT spectrum and spectrogram, 1/1 and 1/3 octave bands per IEC 61260-1, pitch/note detection, a signal generator and
-calibration - on Android, iOS, Windows, macOS, Linux and in the browser (<https://sound.tsudev.com>).
+calibration - on Windows, Android and in the browser (<https://sound.tsumind.com>).
 
 - **One DSP, two implementations**: the Rust core in `packages/dsp-core` is the reference (also compiled to
   WebAssembly for the web meter); the Dart port in `packages/dsp-dart` used by the Flutter app must reproduce the
   Rust conformance vectors (`conformance/vectors.json`), checked in CI.
-- **Offline first**: every measurement works without an account; signing in with a TsuDEV account (OIDC against
-  tsudev.com) only shows the optional TsuMIND Pro badge. Measurement data never leaves the device (ADR-0009).
+- **Offline first**: every measurement works without an account; signing in with a TsuMIND account (OIDC against
+  tsumind.com) only shows the optional TsuMIND Pro badge. Measurement data never leaves the device (ADR-0009).
 - **Free and open source**: TsuMIND Pro is a voluntary way to support the author; it unlocks no measurement feature.
 - **Build and test**: see [CONTRIBUTING.md](CONTRIBUTING.md) (English). Security: [SECURITY.md](SECURITY.md).

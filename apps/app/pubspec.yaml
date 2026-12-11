@@ -1,5 +1,5 @@
 name: sound_db
-description: "Sound Db - máy đo âm thanh chính xác của hệ sinh thái TsuDEV"
+description: "Sound Db - máy đo âm thanh chính xác của hệ sinh thái TsuMIND"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -107,7 +107,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/icon-512.png
-    - assets/brand/tsudev-mark.png
+    - assets/brand/tsumind-mark.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

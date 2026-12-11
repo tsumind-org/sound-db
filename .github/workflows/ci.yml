@@ -24,6 +24,10 @@ jobs:
         with: { persist-credentials: false }
       - run: ./scripts/check-standards.sh
       - run: ./scripts/sync-standards.sh --check
+      - name: Quy ước đặt tên TsuMIND (HD-0007, NAMING_CONVENTION mục 14)
+        run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
+      - name: Không hiển thị nền tảng đã dừng (HD-0174, ADR-0009)
+        run: python3 -I .standards/scripts/check-nen-tang-dung.py apps/web/src apps/app/lib/l10n/app_vi.arb README.md
       - name: Tài sản nhận diện bắt buộc (BRAND_ASSETS.md mục 12)
         run: |
           set -e

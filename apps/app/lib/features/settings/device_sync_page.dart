@@ -8,7 +8,7 @@ import '../../link/history_link_controller.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/qr_scan_page.dart';
 
-/// Cài đặt › Đồng bộ thiết bị (PLAN Phase S6, ADR-0011): màn chung `TsuLinkSyncScreen` của tsumind_ui trên kho Tsu Link
+/// Cài đặt › Đồng bộ thiết bị (PLAN Phase S6, ADR-0011): màn chung `TsuLinkSyncScreen` của tsumind_ui trên kho TsuLink
 /// của máy này. Kho mở lần đầu khi người dùng vào màn; cổng mạng chỉ mở khi màn đang hiện (LOCAL_SYNC L4).
 class DeviceSyncPage extends StatefulWidget {
   const DeviceSyncPage({super.key});

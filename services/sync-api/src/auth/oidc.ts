@@ -4,7 +4,7 @@ import type { Env } from '../env';
 import { ApiError } from '../lib/errors';
 
 /**
- * Bên tin cậy (RP) OIDC của tsudev.com. Chỉ Authorization Code + PKCE S256,
+ * Bên tin cậy (RP) OIDC của tsumind.com. Chỉ Authorization Code + PKCE S256,
  * client công khai `sounddb`, redirect `${PUBLIC_ORIGIN}/auth/callback` (tsudev giữ thêm callback của tên cũ - ADR-0007).
  * Cấu hình đọc từ discovery (không ghi cứng endpoint); JWKS cache theo `kid`,
  * gặp `kid` lạ thì tải lại (tối đa 1 lần/phút) - AUTH_AND_ACCOUNT.md mục 2.
@@ -35,7 +35,7 @@ const JWKS_MIN_REFRESH = 60 * 1000;
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetcher(url, { ...init, signal: AbortSignal.timeout(10_000) });
-  if (!res.ok) throw new ApiError(502, 'idp_unavailable', `Máy chủ tài khoản TsuDEV trả lỗi ${res.status}.`);
+  if (!res.ok) throw new ApiError(502, 'idp_unavailable', `Máy chủ tài khoản TsuMIND trả lỗi ${res.status}.`);
   return (await res.json()) as T;
 }
 
@@ -102,7 +102,7 @@ export async function exchangeCode(env: Env, code: string, verifier: string, non
     }).toString(),
     signal: AbortSignal.timeout(10_000),
   });
-  if (!res.ok) throw new ApiError(401, 'idp_rejected', 'tsudev.com từ chối mã đăng nhập (có thể đã hết hạn). Hãy thử lại.');
+  if (!res.ok) throw new ApiError(401, 'idp_rejected', 'tsumind.com từ chối mã đăng nhập (có thể đã hết hạn). Hãy thử lại.');
   const tokens = (await res.json()) as { id_token?: string; access_token?: string };
   if (!tokens.id_token || !tokens.access_token) throw new ApiError(502, 'idp_bad_response', 'Phản hồi đăng nhập thiếu token.');
 
@@ -146,5 +146,5 @@ export async function exchangeCode(env: Env, code: string, verifier: string, non
 }
 
 function invalidToken() {
-  return new ApiError(401, 'invalid_id_token', 'Không xác minh được danh tính trả về từ tsudev.com.');
+  return new ApiError(401, 'invalid_id_token', 'Không xác minh được danh tính trả về từ tsumind.com.');
 }

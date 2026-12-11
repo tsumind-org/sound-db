@@ -3,7 +3,7 @@ import 'dart:convert';
 import '../data/database.dart';
 import '../data/models.dart';
 
-/// Một thay đổi trong nhật ký của kho Tsu Link máy này (gồm thay đổi nhận từ máy khác).
+/// Một thay đổi trong nhật ký của kho TsuLink máy này (gồm thay đổi nhận từ máy khác).
 typedef LinkRecordChange = ({int seq, String table, String key, String? valueJson});
 
 /// Phần kho bản ghi của `LinkNode` mà [HistoryLink] cần - tách ra để test không cần thư viện gốc.
@@ -15,12 +15,12 @@ abstract interface class LinkRecords {
   Future<List<LinkRecordChange>> changesAfter(int after, int limit);
 }
 
-/// Nối Lịch sử (bảng `sessions` của [LocalStore]) với kho bản ghi Tsu Link (ADR-0011).
+/// Nối Lịch sử (bảng `sessions` của [LocalStore]) với kho bản ghi TsuLink (ADR-0011).
 ///
-/// - Chỉ phiên đo đi qua Tsu Link; hồ sơ hiệu chuẩn gắn với micro của từng máy nên ở lại.
+/// - Chỉ phiên đo đi qua TsuLink; hồ sơ hiệu chuẩn gắn với micro của từng máy nên ở lại.
 /// - Xung đột: "ghi sau thắng" theo `updated_at` của app (như nhập `.tsubak`); xoá là bia mộ `deleted: true` có
 ///   `updated_at`, nên xoá và sửa đồng thời cũng xét theo mốc đó.
-/// - Đẩy: phiên `dirty` (lần đầu: mọi phiên) ghi vào bảng [table], trừ khi kho Tsu Link đã có bản cùng hoặc mới hơn.
+/// - Đẩy: phiên `dirty` (lần đầu: mọi phiên) ghi vào bảng [table], trừ khi kho TsuLink đã có bản cùng hoặc mới hơn.
 /// - Kéo: đọc nhật ký sau số thứ tự đã kéo, áp qua [LocalStore.applyRemoteAll]; bản hỏng/lạ bị bỏ qua. Kho tsulink chọn
 ///   theo thứ tự ghi (HLC) chứ không theo `updated_at`: bản cũ hơn ghi sau có thể đè bản mới trong kho chung. Khi kéo
 ///   thấy bản ở máy này mới hơn ⇒ đánh dấu đẩy lại ([needsRepair]), vòng đồng bộ kế tiếp sửa kho chung.
@@ -30,7 +30,7 @@ class HistoryLink {
   final LocalStore store;
   final LinkRecords records;
 
-  /// Bảng trong kho Tsu Link.
+  /// Bảng trong kho TsuLink.
   static const table = 'session';
 
   /// Khuôn bản ghi trên dây (đổi khuôn ⇒ tăng `schemaVersion` khi mở `LinkNode`, LOCAL_SYNC L5).
@@ -41,7 +41,7 @@ class HistoryLink {
   static const _pageSize = 500;
   static const _maxIdLength = 64;
 
-  /// Đẩy thay đổi của máy này vào kho Tsu Link; trả số bản đã ghi.
+  /// Đẩy thay đổi của máy này vào kho TsuLink; trả số bản đã ghi.
   Future<int> push() async {
     final seeded = await store.getValue(seededKey) == '1';
     final list = await store.sessionsToPush(all: !seeded);
@@ -59,7 +59,7 @@ class HistoryLink {
     return written;
   }
 
-  /// Áp thay đổi mới trong kho Tsu Link vào Lịch sử; trả số phiên đã áp.
+  /// Áp thay đổi mới trong kho TsuLink vào Lịch sử; trả số phiên đã áp.
   Future<int> pull() async {
     var after = int.tryParse(await store.getValue(pulledSeqKey) ?? '') ?? 0;
     var applied = 0;

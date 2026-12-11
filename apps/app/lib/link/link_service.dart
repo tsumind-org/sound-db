@@ -34,7 +34,7 @@ class NodeRecords implements LinkRecords {
   ];
 }
 
-/// Mở kho Tsu Link của Sound Db (ADR-0011) một lần, khi người dùng mở màn Đồng bộ thiết bị.
+/// Mở kho TsuLink của Sound Db (ADR-0011) một lần, khi người dùng mở màn Đồng bộ thiết bị.
 ///
 /// Danh tính thiết bị (chứng thư + khoá riêng ECDSA P-256) và khoá kho 32 byte (kho mã hoá - ADR-0007 của tsulink) nằm
 /// trong kho bí mật hệ điều hành (AndroidKeyStore/DPAPI qua `flutter_secure_storage`); thư mục dữ liệu chỉ chứa bản mã.
@@ -114,7 +114,7 @@ class LinkService {
     return key;
   }
 
-  /// "Xoá dữ liệu cục bộ": đóng kho, xoá kho Tsu Link (bản sao Lịch sử, thiết bị đã ghép) và danh tính, để lần đồng bộ
+  /// "Xoá dữ liệu cục bộ": đóng kho, xoá kho TsuLink (bản sao Lịch sử, thiết bị đã ghép) và danh tính, để lần đồng bộ
   /// sau không kéo lại phiên đã xoá từ kho cũ.
   Future<void> wipe() async {
     final c = _controller;

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.g.dart';
 
-/// Mặt đồng hồ mức âm - bố cục chữ ký `do-luong` của Sound Db (tsudev-standards v5.0.0, DESIGN_SYSTEM 1.2.2):
+/// Mặt đồng hồ mức âm - bố cục chữ ký `do-luong` của Sound Db (tsumind-standards v5.0.0, DESIGN_SYSTEM 1.2.2):
 /// cung 0..130 dB quét 240°, vành ngoài tô vùng an toàn / lưu ý / nguy hại theo [SdbMeterZones], cung mức hiện tại
 /// bằng màu nhấn của sản phẩm. [child] (số đo lớn) đặt ở tâm. Cùng hình học với mặt đồng hồ ở trang chủ website.
 class LevelDial extends StatelessWidget {

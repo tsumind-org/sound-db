@@ -1,8 +1,8 @@
 {
   "fields": {
     "name": "Sound Db",
-    "description": "Precision sound level meter of the TsuDEV ecosystem (IEC 61672-1 levels, FFT spectrum, octave bands, pitch, noise dose) for Android, iOS, Windows, macOS, Linux and the web (Apache-2.0).",
-    "homepage_url": "https://sound.tsudev.com"
+    "description": "Precision sound level meter of the TsuMIND ecosystem (IEC 61672-1 levels, FFT spectrum, octave bands, pitch, noise dose) for Android, iOS, Windows, macOS, Linux and the web (Apache-2.0).",
+    "homepage_url": "https://sound.tsumind.com"
   },
   "criteria": {
     "description_good": [
@@ -43,7 +43,7 @@
     ],
     "sites_https": [
       "Met",
-      "The project is on GitHub (https://github.com/tsumind-org/sound-db) and the website https://sound.tsudev.com, both HTTPS only (the website sends HSTS max-age=63072000; includeSubDomains; preload)."
+      "The project is on GitHub (https://github.com/tsumind-org/sound-db) and the website https://sound.tsumind.com, both HTTPS only (the website sends HSTS max-age=63072000; includeSubDomains; preload)."
     ],
     "discussion": [
       "Met",
@@ -79,7 +79,7 @@
     ],
     "version_semver": [
       "Unmet",
-      "Releases use calendar versioning YY.M.DDNN (TsuDEV VERSIONING.md, section 2) instead of Semantic Versioning, because the app ships to app stores and package managers on many platforms at once; the scheme is documented in CONTRIBUTING.md."
+      "Releases use calendar versioning YY.M.DDNN (TsuMIND VERSIONING.md, section 2) instead of Semantic Versioning, because the app ships to app stores and package managers on many platforms at once; the scheme is documented in CONTRIBUTING.md."
     ],
     "version_tags": [
       "Met",
@@ -203,7 +203,7 @@
     ],
     "crypto_working": [
       "Met",
-      "No broken or weak algorithms (MD5, SHA-1, DES, RC4, ECB) are used; JWT verification accepts only ES256 (tsudev.com tokens) or HS256 (own access tokens)."
+      "No broken or weak algorithms (MD5, SHA-1, DES, RC4, ECB) are used; JWT verification accepts only ES256 (tsumind.com tokens) or HS256 (own access tokens)."
     ],
     "crypto_weaknesses": [
       "Met",
@@ -211,11 +211,11 @@
     ],
     "crypto_pfs": [
       "Met",
-      "The app and website only talk to https endpoints using the platform TLS stack. sound.tsudev.com and tsudev.com run behind Cloudflare, which negotiates TLS 1.3 (always ephemeral ECDHE) with current clients (measured 2026-11-21: TLSv1.3 TLS_AES_256_GCM_SHA384); the edge still accepts some legacy TLS 1.2 RSA-key-exchange suites for old clients."
+      "The app and website only talk to https endpoints using the platform TLS stack. sound.tsumind.com and tsumind.com run behind Cloudflare, which negotiates TLS 1.3 (always ephemeral ECDHE) with current clients (measured 2026-11-21: TLSv1.3 TLS_AES_256_GCM_SHA384); the edge still accepts some legacy TLS 1.2 RSA-key-exchange suites for old clients."
     ],
     "crypto_password_storage": [
       "N/A",
-      "The project does not store user passwords. Sign-in is delegated to tsudev.com through OIDC; the server keeps only SHA-256 hashes of opaque refresh tokens."
+      "The project does not store user passwords. Sign-in is delegated to tsumind.com through OIDC; the server keeps only SHA-256 hashes of opaque refresh tokens."
     ],
     "crypto_random": [
       "Met",
@@ -223,7 +223,7 @@
     ],
     "delivery_mitm": [
       "Met",
-      "Releases are delivered over HTTPS only (GitHub Releases, sound.tsudev.com, Scoop/Homebrew/APT/RPM channels) with SHA256SUMS and GitHub build provenance attestations: https://github.com/tsumind-org/sound-db/releases"
+      "Releases are delivered over HTTPS only (GitHub Releases, sound.tsumind.com, Scoop/Homebrew/APT/RPM channels) with SHA256SUMS and GitHub build provenance attestations: https://github.com/tsumind-org/sound-db/releases"
     ],
     "delivery_unsigned": [
       "Met",

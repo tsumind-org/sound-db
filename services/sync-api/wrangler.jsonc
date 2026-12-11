@@ -1,7 +1,7 @@
 // sound.tsumind.com: MỘT Worker phục vụ cả website tĩnh (apps/web/dist) lẫn API.
 // /api/* và /auth/* chạy mã Worker trước; mọi đường khác là tệp tĩnh (0 lượt gọi Worker
-// tính phí). Cùng khung với lotus/swico/trafficmonitor.tsudev.com (Workers Static Assets,
-// Custom Domain tự tạo DNS + chứng chỉ trong zone tsudev.com).
+// tính phí). Cùng khung với lotus/swico/trafficmonitor.tsumind.com (Workers Static Assets,
+// Custom Domain tự tạo DNS + chứng chỉ trong zone tsumind.com).
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "sound-db",

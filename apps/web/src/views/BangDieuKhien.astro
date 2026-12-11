@@ -5,7 +5,7 @@ import { duongDan as dd, t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const v = t(lang).bang;
-import DauTsuDev from '../components/DauTsuDev.astro';
+import DauTsuMind from '../components/DauTsuMind.astro';
 ---
 <Trang lang={lang} tieuDe={v.tieuDe} moTa={v.moTa} duongDan="/bang-dieu-khien/" anChiMuc>
   <div class="khung van-ban" id="bang">
@@ -24,8 +24,8 @@ import DauTsuDev from '../components/DauTsuDev.astro';
         <p id="trang-thai-pro">{v.proTrenThietBi}</p>
         <p class="mo">{v.mienPhi}</p>
         <p class="hang-nut">
-          <a class="nut nut--chinh nut--nho" href="https://tsumind.com/pro?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuDev />{v.xemPro}</a>
-          <a class="nut nut--phu nut--nho" href="https://tsumind.com/ung-ho?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuDev />{v.ungHo}</a>
+          <a class="nut nut--chinh nut--nho" href="https://tsumind.com/pro?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuMind />{v.xemPro}</a>
+          <a class="nut nut--phu nut--nho" href="https://tsumind.com/ung-ho?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuMind />{v.ungHo}</a>
         </p>
       </section>
       <p class="hang-nut">

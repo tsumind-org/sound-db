@@ -220,7 +220,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String versionLine(String version) {
-    return 'Phiên bản $version · Một sản phẩm của TsuDEV';
+    return 'Phiên bản $version · Một sản phẩm của TsuMIND';
   }
 
   @override
@@ -596,7 +596,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.';
 
   @override
-  String get supportTsudev => 'Ủng hộ tác giả';
+  String get supportTsuMind => 'Ủng hộ tác giả';
 
   @override
   String get proPayNote =>

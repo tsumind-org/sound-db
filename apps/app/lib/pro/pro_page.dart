@@ -103,8 +103,8 @@ class ProPage extends StatelessWidget {
                       TextButton.icon(
                         key: const Key('pro-donate'),
                         onPressed: () => launchUrl(donateUrl, mode: LaunchMode.externalApplication),
-                        icon: const TsuDevMark(),
-                        label: Text(l.supportTsudev),
+                        icon: const TsuMindMark(),
+                        label: Text(l.supportTsuMind),
                       ),
                   ],
                 ),

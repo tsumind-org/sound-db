@@ -2,7 +2,7 @@
 
 _Tiếng Việt: mọi đóng góp đều được chào đón. Bạn có thể viết issue và pull request bằng tiếng Việt hoặc tiếng Anh._
 
-Sound Db is the precision sound level meter of the TsuDEV ecosystem (IEC 61672-1 levels, FFT spectrum, spectrogram,
+Sound Db is the precision sound level meter of the TsuMIND ecosystem (IEC 61672-1 levels, FFT spectrum, spectrogram,
 1/1 and 1/3 octave bands per IEC 61260-1, pitch, noise dose, signal generator) for Android, iOS, Windows, macOS, Linux
 and the web. The repository is a monorepo:
 
@@ -12,7 +12,7 @@ and the web. The repository is a monorepo:
 | `packages/dsp-dart` | Dart port of the core, must match `conformance/vectors.json` | Dart |
 | `apps/app` | Mobile + desktop app | Flutter (version pinned in `.fvmrc`) |
 | `apps/web` | Website, in-browser meter and account dashboard | Astro, TypeScript |
-| `services/sync-api` | Sign-in (OIDC relying party of tsudev.com), app tokens, sync | Cloudflare Workers + D1, Hono |
+| `services/sync-api` | Sign-in (OIDC relying party of tsumind.com), app tokens, sync | Cloudflare Workers + D1, Hono |
 
 Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Measurement method and limits:
 [docs/MEASUREMENT.md](docs/MEASUREMENT.md). Design decisions: [docs/adr/](docs/adr/).
@@ -50,7 +50,7 @@ npm --workspace apps/web run typecheck
 npm --workspace services/sync-api run typecheck
 npm --workspace services/sync-api test        # API tests on the real workerd runtime
 
-# TsuDEV standards
+# TsuMIND standards
 ./scripts/check-standards.sh && ./scripts/sync-standards.sh --check
 ```
 
@@ -78,7 +78,7 @@ Every change goes through a pull request into `main` (direct pushes are blocked 
 
 ## Versioning and releases
 
-Versions are calendar based, `YY.M.DDNN` (for example `26.11.1705`, see the TsuDEV `VERSIONING.md`); each release is
+Versions are calendar based, `YY.M.DDNN` (for example `26.11.1705`, see the TsuMIND `VERSIONING.md`); each release is
 a git tag `v<version>` on `main`. The release workflow builds every platform from the tag and publishes the files with
 `SHA256SUMS` and GitHub build provenance attestations.
 

@@ -205,7 +205,7 @@ export const vi = {
       ['Windows', 'Windows 10/11 x64', 'Tệp .zip, giải nén rồi chạy sound_db.exe'],
       ['macOS', 'macOS 12 trở lên (Intel và Apple Silicon)', 'Tệp .zip chứa Sound Db.app (chưa ký Apple: chuột phải > Mở)'],
       ['Linux', 'x64 (Debian 12, Ubuntu 22.04, Fedora trở lên)', 'Gói APT/DNF (mục Cài bằng lệnh) hoặc tệp .tar.gz'],
-      ['Android', 'Android 7.0 trở lên (arm64 và x86_64)', 'Tệp .apk ký số trên trang phát hành (cho phép cài từ nguồn ngoài)'],
+      ['Android', 'Android 7.0 trở lên (arm64 và x86_64)', 'Tệp .apk ký số trên trang phát hành (cho phép cài từ nguồn ngoài). Đã cài bản trước 26.12.1101: xuất dữ liệu ở Cài đặt › Sao lưu và chuyển máy, gỡ bản cũ rồi cài lại (khoá ký đã đổi)'],
       ['iOS và iPadOS', 'iOS 15 trở lên', 'App Store - đang chuẩn bị'],
     ] as [string, string, string][],
     moPhatHanh: 'Mở trang phát hành',

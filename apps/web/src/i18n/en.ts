@@ -204,7 +204,7 @@ export const en: Dict = {
       ['Windows', 'Windows 10/11 x64', '.zip file, extract and run sound_db.exe'],
       ['macOS', 'macOS 12 or later (Intel and Apple Silicon)', '.zip with Sound Db.app (not Apple-signed yet: right-click > Open)'],
       ['Linux', 'x64 (Debian 12, Ubuntu 22.04, Fedora or later)', 'APT/DNF package (see Install from the command line) or .tar.gz file'],
-      ['Android', 'Android 7.0 or later (arm64 and x86_64)', 'Signed .apk on the releases page (allow installing from unknown sources)'],
+      ['Android', 'Android 7.0 or later (arm64 and x86_64)', 'Signed .apk on the releases page (allow installing from unknown sources). If you have a version older than 26.12.1101: export your data in Settings › Backup, uninstall it, then install again (the signing key changed)'],
       ['iOS and iPadOS', 'iOS 15 or later', 'App Store - in preparation'],
     ],
     moPhatHanh: 'Open the releases page',

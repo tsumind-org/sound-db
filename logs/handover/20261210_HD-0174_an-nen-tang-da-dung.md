@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0174
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, 10/12/2026) - **Đến**: repo này
 - **Thời điểm**: 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ ĐÓNG
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp; làm ở lần phát hành/triển khai website kế
 - **AKB**: không
 
@@ -32,6 +32,6 @@ sạch, không có thẻ/modal/nội dung của hệ điều hành đã dừng. 
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: PR #106 (host sound.tsumind.com, Deploy 48813103682) và PR #108 (đổi TsuDEV⇒TsuMIND, allowlist-legacy.txt, CI check-naming strict + check-nen-tang-dung, trang tải chỉ Windows + Android, sửa DEPLOYMENT.md mục 4.1). Giữ có lý do (TMNC-EXCEPTION/allowlist): `com.tsudev.sounddb` (DL1), `CompanyName`, OIDC `tsudev.com/oidc` + host cũ (gỡ ở P4), khoá lưu cục bộ, `packaging/package.json` id winget/scoop (XD-0002). Phiếu WEB-0029 đã tạo ở `tsumind`.
+- **Ngày**: 11/12/2026
 - **Ghi chú cho phiên gửi**:

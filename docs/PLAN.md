@@ -302,9 +302,9 @@ Mô hình: **Sonnet**.
 
 - [x] (11/12, PR #106, Deploy 48813103682: host mới 200, tên cũ 307) Kiểm `curl -sI https://sound.tsumind.com` (chế độ 6b); chưa gắn ⇒ thêm custom domain vào `wrangler.jsonc` rồi deploy; canonical,
   `og:url`, `sitemap.xml`, `robots.txt` (`Sitemap:` tuyệt đối), link README/app/`packaging` sang `sound.tsumind.com`; tên cũ giữ 301.
-- [ ] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt (ngoại lệ `allowlist-legacy.txt`), bật trong CI;
+- [x] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt (ngoại lệ `allowlist-legacy.txt`), bật trong CI;
   `apps/app/test/tsudev_mark_test.dart`, `DauTsuDev.astro` đổi tên.
-- [ ] Trang tải về: chỉ Windows (`.exe` + `winget install --id <id> -e` / `scoop install tsumind/sound-db`, nút sao chép) + Android; danh
+- [x] Trang tải về: chỉ Windows (`.exe` + `winget install --id <id> -e` / `scoop install tsumind/sound-db`, nút sao chép) + Android; danh
   sách nền tảng là MỘT mảng; CI `check-nen-tang-dung.py apps/web/src apps/app/lib/l10n/app_vi.arb README.md`.
 - [ ] `docs/ARCHITECTURE.md`: "Nền tảng theo giai đoạn" + "Website sản phẩm" (hero, thứ tự khối); `AGENTS.md` B.1 hai dòng (NN1);
   đối chiếu 6 quy tắc `LANGUAGE_SELECTION.md` 5.2 ⇒ khoảng trống ghi Phase mới.

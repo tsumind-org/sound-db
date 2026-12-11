@@ -116,6 +116,7 @@ gh api repos/$R --jq '.security_and_analysis'
 | Repo | Ngày | Phiên | Trước → sau (CS / Dependabot H+C / workflow đỏ / PR / issue) | PR | Còn lại + lý do |
 | --- | --- | --- | --- | --- | --- |
 | tsudev-org/tsudev | 27/11/2026 | CP4a | CodeQL `js/missing-rate-limiting` 19 → 0 (dismiss có kiểm chứng: `@tsudev/ratelimit` `createRateLimit`, `services/auth-service/src/index.ts:885`) | #426 | #139 log-injection, #107 BranchProtection; 6 PR; GitGuardian 41140300 (👤) |
+| tsumind-org/sound-db | 11/12/2026 | P1 | CS 5→1 / Dependabot 1→0 / workflow đỏ 1 (cũ, đã vá) / PR Dependabot 2→0 | #104 | Fuzzing (trung bình) |
 
 ## 5. Bảng điều phối theo mức rủi ro (phiên điều phối giao việc)
 

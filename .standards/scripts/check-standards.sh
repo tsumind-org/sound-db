@@ -404,6 +404,71 @@ if [[ $IS_CENTRAL == 0 && -f packaging/package.json ]] && git rev-parse --git-di
   fi
 fi
 
+# 5l. Android versionCode = YY*10^6 + M*10^4 + DDNN (tháng luôn HAI chữ số, VERSIONING.md mục 2.2.1, phiếu KN-0034). Chỉ repo con có
+# pubspec.yaml `version: YY.M.DDNN+<mã>` hoặc Gradle khai `versionName`/`versionCode` bằng hằng. Lệch = TRƯỢT: viết `YYMDDNN` theo nghĩa
+# đen ở tháng 1-9 ra mã 7 chữ số NHỎ hơn mọi mã tháng 10-12 ⇒ Android/Play coi là hạ cấp, người dùng không cập nhật được.
+if [[ $IS_CENTRAL == 0 ]] && git rev-parse --git-dir >/dev/null 2>&1; then
+  vc_files="$(git -c core.quotePath=false ls-files -- '*pubspec.yaml' '*build.gradle' '*build.gradle.kts' 2>/dev/null || true)"
+  if [[ -n "$vc_files" ]]; then
+    echo
+    echo "5l. Android versionCode (VERSIONING.md mục 2.2.1)"
+    if ! command -v python3 >/dev/null 2>&1; then
+      warn "thiếu python3 - không kiểm được versionCode"
+    elif ! vc_out="$(git -c core.quotePath=false ls-files -z -- '*pubspec.yaml' '*build.gradle' '*build.gradle.kts' | python3 -I -c '
+import re, sys
+VER = re.compile(r"^([0-9]{2})\.([1-9][0-9]?)\.([0-3][0-9][0-9]{2})(?:-(?:beta|rc)\.[0-9]+)?$")
+# Gradle: chỉ nhận dòng hằng trọn vẹn (biểu thức, biến => bỏ qua); ghép versionName/versionCode trong CÙNG khối {...}.
+GN = re.compile(r"^\s*versionName\s*=?\s*\"([^\"]+)\"\s*$")
+GC = re.compile(r"^\s*versionCode\s*=?\s*([0-9]+)\s*$")
+def ma(v):
+    m = VER.match(v)
+    return None if not m else int(m[1]) * 10**6 + int(m[2]) * 10**4 + int(m[3])
+def bo_comment(s):
+    s = re.sub(r"/\*.*?\*/", " ", s, flags=re.S)
+    return re.sub(r"(^|[^:])//.*$", r"\1", s, flags=re.M)
+for f in sys.stdin.buffer.read().decode("utf-8", "replace").split("\0"):
+    if not f:
+        continue
+    try:
+        s = open(f, encoding="utf-8", errors="replace").read()
+    except OSError:
+        continue
+    cap = []
+    if f.endswith("pubspec.yaml"):
+        m = re.search(r"^version:\s*[\"\x27]?([^\s+\"\x27]+)\+([0-9]+)", s, re.M)
+        if m: cap.append((m[1], m[2]))
+    else:
+        khoi, ngan, dem = {}, [0], 0
+        for dong in bo_comment(s).splitlines():
+            n, c = GN.match(dong), GC.match(dong)
+            if n: khoi.setdefault(ngan[-1], {})["n"] = n[1]
+            if c: khoi.setdefault(ngan[-1], {})["c"] = c[1]
+            for ch in dong:
+                if ch == "{":
+                    dem += 1; ngan.append(dem)
+                elif ch == "}" and len(ngan) > 1:
+                    ngan.pop()
+        cap += [(k["n"], k["c"]) for k in khoi.values() if "n" in k and "c" in k]
+    for ten, so in cap:
+        k = ma(ten)
+        if k is None:
+            continue
+        if int(so) == k:
+            print(f"OK\t{f}: {ten} -> {so}")
+        else:
+            print(f"SAI\t{f}: {ten} có versionCode {so}, phải là {k:08d}")
+')"; then
+      warn "không chạy được bộ kiểm versionCode (python3 lỗi)"
+    elif [[ -z "$vc_out" ]]; then
+      pass "không có versionCode hằng theo khuôn YY.M.DDNN để kiểm"
+    else
+      while IFS=$'\t' read -r kq msg; do
+        if [[ $kq == OK ]]; then pass "$msg"; else fail "$msg (YY*10^6 + M*10^4 + DDNN, tháng hai chữ số - VERSIONING.md 2.2.1)"; fi
+      done <<< "$vc_out"
+    fi
+  fi
+fi
+
 # 5e. Cổng phát hành "bản cũ thấy yêu cầu cập nhật" (APP_INTEGRITY.md mục 8.1, phiếu CN1). Repo con có workflow phát hành sản phẩm
 # chạy được phải khai app-integrity.json. Mức LƯU Ý (hạn chót = bản phát hành kế tiếp của từng repo, mục 7).
 if [[ $IS_CENTRAL == 0 ]] && git rev-parse --git-dir >/dev/null 2>&1; then
@@ -471,6 +536,95 @@ PY
     warn "có workflow phát hành ($rel_wf) mà thiếu app-integrity.json - bản kế tiếp phải có cổng phiên bản + test bản cũ thấy yêu cầu cập nhật"
   else
     pass "không có workflow phát hành sản phẩm"
+  fi
+  # 13.71.0 (KN-0050, APP_INTEGRITY 2.1.3): CI tự nâng `latest` bản kê - "version_raise" trỏ workflow có Environment `versions` gọi
+  # API nâng (qua .standards/scripts/nang-ban-ke.py), không gửi url `releases/latest`. LƯU Ý tới hết 31/12/2026, TRƯỢT từ 01/01/2027.
+  if [[ -f app-integrity.json ]]; then
+    vr_today="$(date +%Y%m%d)"
+    if [[ "${STANDARDS_TEST:-}" == 1 && "${STANDARDS_TODAY:-}" =~ ^[0-9]{8}$ ]]; then vr_today="$STANDARDS_TODAY"; fi
+    if vr_out="$(python3 -I - app-integrity.json <<'PY' 2>&1
+import glob, json, os, re, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception as e:
+    sys.exit(f"không đọc được JSON: {e}")
+if not isinstance(d, dict):
+    sys.exit("app-integrity.json phải là object")
+vr = d.get("version_raise")
+if vr is None:
+    sys.exit('thiếu "version_raise" - CI phát hành phải tự nâng latest bản kê (APP_INTEGRITY.md mục 2.1.3, mẫu templates/versions-raise/)')
+if not isinstance(vr, dict):
+    sys.exit('"version_raise" phải là object')
+if isinstance(vr.get("na"), str):
+    if not vr["na"].strip(): sys.exit('"version_raise.na" phải ghi lý do')
+    print(f'version_raise: na ({vr["na"].strip()})'); sys.exit(0)
+loi = []
+if vr.get("environment") != "versions":
+    loi.append('"version_raise.environment" phải là "versions" (Environment riêng, không dùng chung release/production)')
+wf = vr.get("workflow")
+if not isinstance(wf, str) or not wf:
+    loi.append('thiếu "version_raise.workflow"')
+elif not os.path.isfile(wf):
+    loi.append(f'"version_raise.workflow" trỏ tới {wf} - không tồn tại')
+else:
+    s = open(wf, encoding="utf-8", errors="replace").read()
+    s = "\n".join(l for l in s.splitlines() if not l.lstrip().startswith("#"))
+    if not re.search(r"(?m)^\s*environment:\s*['\"]?versions['\"]?\s*(#.*)?$|^\s*environment:\s*(#.*)?\n\s+name:\s*['\"]?versions['\"]?\s*(#.*)?$", s):
+        loi.append(f"{wf} chưa có job khai environment: versions")
+    if "nang-ban-ke.py" not in s and "/api/versions/raise/" not in s:
+        loi.append(f"{wf} chưa gọi .standards/scripts/nang-ban-ke.py (hoặc /api/versions/raise/)")
+ch = d.get("channels") if isinstance(d.get("channels"), list) else []
+if "winget" in ch and not re.fullmatch(r"[A-Za-z0-9]+(\.[A-Za-z0-9]+)+", str(vr.get("winget", ""))):
+    loi.append('"channels" có winget mà thiếu/sai "version_raise.winget" (vd. tsumind.TsuDisk)')
+if "scoop" in ch:
+    sc = vr.get("scoop")
+    if not isinstance(sc, dict) or not isinstance(sc.get("manifest"), str) or "{version}" not in str(sc.get("asset", "")):
+        loi.append('"channels" có scoop mà thiếu "version_raise.scoop" {"manifest", "asset" chứa {version}}')
+# url gửi lên máy chủ phải chứa số bản: cấm releases/latest trong tệp gọi API nâng TRỰC TIẾP, chỉ trên dòng có url (tệp chỉ gọi
+# nang-ban-ke.py đã được script chặn; link "tải bản mới nhất" trong ghi chú phát hành không bị bắt).
+for f in sorted(set(glob.glob(".github/workflows/*.y*ml") + glob.glob("packaging/**/*.*", recursive=True) + glob.glob("tools/**/*.*", recursive=True))):
+    try: t = open(f, encoding="utf-8", errors="replace").read()
+    except OSError: continue
+    if "versions/raise" not in t: continue
+    for i, l in enumerate(t.splitlines(), 1):
+        if ("releases/latest" in l and re.search(r"url", l, re.I) and "api.github.com" not in l and "repos/" not in l
+                and not l.lstrip().startswith(("#", "//"))):
+            loi.append(f"{f}:{i} dùng releases/latest - máy chủ đòi url releases/tag/v<V> (APP_INTEGRITY.md 2.1)")
+if loi: sys.exit("; ".join(loi))
+print(f"version_raise: Environment versions, {wf}")
+PY
+)"; then
+      pass "$vr_out (nâng bản kê bằng CI, APP_INTEGRITY.md 2.1.3)"
+    elif [[ "$vr_today" -ge 20270101 ]]; then
+      fail "$vr_out"
+    else
+      warn "$vr_out (hạn 01/01/2027, sau đó chặn merge)"
+    fi
+  fi
+  # 13.70.0 (KN-0049, chỉ đạo chủ dự án 09/12/2026): cổng cài theo người dùng vào TsuMIND + cập nhật một chạm. Workflow phát hành
+  # MUST tự chạy check-install-update.sh (chặn phát hành). Ở đây: LƯU Ý tới hết 22/12/2026, từ 23/12/2026 TRƯỢT.
+  IU_GATE="$STD_DIR/scripts/check-install-update.sh"
+  iu_today="$(date +%Y%m%d)"
+  # STANDARDS_TODAY chỉ nhận khi chạy kiểm thử (STANDARDS_TEST=1) - không dùng để né hạn trong workflow.
+  if [[ "${STANDARDS_TEST:-}" == 1 && "${STANDARDS_TODAY:-}" =~ ^[0-9]{8}$ ]]; then iu_today="$STANDARDS_TODAY"; fi
+  iu_bao() { if [[ "$iu_today" -ge 20261223 ]]; then fail "$1"; else warn "$1 (hạn 23/12/2026, sau đó chặn merge)"; fi; }
+  # 13.76.1 (phiếu LO-0033): trước bản này sync-scripts.list thiếu cổng ⇒ sync cũ ở repo con không chép. Ghim >= 13.76.1 mà thiếu
+  # = sync hỏng ⇒ TRƯỢT; ghim cũ hơn ⇒ LƯU Ý (nâng bộ quy ước là hết).
+  iu_ver="$(tr -d '[:space:]' < "$STD_DIR/VERSION" 2>/dev/null || true)"
+  if [[ ! -f "$IU_GATE" && -n "$iu_ver" && "$(printf '%s\n%s\n' 13.76.1 "$iu_ver" | sort -V | head -n1)" == "13.76.1" ]]; then
+    fail "thiếu $IU_GATE dù bộ quy ước ghim $iu_ver - sync hỏng hoặc quá cũ; chạy: cp $STD_DIR/scripts/sync-standards.sh scripts/ && chmod +x scripts/sync-standards.sh && ./scripts/sync-standards.sh --ref v$iu_ver"
+  elif [[ ! -f "$IU_GATE" ]]; then
+    warn "thiếu $IU_GATE - nâng bộ quy ước lên >= 13.76.1 (./scripts/sync-standards.sh; bản cũ hơn thiếu cổng trong sync-scripts.list)"
+  elif iu_out="$(bash "$IU_GATE" --root "$ROOT" 2>&1)"; then
+    pass "cài theo người dùng, Start Menu TsuMIND, cập nhật một chạm (check-install-update.sh)"
+  else
+    iu_tom="$(printf '%s\n' "$iu_out" | sed -n 's/^ *TRƯỢT //p' | head -4 | paste -sd ';' -)"
+    [[ -n "$iu_tom" ]] || iu_tom="cổng lỗi: $(printf '%s\n' "$iu_out" | tail -2 | paste -sd ' ' -)"
+    iu_bao "cổng cài đặt: $iu_tom"
+  fi
+  # Lời gọi tính cả composite action trong .github/, bỏ dòng chú thích YAML.
+  if [[ -n "$rel_wf" ]] && ! grep -rqsE '^[^#]*check-install-update\.sh' .github/; then
+    iu_bao "workflow phát hành ($rel_wf) chưa chạy check-install-update.sh trước khi tạo Release (APP_INTEGRITY.md mục 8.1)"
   fi
 
   # 5f. Dữ liệu tuyệt đối ở thiết bị (ADR-0008 mục 2.6). Có tệp khai ⇒ cổng TRƯỢT được; repo phát hành chưa khai ⇒ LƯU Ý
@@ -725,13 +879,22 @@ BQ_STD="$STD_DIR/templates/ban-quyen"
 if [[ $IS_CENTRAL == 0 && -f scripts/bao-ve-ban-quyen.mjs && -f "$BQ_STD/bao-ve-ban-quyen.mjs" ]]; then
   echo
   echo "5d. Cổng bảo vệ bản quyền (templates/ban-quyen, ADR-0001)"
-  bq_lech=""
+  bq_lech=""; bq_ghim=""
+  # Chuẩn hoá dòng `uses: <owner>/<action>@<ref> # <phiên bản>` thành `@GHIM` trước khi so (LO-0022): Dependabot repo con nâng
+  # SHA action (chỉ SHA đủ 40 hex; @main/@v7 vẫn lệch) không bị báo lệch; tên action vẫn so nguyên văn, mọi dòng khác vẫn phải khớp từng ký tự.
+  bq_chuan() { sed -E 's#^([[:space:]]*-?[[:space:]]*uses:[[:space:]]*[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+)@[0-9a-f]{40}([[:space:]]+\#.*)?$#\1@GHIM#' "$1"; }
   for pair in "bao-ve-ban-quyen.mjs:scripts/bao-ve-ban-quyen.mjs" "bao-ve-ban-quyen.test.mjs:scripts/bao-ve-ban-quyen.test.mjs" \
               "bao-ve-ban-quyen.yml:.github/workflows/bao-ve-ban-quyen.yml" "bao-ve-ban-quyen-tu-kiem.yml:.github/workflows/bao-ve-ban-quyen-tu-kiem.yml"; do
     src="$BQ_STD/${pair%%:*}"; dst="${pair#*:}"
     [[ -f "$src" ]] || continue
-    cmp -s "$src" "$dst" 2>/dev/null || bq_lech+="$dst "
+    cmp -s "$src" "$dst" 2>/dev/null && continue
+    if [[ "$src" == *.yml && -f "$dst" ]] && cmp -s <(bq_chuan "$src") <(bq_chuan "$dst"); then
+      bq_ghim+="$dst "
+    else
+      bq_lech+="$dst "
+    fi
   done
+  if [[ -n "$bq_ghim" ]]; then printf '  GHI CHÚ %s\n' "cổng bản quyền chỉ khác ghim action (Dependabot nâng): ${bq_ghim}- chấp nhận; đối chiếu SHA với thẻ khi rà PR"; fi
   if [[ -n "$bq_lech" ]]; then
     warn "cổng bản quyền lệch bản chuẩn: ${bq_lech}- nâng theo $BQ_STD/README.md (PR riêng, chủ dự án duyệt)"
   else
@@ -759,16 +922,9 @@ if [[ $IS_CENTRAL == 1 ]]; then
     fi
     if [[ -f scripts/check-products.mjs ]]; then
       if node scripts/check-products.mjs >/dev/null 2>&1; then
-        pass "lớp bản sắc sản phẩm: WCAG, không trùng màu/hoạ tiết, khớp bản sinh"
+        pass "lớp bản sắc sản phẩm: WCAG, không trùng bố cục website, khớp bản sinh"
       else
         fail "lớp bản sắc sản phẩm lỗi - chạy: node scripts/check-products.mjs"
-      fi
-    fi
-    if [[ -f scripts/gen-pro-themes.mjs ]]; then
-      if node scripts/gen-pro-themes.mjs --check >/dev/null 2>&1; then
-        pass "chủ đề Pro: khớp bản sinh, đạt WCAG trên nền ngả sắc"
-      else
-        fail "chủ đề Pro lệch bản sinh hoặc trượt WCAG - chạy: node scripts/gen-pro-themes.mjs"
       fi
     fi
   else
@@ -882,6 +1038,14 @@ if [[ $IS_CENTRAL == 1 ]]; then
     fi
   else
     warn "thiếu python3 - bỏ qua kiểm thử hook"
+  fi
+
+  if [[ -f scripts/sao-luu/test-sao-luu-github.sh ]]; then
+    if bash scripts/sao-luu/test-sao-luu-github.sh >/dev/null 2>&1; then
+      pass "sao-luu-github.sh: mirror lớp 1 không prune, giữ commit bị đè, lỗi một repo không dừng lượt, không thông tin xác thực trong config - mọi ca đạt (ADR-0034 3.5)"
+    else
+      fail "sao-luu-github.sh trượt kiểm thử - chạy: bash scripts/sao-luu/test-sao-luu-github.sh"
+    fi
   fi
 
   echo

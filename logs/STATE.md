@@ -13,6 +13,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **ĐỢT Q13 (11/12) - LÀM TRƯỚC MỌI MỤC KHÁC**: `docs/PLAN.md` Phase P1 → P11, một Phase mỗi ngữ cảnh. **Kế tiếp: P1** (Opus) trên
+  nhánh `chore/dong-bo-quy-uoc-13-87` (đã có commit đồng bộ v13.87.0 + token + kế hoạch, CHƯA mở PR). HẠN: cổng cài đặt (P2) gộp trước
+  23/12. Số đo quét sâu: `logs/RA_QUET.md` dòng 11/12. tsuguard `backup_test.dart:92,118`: đã xem (che chuỗi) là lời gọi
+  `saveSession(session(...))` của dữ liệu test - P1 xác nhận lại rồi khai ngoại lệ.
+
 - [ ] **Phase S7 - còn thử hai máy Tsu Link** (Android + Windows cùng Wi-Fi): đo 0 byte ra internet ĐẠT 08/12 (`logs/qa/20261208/`),
   bản sao PRO3/SYN1 ĐÓNG. Cần bản Windows có S6 ⇒ làm ở lần phát hành kế (thẻ `v26.12.DDNN`, release.yml chỉ Android + Windows) hoặc
   máy Windows có Flutter. Lưu ý: bản thật trên điện thoại có phiên thử "Phiên đo 00:02 08/12/2026" (đo nhầm gói, báo chủ dự án).

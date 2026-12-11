@@ -3,7 +3,7 @@
 - **Người lập**: phiên `sound-db-67` (agent-sound), 20/11/2026.
 - **Quyết định kiến trúc**: `docs/adr/0006-chuyen-dong-bo-sang-tsusync-ma-hoa-dau-cuoi.md` (ĐỀ XUẤT).
 - **Hợp đồng**: tsudev-standards v4.1.0 `PRODUCT_POLICY.md` 7.1 (N3), 7.2, 7.4; tsusync ADR-0001/0002/0003.
-- **Trạng thái**: MỞ - chặn bởi mục 1 (👤 + tsusync). Không bắt đầu E1 khi mục 1 chưa đủ.
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) - - chặn bởi mục 1 (👤 + tsusync). Không bắt đầu E1 khi mục 1 chưa đủ.
 
 ## 1. Điều kiện tiên quyết (chặn)
 
@@ -77,3 +77,7 @@ SendMessage nếu repo đó có phiên đang chạy).
 - 20/11/2026 - `sound-db-32`: đo lại - P1 chưa (ADR-0006 ĐỀ XUẤT), P2 chưa (sync.tsudev.com không phân giải,
   `NAMESPACES` rỗng), P3 chưa (thẻ v0.1.0/v0.2.0 trước PRO-D2, không có `clients/dart`/`clients/ts`). Đã gửi phiếu
   `tsusync/logs/handover/20261120-SDB1_*` (tsusync PR #7, đã gộp). Lưu ý: tên miền chuẩn nay là sound.tsudev.com (ADR-0007).
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Thừa: đồng bộ đám mây đã bỏ (ADR-0009); thay bằng Tsu Link LAN (ADR-0011).

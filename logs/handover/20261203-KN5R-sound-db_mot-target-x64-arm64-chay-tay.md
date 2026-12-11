@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN5R-sound-db (`HD` - quy tắc dùng chung mọi repo có bản Windows)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, Phase KN5) - **Đến**: repo `sound-db`
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (12/12/2026, P3) -
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu MUST; sync bộ quy ước `13.10.0` và xử lý trong 7 ngày (10/12/2026)
 - **Chuẩn**: bộ quy ước `v13.10.0` - ADR-0009 mục 2.2.1, `TESTING_QUALITY.md` v2.1.0 mục 9-11, `PRODUCT_POLICY.md` v5.4.0 mục 2.2,
   cổng `check-standards.sh` 5j (`scripts/check-kien-truc-phu.py`); nguồn: phiếu `20261203-KN5` (tsufiles)
@@ -43,3 +43,7 @@ Chủ dự án chốt 03/12/2026: ưu tiên thời gian xây dựng, không hạ
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
+
+## Kết quả đóng (12/12/2026, Phase P3)
+
+Mục 5j đạt; thêm `docs/vi/PHAT-TRIEN.md`; một target Windows x64, không job ARM64; mục 5 không áp dụng.

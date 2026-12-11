@@ -1,6 +1,6 @@
 # PHIẾU YÊU CẦU QR1 + UI1 + DK2 - sound-db
 
-- **Mã phiếu**: 20261124-QR1 (bản sao cho repo) - **Từ**: điều phối `projects-71`, 24/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261124-QR1 (bản sao cho repo) - **Từ**: điều phối `projects-71`, 24/11/2026 - **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Phiếu gốc** (đọc phần liên quan): `~/projects/logs/handover/20261124-QR1_dang-nhap-qr-giao-dien-thong-nhat-toan-he.md`,
   `20261124-UI1_bieu-tuong-kho-thay-toan-he.md`, `20261124-DK2_dang-ky-bct-tin-nhiem-mang-chong-lua-dao.md`.
 - **Chuẩn**: tsudev-standards **v5.1.0** - `CROSS_DEVICE_LOGIN.md`, `AUTH_AND_ACCOUNT.md` 3.0/13.2/13.4,
@@ -67,3 +67,7 @@ xanh nhạt, chưa chọn rõ trên nền thanh, hai chế độ. Chip đã ch�
   đổi máy chủ). Vai xác nhận Đ2 không làm (app không giữ token tsudev). ADR-0008. Test `qr_sign_in_test.dart` 13 ca (T9).
   `mobile_scanner` 7.5.0 ML Kit unbundled: APK release arm64 23,0 MiB, x64 **24,5 MiB** (ngưỡng 25 MiB - còn ~0,5 MiB).
   CHƯA: E2E Đ1 trên máy thật (cần máy tính đăng nhập tài khoản tsudev thật - 👤; điện thoại đang rút).
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Thừa: app không còn đăng nhập (ADR-0010); QR đăng nhập đã gỡ.

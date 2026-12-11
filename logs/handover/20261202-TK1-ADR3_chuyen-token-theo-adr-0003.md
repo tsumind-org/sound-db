@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261202-TK1-ADR3 (kèm HT1)
 - **Từ**: phiên điều phối (theo ADR-0003 tsumind-standards, đã chấp nhận 02/12/2026, bộ quy ước v10.11.0) - **Đến**: phiên repo `sound-db`
 - **Thời điểm**: 02/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (12/12/2026, P3) -
 - **Nhánh git**: chưa tạo (gợi ý `chore/tk1-token-tang`)
 
 ## 1. Bối cảnh
@@ -45,3 +45,7 @@ Repo này đang dùng: `~/.config/tsumind/cloudflare.env` (hạ tầng) + chuỗ
 - **KHÔNG thu hồi token cũ trước khi chuyển xong + kiểm chứng** (không gián đoạn dịch vụ); việc thu hồi do chủ dự án làm.
 - Khoá ký phát hành (updater, keystore, code signing, GPG kho gói) ngoài phạm vi: không gộp, không xoay.
 - Kiểm token chỉ bằng `python3 ~/.claude/hooks/noleak-inspect.py <tệp>` (Zero Secret Exposure 12.1).
+
+## Kết quả đóng (12/12/2026, Phase P3)
+
+Đã xếp tầng token ở `AGENTS.md` B.1 (deploy tầng 0 qua `deploy.yml`, máy agent tầng 1); sổ hạn do phiên điều phối giữ; không còn thiếu token.

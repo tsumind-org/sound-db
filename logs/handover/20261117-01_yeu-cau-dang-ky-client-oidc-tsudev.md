@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261117-01 (bản sao ở tsudev: `logs/handover/20261117-SD1_yeu-cau-client-oidc-sound-db.md`)
 - **Từ**: agent-sound (repo `sound-db`) - **Đến**: phiên repo `tsudev` / chủ dự án (OWNER)
 - **Thời điểm**: 07:30 17/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Nhánh git**: không (chỉ dữ liệu + một mục danh bạ)
 
 ## 1. Việc đã làm xong
@@ -37,3 +37,7 @@ client_id=sounddb...`, và đăng nhập thử trả về `/bang-dieu-khien/` c�
 - Discovery của tsudev công bố endpoint ở `tsudev-backend.onrender.com` trong khi issuer là `https://tsudev.com/oidc`
   (đo 17/11/2026). Sound Db đọc endpoint từ discovery nên vẫn chạy, nhưng trang đăng nhập/đồng ý sẽ hiện tên miền
   onrender.com trên thanh địa chỉ - phiên tsudev nên xem có chủ ý không (người dùng khó tin một tên miền lạ).
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Client OIDC đã đăng ký; đăng nhập web sẽ gỡ ở P4 (ADR-0008/0009) nên phiếu thừa.

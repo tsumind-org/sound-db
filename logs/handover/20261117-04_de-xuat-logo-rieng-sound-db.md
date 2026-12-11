@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261117-04
 - **Từ**: agent-sound - **Đến**: chủ dự án (OWNER) duyệt theo `BRAND_ASSETS.md` mục 15
 - **Thời điểm**: 20:35 17/11/2026
-- **Trạng thái**: MỞ - chờ chủ dự án chọn phương án (hoặc từ chối, giữ logo tsudev)
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) - - chờ chủ dự án chọn phương án (hoặc từ chối, giữ logo tsudev)
 - **Nhánh git**: không - chỉ đề xuất; `assets/brand/` CHƯA đổi
 
 ## 1. Ba phương án (SVG 1024×1024, ô nền đặc bo góc như chế độ `tile` hiện tại)
@@ -30,3 +30,7 @@ Màu bám token hiện có: nền `#0b2233 → #03070c`, nhấn `#38bdf8`/`#22d3
 3. CI `--check` xanh; khối "nhà làm" + chân trang vẫn dùng logo tsudev (mục 15.5).
 4. Báo phiên repo `tsudev` URL logo mới cho danh bạ tsudev.com/apps (mục 15.6).
 5. Xóa dòng "Logo" ở `AGENTS.md` B.4.
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Đã có logo riêng (LG1 đóng); phần còn lại chuyển P8.

@@ -1,6 +1,6 @@
 # PHIẾU YÊU CẦU LG2 - Logo vector xoá nền: nhận SVG làm ảnh gốc, favicon/logo website không còn ô nền tối
 
-- **Mã phiếu**: 20261124-LG2 - **Từ**: phiên `projects-71` (repo tsudev), 24/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261124-LG2 - **Từ**: phiên `projects-71` (repo tsudev), 24/11/2026 - **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Căn cứ**: yêu cầu chủ dự án 24/11/2026 ("logo có màu nền làm tối hình ảnh... thiếu chuyên nghiệp"; đổi PNG sang định
   dạng hiện đại sắc nét mọi thiết bị); tsudev-standards `BRAND_ASSETS.md` mục 15 (bản 15.4 mới: xoá nền + hai bản).
 - **Nguồn**: tsudev `packages/brand/build-vector-marks.js` sinh từ CHÍNH ảnh gốc `assets/brand/source/` của repo này
@@ -31,3 +31,7 @@
   `sizes="32x32"`), favicon/PWA "any" trong suốt; icon hệ điều hành + maskable + apple-touch + OG vẫn ô nền đặc nhưng
   dựng từ SVG (hết nợ AGENTS B.4 "icon 1024 phóng to từ 704"). `--check` phủ 69 tệp; `check-dist` đòi `favicon.svg`.
   Kèm BRAND_ASSETS 4.1.0: dấu hiệu TsuDEV trước liên kết tsudev.com (chân trang, nút Pro/Ủng hộ web; Cài đặt + màn Pro app).
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Logo vector đã chép; phần còn lại chuyển Phase P8 (HD-0116/HD-0153).

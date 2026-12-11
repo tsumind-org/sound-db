@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN9R-sound-db (`HD` - quy tắc dùng chung mọi repo)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối) - **Đến**: repo `sound-db`
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Ưu tiên / hạn**: cao - áp ngay từ phiên kế; sync bộ quy ước `13.8.0` trong 7 ngày (10/12/2026)
 - **Chuẩn**: bộ quy ước `v13.8.0` (đã phát hành) - ADR-0014, `SECURITY_BASELINE.md` v3.9.0 mục 12.9, `AGENT_PROTOCOL.md` v2.18.0 mục 6.3.1
   điểm 4 + 4a, `GIT_WORKFLOW.md` v2.5.0 mục 4.5; thay phiếu con HD6 (nếu có)
@@ -37,3 +37,7 @@ thời yêu cầu agent KHÔNG tự sửa quyền của mình - chủ dự án t
 
 - **Đã làm**:
 - **Ngày**:
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Thay bằng ADR-0024 (tự duyệt gộp).

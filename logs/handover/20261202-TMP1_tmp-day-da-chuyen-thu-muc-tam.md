@@ -1,7 +1,7 @@
 # PHIẾU - TMP1: `/tmp` đầy - thư mục tạm Claude của repo này đã CHUYỂN sang ổ đĩa
 
 - **Mã phiếu**: 20261202-TMP1 - **Từ**: phiên điều phối `tsumind-standards` (chủ dự án ủy quyền xử lý `/tmp`, 02/12/2026)
-- **Trạng thái**: THÔNG BÁO (không cần làm gì nếu không dùng lại tệp tạm cũ) - **Mức**: thấp
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) - (không cần làm gì nếu không dùng lại tệp tạm cũ) - **Mức**: thấp
 
 ## Đã làm
 
@@ -15,3 +15,7 @@ này đang chạy, không tiến trình nào mở tệp trong thư mục (đã k
 - Không cần ⇒ xoá thư mục đó để giải phóng ổ (`rm -rf ~/.cache/tsumind-tmp-chuyen-20261202/-home-tsumind-projects-sound-db`).
 - Phòng lặp lại: build lớn (Rust `target`, APK, Flutter) đặt trong repo (`target/` đã gitignore) hoặc `~/.cache/<repo>`, KHÔNG
   trong scratchpad `/tmp` (tmpfs chỉ 3,9 GB, dùng chung mọi phiên).
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Thông báo, không cần làm gì.

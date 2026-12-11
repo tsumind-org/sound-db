@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261117-05
 - **Từ**: agent-sound - **Đến**: phiên kế tiếp của repo `sound-db` / chủ dự án (mục 3)
 - **Thời điểm**: 21:30 17/11/2026
-- **Trạng thái**: MỞ (còn việc 👤)
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) - (còn việc 👤)
 - **Nhánh git**: `main` sạch sau PR phiếu này. `logs/LOCKS.md` trống, không tiến trình nền.
 
 ## 1. Việc đã làm xong
@@ -68,3 +68,7 @@
 ## 5. Trạng thái cổng kiểm
 
 PR #7: 10/10 check xanh. Release 26.11.1705 7/7 job đạt. Deploy tự động đạt nghiệm thu production.
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Ký Android đã làm và lặp lại ở các bản sau; việc khoá ký theo dõi ở DP-0005.

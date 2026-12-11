@@ -1,6 +1,6 @@
 # PHIẾU YÊU CẦU SEC2 - Trang `/security` với bằng chứng tin cậy TỰ KIỂM CHỨNG ĐƯỢC
 
-- **Mã phiếu**: 20261125-SEC2 (bản sao cho repo) - **Từ**: phiên `tsudev-8d`, 25/11/2026, theo yêu cầu chủ dự án - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-SEC2 (bản sao cho repo) - **Từ**: phiên `tsudev-8d`, 25/11/2026, theo yêu cầu chủ dự án - **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Phiếu gốc (ĐỌC mục 0-2 TRƯỚC)**: `~/projects/logs/handover/20261125-SEC2_trang-security-bang-chung-tin-cay-toan-he.md`
 - **Website của repo**: sound.tsudev.com
 
@@ -25,3 +25,7 @@ E4 security.txt (Contact security@tsudev.com, test Expires) · E5 SSL Labs · E6
   Scorecard 6.3, SSL Labs A+ (4/4 endpoint, API v3), Observatory A+ 140 (12/12, API v2), HSTS header đủ (tsudev.com chưa
   preload), chữ ký Release + VirusTotal 0/73, PVR bật. "Chưa có": ký mã Windows (đơn SignPath cần 👤), NCA (tsudev.com
   làm). Cổng `check-dist` chặn Expires hết hạn/> 1 năm, bằng chứng thiếu liên kết/ngày đo. Production kiểm bằng nội dung.
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Trang security đã kiểm; không còn việc.

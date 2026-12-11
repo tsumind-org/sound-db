@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261117-06
 - **Từ**: agent-sound (phiên 17/11 tối) - **Đến**: phiên agent-sound kế tiếp (+ 👤 chủ dự án ở mục 2)
 - **Thời điểm**: 23:10 17/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (11/12/2026, P3) -
 - **Mục tiêu**: cài bản mới nhất lên điện thoại Android thật qua adb, tự thao tác TỪNG chức năng, tìm lỗi/lỗ hổng,
   sửa tận gốc kèm test tự động, chuẩn hoá mã, rồi phát hành bản sửa. Không dừng ở "chụp màn hình thấy chạy".
 
@@ -305,3 +305,7 @@ Bạn là agent-sound, repo ~/projects/sound-db. Thực hiện theo đúng thứ
    đầy ngữ cảnh: viết phiếu bàn giao mới `logs/handover/<YYYYMMDD>-NN_*.md` (việc dang dở + bước tiếp theo CỤ THỂ +
    prompt khởi động cho phiên sau theo khuôn này), main sạch, LOCKS trống, không tiến trình nền (emulator/adb).
 ```
+
+## Kết quả đóng (11/12/2026, Phase P3)
+
+Kế hoạch kiểm thử máy thật đã thực hiện (QA 08/12, scripts/android/ui.sh); bẫy ghi ở AGENTS.md B.5.

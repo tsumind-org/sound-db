@@ -155,18 +155,18 @@ HD-0011 (`tsumind_ui` >= v0.13.0) đã thực tế: app ghim v0.17.0 (`024666b`)
 
 Mô hình: **Opus** (bảo mật, quyết định dismiss/ghi THREAT_MODEL). Làm ĐẦU TIÊN, gộp luôn việc đồng bộ đang treo.
 
-- [ ] Sinh lại token theo `.standards/tokens` mới: `node scripts/build-tokens.mjs`; test token/tương phản app + web xanh (bộ sinh có danh
+- [x] Sinh lại token theo `.standards/tokens` mới: `node scripts/build-tokens.mjs`; test token/tương phản app + web xanh (bộ sinh có danh
   sách vai trò cố định ⇒ thêm `primary-from`, `primary-to`, `primary-shadow`, `highlight` - HD-0147 mục 2 ý 1).
-- [ ] tsuguard 2 phát hiện lịch sử `apps/app/test/backup_test.dart`: xác minh là chuỗi giả (`test-...-not-real`). Giả ⇒ đổi sang giá trị rõ
+- [x] tsuguard 2 phát hiện lịch sử `apps/app/test/backup_test.dart`: xác minh là chuỗi giả (`test-...-not-real`). Giả ⇒ đổi sang giá trị rõ
   là giả + khai ngoại lệ đúng chuẩn tsuguard; **nghi thật ⇒ HARD STOP 12.1 điểm 4(c)**, báo chủ dự án, phiếu `XK`, không xoá lịch sử.
-- [ ] `npm audit` 8 (4 cao có bản vá) ⇒ nâng/`overrides` tới 0 cao; Dependabot alert `css-what` (medium) đóng bằng bản vá.
-- [ ] `cargo audit` 3 ⇒ nâng crate hoặc ghi lý do (không có bản vá) vào `docs/THREAT_MODEL.md` + `audit.toml` có hạn xét lại.
-- [ ] PR Dependabot #81, #82: gom vào PR của máy (`git cherry-pick -x`) hoặc đóng kèm lý do (MAJOR ⇒ PR nâng cấp riêng, ADR-0004/0024);
+- [x] `npm audit` 8 (4 cao có bản vá) ⇒ nâng/`overrides` tới 0 cao; Dependabot alert `css-what` (medium) đóng bằng bản vá.
+- [x] `cargo audit` 3 ⇒ nâng crate hoặc ghi lý do (không có bản vá) vào `docs/THREAT_MODEL.md` + `audit.toml` có hạn xét lại.
+- [x] PR Dependabot #81, #82: gom vào PR của máy (`git cherry-pick -x`) hoặc đóng kèm lý do (MAJOR ⇒ PR nâng cấp riêng, ADR-0004/0024);
   workflow `Dependabot Updates` đỏ trên `main`: đọc log, sửa cấu hình `.github/dependabot.yml`.
-- [ ] Code scanning Scorecard 4 cao quá 7 ngày (Vulnerabilities, Maintained, CodeReview, BranchProtection): Vulnerabilities tự hết
+- [x] Code scanning Scorecard 4 cao quá 7 ngày (Vulnerabilities, Maintained, CodeReview, BranchProtection): Vulnerabilities tự hết
   sau 2 ý trên; 3 cảnh báo quy trình ⇒ dismiss có lý do + mục `THREAT_MODEL.md` (không nới ruleset).
-- [ ] HD-0050 còn: rà STATE dòng "lệnh gộp bị chặn" (KN-0028) ⇒ sửa/gỡ; điền Kết quả + đóng HD-0050.
-- [ ] Chạy lại `.standards/scripts/gh-ra-quet.sh --sau --cong --ghi-nhat-ky`, `check-standards.sh`; PR `chore(standards): đồng bộ
+- [x] HD-0050 còn: rà STATE dòng "lệnh gộp bị chặn" (KN-0028) ⇒ sửa/gỡ; điền Kết quả + đóng HD-0050.
+- [x] Chạy lại `.standards/scripts/gh-ra-quet.sh --sau --cong --ghi-nhat-ky`, `check-standards.sh`; PR `chore(standards): đồng bộ
   v13.87.0 + vá bảo mật`; gộp qua `duyet-pr.py` (làn C nếu chạm workflow: `--ra-doc-lap` của subagent opus).
 
 Nghiệm thu: dòng mới `logs/RA_QUET.md` có `audit` 0 mức cao, `db=0`, `prbot=0`, `wf=0`, `tsuguard=0` (hoặc ngoại lệ có lý do),

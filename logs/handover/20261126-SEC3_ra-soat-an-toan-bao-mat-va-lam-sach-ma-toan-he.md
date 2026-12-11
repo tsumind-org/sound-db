@@ -111,6 +111,7 @@ gh api repos/$R --jq '.security_and_analysis'   # secret scanning + push protect
 
 | Repo | Ngày | Cảnh báo trước → sau | PR | Ghi chú |
 | --- | --- | --- | --- | --- |
+| tsumind-org/sound-db | 11/12/2026 | P1 | cs 5→1, audit 11→0, tsuguard 2→0 | #104 | Fuzzing (trung bình) theo kế hoạch C2 |
 
 ## 5. Prompt chuẩn cho phiên của từng repo
 

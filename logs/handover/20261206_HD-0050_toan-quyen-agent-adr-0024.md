@@ -4,7 +4,7 @@
 - **Loại**: HD - đổi hợp đồng dùng chung
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: sound-db
 - **Thời điểm**: 06/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ ĐÓNG
 - **Ưu tiên / hạn**: vừa - làm trong phiên kế của repo
 
 ## 1. Bối cảnh
@@ -39,4 +39,5 @@ Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền 
   tự duyệt" ⇒ duyệt qua `duyet-moi-truong.py`; job đổi tên `Quy ước TsuMIND`; gỡ job `Dựng kiểm iOS + macOS` (ADR-0009) ⇒ phiếu
   XD-0023 gửi bộ quy ước (bỏ check khỏi ruleset). 👤 [OWNER] ghi STATE: `ruleset-mau.py --ghi --doi-check`. Dòng bản quyền TsuMIND:
   PR #97 gộp 07/12 (`23e2b0a`, làn C, rà độc lập opus ĐẠT).
-- **Ngày**: 07/12/2026 (chưa đóng)
+- Phần còn lại (11/12/2026, Phase P1, PR #104): STATE không còn dòng "lệnh gộp bị chặn"; `duyet-pr.py` gộp #104 thoát 0 (không cần cài hook).
+- **Ngày**: 11/12/2026 (ĐÃ ĐÓNG)

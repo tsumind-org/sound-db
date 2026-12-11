@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-RQ1-sound-db (`HD` + yêu cầu chủ dự án; phiếu mẹ `20261203-RQ1` ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối `tsudev-standards-87`) - **Đến**: `tsumind-org/sound-db` (`~/projects/sound-db`)
 - **Thời điểm**: 10:44 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ ĐÓNG
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 03/12/2026; báo về trong 48 giờ (ADR-0011 mục 2.5)
 - **AKB**: `tsudisk#LES-20261203-0154`
 
@@ -58,9 +58,9 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Trước / sau** (code scanning · Dependabot · secret · PR Dependabot · workflow đỏ · audit · gitleaks · tsuguard):
-- **PR**:
-- **Dismiss có lý do** (số cảnh báo + mục `THREAT_MODEL.md`):
+- **Trước / sau** (code scanning · Dependabot · secret · PR Dependabot · workflow đỏ · audit · gitleaks · tsuguard): cs 5→1 (còn Fuzzing mức trung bình) · db 1→0 (css-what) · ss 0→0 · prbot 2→0 · wf 1→1 (lần Dependabot css-what cũ, đã vá) · audit 11→0 · gitleaks 0→0 · tsuguard 2→0 (ngoại lệ `.tsuguard.toml`)
+- **PR**: #104 (gộp 60cbcfc)
+- **Dismiss có lý do** (số cảnh báo + mục `THREAT_MODEL.md`): #7 Maintained, #6 CodeReview, #4 BranchProtection - mục "Cảnh báo Scorecard đã dismiss"; #11 Vulnerabilities tự đóng
 - **Điều kiện ADR-0011 2.4** (`nguoi-duyet` có `write`? PR mở bị ảnh hưởng?):
-- **Ngày**:
+- **Ngày**: 11/12/2026
 - **Ghi chú cho phiên gửi**:

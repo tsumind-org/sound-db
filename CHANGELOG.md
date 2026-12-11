@@ -4,6 +4,13 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 
 ## [Chưa phát hành]
 
+## [26.12.1101] - 11/12/2026
+
+### Bảo mật
+- Android: đổi khoá ký APK sang khoá mới (RSA 4096, vân tay SHA-256 `7D:71:DF:11:...:60:7C`) vì khoá cũ nằm trên máy trước 29/11/2026 nên coi như đã lộ
+  (phiếu XK-0007). Android KHÔNG cài đè được lên bản ký bằng khoá cũ: **gỡ bản cũ rồi cài lại**. Gỡ app xoá dữ liệu trong máy -
+  trước khi gỡ, dùng **Cài đặt › Sao lưu và chuyển máy › Xuất** ra tệp `.tsubak`, sau khi cài lại chọn **Nhập**. Windows không đổi.
+
 ### Thêm
 - App: **Cài đặt › Sao lưu và chuyển máy** - Xuất dữ liệu ra tệp `.tsubak` (Lịch sử đo + hồ sơ hiệu chuẩn, kèm JSON và
   CSV mở được bằng bảng tính) và Nhập từ tệp `.tsubak` (gộp theo bản mới hơn). Mã hoá bằng mật khẩu bật sẵn (ít nhất

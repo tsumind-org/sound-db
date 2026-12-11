@@ -63,8 +63,8 @@ Mã 200 không chứng minh trang có nội dung: mở `/do/`, bấm Bắt đầ
 
 | Tệp | Nơi | Ghi chú |
 | --- | --- | --- |
-| Keystore upload (PKCS12, RSA 4096, alias `upload`) | `~/.config/tsudev/android/upload.jks` (thư mục 700, tệp 600) | Bản thân keystore đã mã hoá bằng mật khẩu 43 ký tự. Chứng chỉ SHA-256 `FE:18:37:83:…:E4:62:CE` - **KHÔNG BAO GIỜ xoay/tạo khoá mới** |
-| Mật khẩu keystore (`ANDROID_KEYSTORE`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`) | `~/.config/tsumind/sound-db-upload.env` (600) | KHÁC thư mục với keystore (từ 01/12/2026) |
+| Keystore upload (PKCS12, RSA 4096, alias `upload`) | `~/.config/tsumind/khoa-ky/sound-db-202612/upload.jks` (thư mục 700, tệp 600) | Bản thân keystore đã mã hoá bằng mật khẩu. Chứng chỉ SHA-256 `7D:71:DF:11:FB:D2:CD:A8:54:CA:B6:51:19:40:D6:13:0C:97:3F:5B:A9:CC:13:F5:F1:15:10:71:2E:95:60:7C`. Đổi MỘT lần ngày 10/12/2026 vì khoá cũ nghi lộ (XK-0007, trước lần nộp Play đầu tiên); từ lần nộp Play đầu tiên chỉ đổi theo quyết định của chủ dự án |
+| Mật khẩu keystore (`ANDROID_KEYSTORE`, `ANDROID_KEY_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`) | `~/.config/tsumind/sound-db-upload-202612.env` (600) | KHÁC thư mục với keystore (từ 01/12/2026) |
 | `apps/app/android/key.properties` | trong repo, gitignore, 600 | Gradle đọc khi dựng release tại máy; CI tự tạo từ 4 secret Environment `release` |
 | ~~Khoá RP~~ | ĐÃ GỠ 04/12/2026 (ADR-0010, XK-0003): xoá tệp cục bộ + secret Worker `RP_PRIVATE_JWK` | Quyền lợi Pro không còn qua máy chủ |
 

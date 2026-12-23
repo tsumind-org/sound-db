@@ -9,8 +9,9 @@ const { lang } = Astro.props;
 const v = t(lang).taiVe;
 
 // Lệnh cài sinh từ packaging/package.json (PACKAGING.md mục 3): chỉ kênh đã có gói thật ("channels").
+// Gói ở kho Scoop tên `sound-db` (catalog.json của scoop-bucket); `goi.name` là tên cũ, nay chỉ còn đúng ở kho Linux.
 const LENH: Record<string, { ten: string; lenh: string }> = {
-  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsumind https://tsumind.com/git/scoop-bucket\nscoop install tsumind/${goi.name}` },
+  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsumind https://tsumind.com/git/scoop-bucket\nscoop install tsumind/sound-db` },
 };
 const kenh = goi.channels.filter((k) => k in LENH).map((k) => LENH[k]!);
 ---

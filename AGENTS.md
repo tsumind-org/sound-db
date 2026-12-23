@@ -42,7 +42,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Hạng xác thực**: app KHÔNG tài khoản (ADR-0010, Phase S8); web còn đăng nhập tsumind.com (OIDC) cho Bảng điều khiển tới phiếu NB1R.
 - **Mức phân loại dữ liệu cao nhất**: D2 (tài khoản trên máy chủ; dữ liệu đo cá nhân CHỈ trên thiết bị - ADR-0009).
   Không có âm thanh, không vị trí.
-- **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (GitHub `tsumind-tsudev`).
+- **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (GitHub `tsumind-dev`).
 
 - **Token nền tảng (ADR-0003, xếp tầng 12/12/2026, phiếu TK1-ADR3)**: deploy production = **tầng 0** (`.github/workflows/deploy.yml`, `environment: production`,
   Environment secret `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` của repo này). Máy agent = **tầng 1** `~/.config/tsumind/cloudflare-tsumind-pages.env`

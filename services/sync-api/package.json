@@ -12,7 +12,7 @@
     "deploy": "wrangler d1 migrations apply sound-db --remote && wrangler deploy"
   },
   "dependencies": {
-    "hono": "4.13.23",
+    "hono": "4.13.26",
     "jose": "6.2.18",
     "zod": "4.6.7"
   },

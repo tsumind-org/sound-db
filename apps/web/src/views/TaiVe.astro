@@ -10,7 +10,7 @@ const v = t(lang).taiVe;
 
 // Lệnh cài sinh từ packaging/package.json (PACKAGING.md mục 3): chỉ kênh đã có gói thật ("channels").
 const LENH: Record<string, { ten: string; lenh: string }> = {
-  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket\nscoop install tsudev/${goi.name}` },
+  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsumind https://tsumind.com/git/scoop-bucket\nscoop install tsumind/${goi.name}` },
 };
 const kenh = goi.channels.filter((k) => k in LENH).map((k) => LENH[k]!);
 ---

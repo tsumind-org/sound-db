@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../app_scope.dart';
 import '../../core/format.dart';
 import '../../l10n/l10n.dart';
+import '../../legacy_cleanup.dart';
 import '../../data/database.dart';
 import '../../data/models.dart';
 import '../../theme/app_theme.dart';
@@ -23,7 +24,7 @@ class HistoryPage extends StatefulWidget {
 }
 
 class _HistoryPageState extends State<HistoryPage> {
-  static const _pageSizeKey = 'tsudev.pagesize.sessions';
+  static const _tableId = 'sessions';
   int _pageSize = 10;
   int _page = 1;
   int _total = 0;
@@ -48,7 +49,7 @@ class _HistoryPageState extends State<HistoryPage> {
     final services = _services = AppScope.of(context);
     services.store.changes.addListener(_reload);
     () async {
-      _pageSize = PaginationFooter.sanitize(int.tryParse(await services.store.getValue(_pageSizeKey) ?? ''));
+      _pageSize = PaginationFooter.sanitize(int.tryParse(await readPageSize(services.store, _tableId) ?? ''));
       await _reload();
     }();
   }
@@ -289,7 +290,7 @@ class _HistoryPageState extends State<HistoryPage> {
                 onPageSize: (size) {
                   _page = PaginationFooter.pageAfterResize(_page, _pageSize, size);
                   _pageSize = size;
-                  services.store.setValue(_pageSizeKey, '$size');
+                  services.store.setValue(pageSizeKey(_tableId), '$size');
                   _reload();
                 },
               ),

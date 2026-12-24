@@ -1,6 +1,6 @@
 # ADR-0033: Màu được trùng giữa các sản phẩm, một chuẩn giao diện cho mọi app
 
-- **Trạng thái**: Chấp nhận (10/12/2026)
+- **Trạng thái**: Chấp nhận (10/12/2026); mục 2 điểm 2 **bị thay** bởi [ADR-0051](0051-giao-dien-website-dung-chung.md) (24/12/2026)
 - **Người quyết định**: chủ dự án (trả lời trực tiếp 10/12/2026, chọn qua hai tệp mẫu)
 - **Thay**: luật cách màu giữa hai sản phẩm của [ADR-0016](0016-vong-tram-cho-lop-ban-sac.md) (mục 2 điểm 1-3, mục 5 phần hết chỗ). Giữ
   sàn độ bão hoà 0.04 và khoảng cách với `danger`.
@@ -42,3 +42,11 @@ tức là luật đang chọn màu thay chủ dự án. Trong khi đó giao di�
 - App đã phát hành chuyển sang chuẩn mới ở lần phát hành kế có sửa giao diện; không phát hành riêng chỉ để đổi kiểu. Repo fork chỉ áp cho màn
   hình của mình. Widget Flutter dùng chung làm ở gói `tsumind_ui`.
 - Website đang chạy không phải đổi màu hay bố cục.
+
+## 5. Bổ sung 13/12/2026 (chủ dự án, phiếu XD-0061, bộ quy ước v13.90.0)
+
+- Nói rõ: mọi lập trình viên/agent **được dùng bất kỳ màu chủ đạo nào** cho phần mềm, tool, app, website và **không cần chọn màu tránh
+  trùng**; một màu (vd. xanh dương tươi trẻ trung, năng động, hiện đại, có gradient bóng kính) dùng cho nhiều sản phẩm cùng lúc là đúng.
+- Thêm **bảng màu dùng chung** `tokens/color-presets.json` (`DESIGN_SYSTEM.md` mục 1.2.0): màu đã kiểm sẵn WCAG + gradient + cách
+  `danger`; sản phẩm khai `seed.preset`, cổng `check-products.mjs` đo cả bảng và bắt `hue`/`chroma` lệch bảng.
+- TsuScan bỏ xanh thép C 0.04 (chọn 08/12/2026 khi còn luật cách sắc độ) sang `xanh-tuoi` (hue 256,5, C 0,19, gieo từ logo `#2F8BFF`).

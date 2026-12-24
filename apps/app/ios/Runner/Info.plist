@@ -5,7 +5,7 @@
 	<key>FlutterDeepLinkingEnabled</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Sound Db chỉ dùng camera để quét mã QR giấy phép TsuMIND Pro khi bạn bấm "Quét mã QR". Không chụp hay lưu ảnh.</string>
+	<string>Sound Db chỉ dùng camera để quét mã QR ghép đôi thiết bị khi bạn bấm "Quét mã QR". Không chụp hay lưu ảnh.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Sound Db dùng micro để đo mức âm và tần số. Âm thanh chỉ được xử lý trên máy, không ghi lại.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

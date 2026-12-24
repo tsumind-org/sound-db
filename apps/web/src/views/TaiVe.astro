@@ -2,16 +2,24 @@
 import Trang from '../layouts/Trang.astro';
 import goi from '../../../../packaging/package.json';
 import { dien, t, type Lang } from '../i18n';
-import { PHIEN_BAN, REPO_URL } from '../lib/site';
+import { PHIEN_BAN } from '../lib/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const v = t(lang).taiVe;
 
 // Lệnh cài sinh từ packaging/package.json (PACKAGING.md mục 3): chỉ kênh đã có gói thật ("channels").
+// Gói ở kho Scoop tên `sound-db` (catalog.json của scoop-bucket); `goi.name` là tên cũ, nay chỉ còn đúng ở kho Linux.
 const LENH: Record<string, { ten: string; lenh: string }> = {
-  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket\nscoop install tsudev/${goi.name}` },
+  scoop: { ten: 'Windows - Scoop', lenh: `scoop bucket add tsumind https://tsumind.com/git/scoop-bucket\nscoop install tsumind/sound-db` },
 };
+// Tệp cài tải qua /tai/<thẻ>/<tệp> trên chính trang này (public/_redirects), không dẫn trang kho mã (PRODUCT_POLICY 3.10).
+const TEP = [
+  { ten: 'Windows', tep: `sound-db_${PHIEN_BAN}_x64-windows.zip` },
+  { ten: 'Android arm64', tep: `sound-db_${PHIEN_BAN}_android-arm64.apk` },
+  { ten: 'Android x86_64', tep: `sound-db_${PHIEN_BAN}_android-x64.apk` },
+  { ten: 'SHA256SUMS', tep: 'SHA256SUMS' },
+];
 const kenh = goi.channels.filter((k) => k in LENH).map((k) => LENH[k]!);
 ---
 <Trang lang={lang} tieuDe={v.tieuDe} moTa={v.moTa} duongDan="/tai-ve/">
@@ -22,7 +30,7 @@ const kenh = goi.channels.filter((k) => k in LENH).map((k) => LENH[k]!);
       <thead><tr>{v.cot.map((c) => <th scope="col">{c}</th>)}</tr></thead>
       <tbody>{v.nenTang.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
     </table>
-    <p><a class="nut nut--chinh" href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">{v.moPhatHanh}</a></p>
+    <p class="hang-nut">{TEP.map((x, i) => <a class={`nut ${i ? 'nut--phu' : 'nut--chinh'} nut--nho`} href={`/tai/v${PHIEN_BAN}/${x.tep}`}>{dien(v.taiTep, { ten: x.ten })}</a>)}</p>
     <h2>{v.caiBangLenh}</h2>
     {kenh.map((k) => (
       <>
@@ -34,9 +42,7 @@ const kenh = goi.channels.filter((k) => k in LENH).map((k) => LENH[k]!);
 
     <h2>{v.kiemChung}</h2>
     <p set:html={v.kiemChungDan} />
-    <pre tabindex="0" aria-label={v.lenhKiem}><code>sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify sound-db_{PHIEN_BAN}_x64-windows.zip --repo tsumind-org/sound-db</code></pre>
-    <p set:html={v.banCuDan} />
+    <pre tabindex="0" aria-label={v.lenhKiem}><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre>
     <p>{v.powershell}</p>
     <pre tabindex="0" aria-label={v.lenhKiemWin}><code>Get-FileHash .\sound-db_{PHIEN_BAN}_x64-windows.zip -Algorithm SHA256</code></pre>
   </div>

@@ -1,7 +1,6 @@
 // Chuỗi giao diện tiếng Việt của sound.tsumind.com (PRODUCT_POLICY mục 1: không viết cứng trong mã).
 // Bản gốc: mọi khoá phải có trong en.ts (kiểu `Dict` bắt buộc). Chuỗi có HTML chỉ là nội dung tĩnh của dự án,
 // KHÔNG bao giờ chèn dữ liệu người dùng/máy chủ vào chúng.
-import { REPO_URL } from '../lib/site';
 
 export const vi = {
   meta: { ogLocale: 'vi_VN', ten: 'Tiếng Việt' },
@@ -10,10 +9,9 @@ export const vi = {
     trangChu: 'Sound Db - Trang chủ',
     menuChinh: 'Chính',
     menu: { do: 'Đo trên web', huongDan: 'Hướng dẫn', baoMat: 'Bảo mật', taiKhoan: 'Tài khoản' },
-    maNguon: 'Mã nguồn',
     taiVe: 'Tải về',
     gioiThieu: `Sound Db là máy đo âm thanh của hệ sinh thái TsuMIND, mã nguồn mở theo
-      <a href="${REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">giấy phép Apache 2.0</a>.`,
+      giấy phép Apache 2.0.`,
     heSinhThai: 'Hệ sinh thái TsuMIND',
     dieuKhoan: 'Điều khoản sử dụng',
     riengTu: 'Chính sách riêng tư',
@@ -128,10 +126,10 @@ export const vi = {
   },
   security: {
     tieuDe: 'Bảo mật và bằng chứng tin cậy',
-    moTa: 'Báo lỗ hổng của Sound Db và bằng chứng tin cậy tự kiểm chứng được: OpenSSF, SSL Labs, Mozilla Observatory, chữ ký bản phát hành, kèm ngày đo.',
+    moTa: 'Báo lỗ hổng của Sound Db và bằng chứng tin cậy tự kiểm chứng được: OpenSSF, SSL Labs, Mozilla Observatory, quét mã độc, kèm ngày đo.',
     h1: 'Bảo mật và bằng chứng tin cậy',
     baoLoHong: 'Báo lỗ hổng',
-    baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email hoặc GitHub Security Advisories, đừng mở issue công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>. Chi tiết quy trình: <a href="https://github.com/tsumind-org/sound-db/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.',
+    baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email dưới đây, đừng đăng công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>.',
     bangChung: 'Bằng chứng tự kiểm chứng',
     bangChungDan: 'Mỗi dòng trỏ tới trang kết quả do bên thứ ba lưu trữ, bấm để tự kiểm. Điểm ghi đúng số đo vào ngày đo, kể cả khi chưa cao.',
     cot: ['Bằng chứng', 'Kết quả', 'Kiểm chứng', 'Ngày đo'],
@@ -139,21 +137,19 @@ export const vi = {
     ten: {
       E1: 'OpenSSF Best Practices',
       E2: 'OpenSSF Scorecard',
-      E3: 'Chữ ký bản phát hành',
+      E3: 'Quét mã độc bản phát hành (VirusTotal)',
       E4: 'security.txt',
       E5: 'Qualys SSL Labs',
       E6: 'Mozilla HTTP Observatory',
       E7: 'HSTS preload',
       E8: 'Ký mã Windows (Authenticode)',
       E9: 'Tín nhiệm mạng (NCA)',
-      E10: 'Kênh báo lỗ hổng riêng',
     },
     tuKiem: 'Tự kiểm bản tải về',
-    tuKiemDan: 'Tải <code>SHA256SUMS.txt</code> cùng thư mục với tệp cài từ <a href="https://github.com/tsumind-org/sound-db/releases/latest" target="_blank" rel="noopener noreferrer">trang phát hành</a>, rồi chạy lệnh dưới. <code>gh attestation verify</code> xác nhận tệp được dựng bởi GitHub Actions từ mã nguồn công khai của repo.',
-    banCuDan: 'Bản phát hành trước 30/11/2026 (khi tổ chức GitHub còn tên <code>tsudev-org</code>) mang danh tính ký cũ: thay <code>tsumind-org/sound-db</code> bằng <code>tsudev-org/sound-db</code>.',
+    tuKiemDan: 'Tải <code>SHA256SUMS</code> cùng thư mục với tệp cài từ <a href="/tai-ve/">trang Tải về</a>, rồi chạy lệnh dưới và so với dòng tương ứng.',
     chuaCo: 'Chưa có / không áp dụng',
     thieu: {
-      E8: 'chưa có - bản Windows chưa được ký Authenticode; chưa nộp đơn SignPath Foundation (cần chủ dự án điền đơn và xác nhận email). Hiện dùng SHA-256 và chứng thực nguồn gốc ở trên.',
+      E8: 'chưa có - bản Windows chưa được ký Authenticode; chưa nộp đơn SignPath Foundation (cần chủ dự án điền đơn và xác nhận email). Hiện dùng mã SHA-256 ở trên.',
       E9: 'chưa nộp - Sound Db không bán hàng trên website; việc nộp do tsumind.com làm cho cả hệ.',
     },
   },
@@ -166,9 +162,9 @@ export const vi = {
       <li><strong>Âm thanh: không.</strong> Âm thanh chỉ được xử lý trong bộ nhớ của thiết bị, không ghi, không gửi đi.</li>
       <li><strong>Khi chưa đăng nhập:</strong> ứng dụng không gửi bất kỳ yêu cầu mạng nào.</li>
       <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị, kể cả khi đã
-        đăng nhập hay có TsuMIND Pro. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
+        đăng nhập. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
       <li><strong>Khi đăng nhập (tuỳ chọn):</strong> máy chủ chỉ giữ tên, email, ảnh đại diện từ cổng tài khoản (tới khi bạn
-        xoá tài khoản), gói TsuMIND Pro để hiện huy hiệu, tên/nền tảng/lần cuối thấy của thiết bị đã đăng nhập (xoá sau 90
+        xoá tài khoản), tên/nền tảng/lần cuối thấy của thiết bị đã đăng nhập (xoá sau 90
         ngày không dùng) và nhật ký bảo mật như đăng nhập, thu hồi thiết bị (tối đa 12 tháng).</li>
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
@@ -183,14 +179,14 @@ export const vi = {
       <li>Nút <em>Đăng xuất và xóa dữ liệu cục bộ</em> xóa sạch dữ liệu trên máy.</li>
     </ul>
     <h2>Báo lỗ hổng</h2>
-    <p>Gửi báo cáo riêng tư qua <a href="${REPO_URL}/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a>.
+    <p>Gửi báo cáo riêng tư qua <a href="mailto:security@tsumind.com">security@tsumind.com</a>.
       Xem thêm <a href="/.well-known/security.txt">security.txt</a> và <a href="/security/">bằng chứng tin cậy</a>.</p>`,
   },
   dangNhap: {
     tieuDe: 'Đăng nhập',
-    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuMIND (Google, GitHub hoặc email) để hiện huy hiệu Pro và quản lý thiết bị. Không bắt buộc: đo không cần đăng nhập.',
+    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuMIND (Google, GitHub hoặc email) để quản lý thiết bị đã đăng nhập. Không bắt buộc: đo không cần đăng nhập.',
     loi: 'Đăng nhập không thành công hoặc đã bị hủy. Hãy thử lại.',
-    dan: `Đăng nhập là tuỳ chọn: để hiện huy hiệu TsuMIND Pro và quản lý thiết bị. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
+    dan: `Đăng nhập là tuỳ chọn: chỉ để quản lý thiết bị đã đăng nhập. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
       tsumind.com cho chọn <strong>Google</strong>, <strong>GitHub</strong> hoặc <strong>tài khoản TsuMIND</strong>.`,
     tiepTuc: 'Tiếp tục với tài khoản TsuMIND',
     chuaCo: 'Chưa có tài khoản? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
@@ -199,36 +195,29 @@ export const vi = {
     tieuDe: 'Tải về',
     moTa: 'Tải Sound Db cho Windows và Android, hoặc đo ngay trên trình duyệt. Mỗi tệp cài đều công bố SHA-256 để bạn tự kiểm chứng trước khi cài đặt.',
     h1: 'Tải về Sound Db',
-    banMoi: 'Bản mới nhất: <strong>{v}</strong>. Mọi bản được dựng tự động trên GitHub Actions từ mã nguồn công khai, kèm SHA-256 và chứng thực nguồn gốc. Không muốn cài đặt? <a href="/do/">Đo ngay trên trình duyệt</a>.',
+    banMoi: 'Bản mới nhất: <strong>{v}</strong>. Mọi bản được dựng tự động từ mã nguồn công khai, kèm mã SHA-256. Không muốn cài đặt? <a href="/do/">Đo ngay trên trình duyệt</a>.',
     cot: ['Nền tảng', 'Yêu cầu', 'Kênh'],
     nenTang: [
       ['Windows', 'Windows 10/11 x64', 'Tệp .zip, giải nén rồi chạy sound_db.exe'],
-      ['Android', 'Android 7.0 trở lên (arm64 và x86_64)', 'Tệp .apk ký số trên trang phát hành (cho phép cài từ nguồn ngoài). Đã cài bản trước 26.12.1101: xuất dữ liệu ở Cài đặt › Sao lưu và chuyển máy, gỡ bản cũ rồi cài lại (khoá ký đã đổi)'],
+      ['Android', 'Android 7.0 trở lên (arm64 và x86_64)', 'Tệp .apk ký số (cho phép cài từ nguồn ngoài). Đã cài bản trước 26.12.1101: xuất dữ liệu ở Cài đặt › Sao lưu và chuyển máy, gỡ bản cũ rồi cài lại (khoá ký đã đổi)'],
     ] as [string, string, string][],
-    moPhatHanh: 'Mở trang phát hành',
+    taiTep: 'Tải {ten}',
     caiBangLenh: 'Cài bằng lệnh',
     lenhCai: 'Lệnh cài',
     tuCapNhat: 'Gói tự cập nhật theo bản phát hành mới (mã băm SHA-256 lấy từ chính bản phát hành).',
     kiemChung: 'Kiểm chứng tệp tải về',
     kiemChungDan: 'Mỗi bản phát hành kèm tệp <code>SHA256SUMS</code>. So khớp trước khi cài:',
-    banCuDan: 'Bản phát hành trước 30/11/2026 (khi tổ chức GitHub còn tên <code>tsudev-org</code>) mang danh tính ký cũ: thay <code>tsumind-org/sound-db</code> bằng <code>tsudev-org/sound-db</code>.',
     lenhKiem: 'Lệnh kiểm chứng tệp tải về',
     powershell: 'Trên Windows PowerShell:',
     lenhKiemWin: 'Lệnh kiểm SHA-256 trên Windows',
   },
   bang: {
     tieuDe: 'Tài khoản',
-    moTa: 'Tài khoản Sound Db: gói TsuMIND Pro, thiết bị đã đăng nhập, hoạt động bảo mật; tải về hoặc xóa dữ liệu tài khoản. Dữ liệu đo chỉ nằm trên thiết bị.',
+    moTa: 'Tài khoản Sound Db: thiết bị đã đăng nhập, hoạt động bảo mật; tải về hoặc xóa dữ liệu tài khoản. Dữ liệu đo chỉ nằm trên thiết bị.',
     h1: 'Tài khoản Sound Db',
     dangTai: 'Đang tải...',
     chuaDangNhap: 'Bạn chưa đăng nhập.',
     dangNhap: 'Đăng nhập',
-    goi: 'Gói TsuMIND Pro',
-    proTrenThietBi: 'TsuMIND Pro được kiểm ngay trên app (giấy phép .tsulic hoặc cửa hàng ứng dụng), không gắn với tài khoản. Mua trên web xong, bạn nhận tệp .tsulic để nhập vào app.',
-    mienPhi: `Sound Db miễn phí, đủ mọi chức năng; lịch sử đo chỉ lưu trên thiết bị của bạn, không bao giờ gửi lên internet.
-          TsuMIND Pro là tuỳ chọn để ủng hộ tác giả, đổi lại tài khoản có huy hiệu Pro. Mua trên tsumind.com.`,
-    xemPro: 'Xem gói Pro',
-    ungHo: 'Ủng hộ tác giả',
     taiJson: 'Tải dữ liệu tài khoản (JSON)',
     dangXuat: 'Đăng xuất',
     thaoTac: 'Thao tác',

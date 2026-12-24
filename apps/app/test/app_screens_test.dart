@@ -9,7 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/app.dart';
 import 'package:sound_db/app_scope.dart';
 import 'package:sound_db/data/database.dart';
-import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -24,12 +23,10 @@ Future<AppServices> services() async {
   final store = await LocalStore.openAt('${Directory.systemTemp.createTempSync('sounddb-test').path}/db.sqlite');
   final settings = Settings(store);
   await settings.load();
-  final pro = ProService(store);
   return AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
-    pro: pro,
     deviceModel: 'Máy thử',
   );
 }
@@ -92,15 +89,15 @@ void main() {
       expect(find.textContaining('Chưa có phiên đo nào'), findsOneWidget);
       expect(find.text('/ trang'), findsOneWidget);
       await go('Cài đặt');
-      // Không tài khoản (ADR-0008): mục TsuMIND Pro thay mục Tài khoản, không còn nút đăng nhập.
-      expect(find.text('Bản miễn phí'), findsOneWidget);
+      // Không tài khoản (ADR-0008), không gói Pro (ADR-0012).
+      expect(find.textContaining('Pro'), findsNothing);
       expect(find.textContaining('Đăng nhập'), findsNothing);
       // Tìm danh sách theo chính nó (không theo một ô): ô đã cuộn khuất bị gỡ khỏi cây giữa chừng.
       final caiDat = find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first;
       await tester.scrollUntilVisible(find.text('Sáng'), 200, scrollable: caiDat);
       await go('Sáng');
       expect(s.settings.theme.name, 'light');
-      // Danh sách Cài đặt dài (có ô TsuMIND Pro): cuộn ngược lên tới mục Hiệu chuẩn.
+      // Danh sách Cài đặt dài: cuộn ngược lên tới mục Hiệu chuẩn.
       await tester.scrollUntilVisible(find.text('Hiệu chuẩn micro'), -100, scrollable: caiDat);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Hiệu chuẩn micro'));

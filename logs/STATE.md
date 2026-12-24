@@ -26,8 +26,8 @@
   ĐÓNG ở bộ quy ước); PR #96 gộp `7319a77` (v13.51.0, gỡ job macOS/iOS/Linux). PR #97 bản quyền TsuMIND gộp `23e2b0a`.
 - [ ] Phiếu DP-0010 còn: lập `docs/store/google-play.md` trước 26/12/2026 (Phase ⏰ trong PLAN). HD-0027 (đổi `tsudev.com` ⇒
   `tsumind.com` cho OIDC/issuer) - làm cùng lần phát hành kế. HD-0050 ĐÃ ĐÓNG (11/12).
-- [ ] 👤 **Khoá CÔNG KHAI `.tsulic`** (S8, phiếu HD-0013): chủ dự án cấp khoá Ed25519 công khai `tsu-lic-<năm>` cho `sounddb` ⇒ agent
-  thêm vào `apps/app/lib/pro/license_keys.dart` (bảng đang RỖNG ⇒ mọi `.tsulic` bị từ chối, app ở bản miễn phí).
+- [x] Phase P5 phần Pro (24/12/2026, ADR-0012): gỡ hẳn gói Pro, giấy phép và thanh toán cửa hàng ở app, web; không cần khoá công khai nữa
+  (HD-0013 hết hiệu lực). Còn của P5: modal trước khi ra ngoài app, làm cùng lần nâng `tsumind_ui`.
 - [x] Deploy S8 + chân trang TsuMIND (08/12/2026): 👤 Approve lượt 47364898179 (`9c69c36`, migration 0005 bỏ bảng `entitlements`) -
   success; agent duyệt lượt 47863157577 (`23e2b0a`) bằng `duyet-moi-truong.py` - success. Đo: `/api/v1/health` 200 (cả tên cũ
   sounddb.tsudev.com), `/api/v1/me` + `/api/v1/me/entitlements` 401 (`requireUser` chặn `/api/v1/me/*` trước khi tìm route - route đã

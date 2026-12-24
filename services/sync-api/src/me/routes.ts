@@ -10,8 +10,8 @@ import { ApiError } from '../lib/errors';
 
 /**
  * Tài khoản Sound Db (ADR-0009, PRODUCT_POLICY 7.7): máy chủ chỉ giữ định danh, thiết bị đã dùng và nhật ký an ninh.
- * Dữ liệu đo KHÔNG BAO GIỜ lên máy chủ - không có API nhận/đọc bản ghi đo. Quyền lợi Pro không qua máy chủ nữa (ADR-0008,
- * Phase S8): app kiểm `.tsulic`/cửa hàng trên thiết bị; kênh RP tới tsumind.com và bảng `entitlements` đã gỡ (0005).
+ * Dữ liệu đo KHÔNG BAO GIỜ lên máy chủ - không có API nhận/đọc bản ghi đo. Không có gói trả tiền,
+ * không có quyền lợi theo tài khoản (ADR-0012); bảng `entitlements` đã gỡ (0005).
  */
 
 export const meRoutes = new Hono<AppEnv>();

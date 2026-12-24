@@ -9,7 +9,7 @@ import '../../../../.standards/tokens/products.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import { LANGS, duongDan as dd, t, type Lang } from '../i18n';
-import { REPO_URL, SAN_PHAM, SITE } from '../lib/site';
+import { SAN_PHAM, SITE } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -93,7 +93,6 @@ import DauTsuMind from '../components/DauTsuMind.astro';
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class="nut nut--phu nut--nho" href={REPO_URL} target="_blank" rel="noopener noreferrer">{k.maNguon}</a>
           <a class="nut nut--chinh nut--nho" href={dd(lang, '/tai-ve/')} aria-current={dangO('/tai-ve/') ? 'page' : undefined}>{k.taiVe}</a>
         </div>
       </div>
@@ -123,7 +122,7 @@ import DauTsuMind from '../components/DauTsuMind.astro';
               <li><a href={dd(lang, '/tai-ve/')}>{k.taiVe}</a></li>
               <li><a href={dd(lang, '/bao-mat/')}>{k.baoMatRiengTu}</a></li>
               <li><a href={dd(lang, '/security/')}>{k.baoMatTinCay}</a></li>
-              <li><a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">{k.baoLoi}</a></li>
+              <li><a href="mailto:contact@tsumind.com">{k.baoLoi}</a></li>
             </ul>
           </nav>
         </div>

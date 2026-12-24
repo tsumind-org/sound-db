@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:tsumind_ui/tsumind_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'app_scope.dart';
 import 'l10n/l10n.dart';
@@ -10,8 +8,6 @@ import 'features/history/history_page.dart';
 import 'features/meter/meter_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/tools/tools_page.dart';
-import 'pro/pro_page.dart';
-import 'pro/pro_service.dart';
 import 'theme/app_theme.dart';
 
 class SoundDbApp extends StatelessWidget {
@@ -24,9 +20,7 @@ class SoundDbApp extends StatelessWidget {
     return AppScope(
       services: services,
       child: ListenableBuilder(
-        listenable: Listenable.merge([services.settings, services.pro]),
-        // Q2 (ADR-0009): chủ đề Pro chỉ áp khi còn Pro (`.tsulic` / cửa hàng); tương phản cao của hệ điều hành dùng bảng mặc định
-        // (highContrastTheme); hết Pro vẫn giữ lựa chọn đã lưu.
+        listenable: services.settings,
         builder: (context, _) => MaterialApp(
           title: 'Sound Db',
           debugShowCheckedModeBanner: false,
@@ -35,10 +29,8 @@ class SoundDbApp extends StatelessWidget {
             setActiveLocale(Localizations.localeOf(context));
             return child!;
           },
-          theme: buildTheme(Brightness.light, pro: _proTheme(services)),
-          darkTheme: buildTheme(Brightness.dark, pro: _proTheme(services)),
-          highContrastTheme: buildTheme(Brightness.light),
-          highContrastDarkTheme: buildTheme(Brightness.dark),
+          theme: buildTheme(Brightness.light),
+          darkTheme: buildTheme(Brightness.dark),
           themeMode: services.settings.theme.mode,
           // null = theo hệ thống; hệ thống dùng ngôn ngữ chưa hỗ trợ ⇒ tiếng Anh (PRODUCT_POLICY mục 1.1).
           locale: services.settings.locale,
@@ -56,9 +48,6 @@ class SoundDbApp extends StatelessWidget {
     );
   }
 }
-
-TsuProTheme? _proTheme(AppServices s) =>
-    tsuResolveProTheme(selectedId: s.settings.proThemeId, hasPro: s.pro.isPro, highContrast: false);
 
 class _Destination {
   const _Destination(this.label, this.icon, this.selectedIcon, this.page);
@@ -91,50 +80,6 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
-  AppLifecycleListener? _lifecycle;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _proNotices());
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _lifecycle ??= AppLifecycleListener(onStateChange: (s) {
-      final pro = AppScope.of(context).pro;
-      pro.renewal.handleAppLifecycleState(s);
-      // Quay lại sau ≥ 30 phút ở nền = lần mở mới (7.6): làm mới quyền lợi rồi xét nhắc.
-      if (s == AppLifecycleState.resumed && pro.renewal.openPending) {
-        pro.refresh().whenComplete(_proNotices);
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _lifecycle?.dispose();
-    super.dispose();
-  }
-
-  void _openPro() {
-    if (isPlayBuild) {
-      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ProPage()));
-    } else {
-      launchUrl(proBuyUrl, mode: LaunchMode.externalApplication);
-    }
-  }
-
-  /// Nhắc gia hạn / báo hết kỳ Pro (PRODUCT_POLICY 7.6 - chỉ người đã mua Pro, ngoại lệ của mục 3.8) ở màn chính sau khi
-  /// mở app, không bao giờ giữa lúc nhập liệu (`tsumind_ui` tự kiểm). Không còn lời mời Pro tự hiện (7.3 đã bỏ, 3.8).
-  Future<void> _proNotices() async {
-    if (!mounted) return;
-    final pro = AppScope.of(context).pro;
-    final state = await pro.settled;
-    if (!mounted) return;
-    await maybeShowProRenewal(context, controller: pro.renewal, state: state, onRenew: _openPro);
-  }
 
   @override
   Widget build(BuildContext context) {

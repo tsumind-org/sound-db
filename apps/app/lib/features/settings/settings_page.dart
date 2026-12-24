@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:tsumind_ui/tsumind_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_scope.dart';
 import '../../core/format.dart';
 import '../../l10n/l10n.dart';
-import '../../pro/pro_page.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/common.dart';
@@ -28,7 +26,7 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.settingsTitle)),
       body: ListenableBuilder(
-        listenable: Listenable.merge([settings, services.pro]),
+        listenable: settings,
         builder: (context, _) {
           final p = context.palette;
           final l = context.l10n;
@@ -41,8 +39,6 @@ class SettingsPage extends StatelessWidget {
           );
           return ListView(
             children: [
-              header('TsuMIND Pro'),
-              const _ProSection(),
               header(l.sectionCalibration),
               ListTile(
                 leading: const Icon(Icons.tune),
@@ -87,18 +83,6 @@ class SettingsPage extends StatelessWidget {
                   ],
                   selected: {settings.theme},
                   onSelectionChanged: (v) => settings.setTheme(v.first),
-                ),
-              ),
-              // Q2 (ADR-0009, PRODUCT_POLICY 3.7.3): chưa Pro vẫn thấy đủ mẫu màu, chỉ "Mặc định" chọn được.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(SdbSpacing.s4, SdbSpacing.s4, SdbSpacing.s4, 0),
-                child: TsuProThemePicker(
-                  key: const Key('pro-theme-picker'),
-                  selectedId: settings.proThemeId,
-                  hasPro: services.pro.isPro,
-                  highContrast: MediaQuery.highContrastOf(context),
-                  onChanged: settings.setProThemeId,
-                  onLearnMore: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ProPage())),
                 ),
               ),
               header(l.sectionLanguage),
@@ -171,46 +155,7 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
-/// Mục TsuMIND Pro (PRODUCT_POLICY 3.7.2, ADR-0008): không tài khoản - trạng thái quyền lợi trên thiết bị (`.tsulic` /
-/// cửa hàng), lối vào màn Pro thụ động, lựa chọn hiện/ẩn huy hiệu (4.1, lưu cục bộ).
-class _ProSection extends StatelessWidget {
-  const _ProSection();
-
-  @override
-  Widget build(BuildContext context) {
-    final pro = AppScope.of(context).pro;
-    final until = pro.proUntil;
-    final l = context.l10n;
-    final active = pro.isPro;
-    final hasBadge = pro.status.badge(DateTime.now()) != TsuBadgeKind.none;
-    return Column(
-      children: [
-        ListTile(
-          key: const Key('pro-tile'),
-          leading: const Icon(Icons.workspace_premium_outlined),
-          title: TsuNameWithBadge(
-            name: active ? (until == null ? 'TsuMIND Pro' : l.proUntil(formatDate(until.toLocal()))) : l.freePlan,
-            badge: pro.badge,
-          ),
-          subtitle: Text(active ? l.proTileOn : l.proTileOff),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ProPage())),
-        ),
-        if (hasBadge)
-          SwitchListTile(
-            key: const Key('badge-display'),
-            secondary: const Icon(Icons.verified_outlined),
-            title: Text(l.showBadge),
-            subtitle: Text(l.showBadgeHint),
-            value: pro.badgeDisplay != TsuBadgeKind.none,
-            onChanged: (on) => pro.setBadgeDisplay(on ? TsuBadgeKind.both : TsuBadgeKind.none),
-          ),
-      ],
-    );
-  }
-}
-
-/// Xoá dữ liệu cục bộ (Lịch sử, hiệu chuẩn, cài đặt, giấy phép đã nhập) - mọi dữ liệu chỉ ở thiết bị (ADR-0009).
+/// Xoá dữ liệu cục bộ (Lịch sử, hiệu chuẩn, cài đặt) - mọi dữ liệu chỉ ở thiết bị (ADR-0009).
 class _WipeTile extends StatelessWidget {
   const _WipeTile();
 
@@ -240,7 +185,6 @@ class _WipeTile extends StatelessWidget {
         await services.store.wipe();
         await services.link.wipe();
         await services.settings.load();
-        await services.pro.load();
       },
     );
   }

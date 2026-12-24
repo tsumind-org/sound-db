@@ -14,7 +14,7 @@ Cập nhật: 17/11/2026.
   | sound.tsumind.com (+ hai tên cũ, TMNC-EXCEPTION: sound.tsudev.com, sounddb.tsudev.com) - MỘT Cloudflare Worker             |
   |   tệp tĩnh (Astro): trang giới thiệu, /do/ máy đo WASM, /bang-dieu-khien/           |
   |   /auth/*   : RP OIDC, cấp mã một lần cho app, cookie phiên web                      |
-  |   /api/v1/* : phiên web, hồ sơ, thiết bị, xuất/xóa dữ liệu tài khoản (Pro ở app)   |
+  |   /api/v1/* : phiên web, hồ sơ, thiết bị, xuất/xóa dữ liệu tài khoản               |
   |   D1 (SQLite, vùng APAC): users, devices, refresh_tokens, audit_log                  |
   +-----------------------------------------------------------------------------------+
         x app không gọi máy chủ (ADR-0010)           ^ cookie __Host- (trình duyệt)

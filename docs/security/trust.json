@@ -15,9 +15,9 @@
     },
     {
       "id": "E3",
-      "status": "SHA256SUMS.txt + GitHub artifact attestation; VirusTotal 0/73 (v26.11.2401)",
-      "url": "https://github.com/tsumind-org/sound-db/releases/latest",
-      "measured": "2026-11-25"
+      "status": "0/73 (v26.12.1101, Windows x64)",
+      "url": "https://www.virustotal.com/gui/file/4b37d9e907ec0cba359cb7f246127da3db6f16bb795dab99462ccf70c79ce9df",
+      "measured": "2026-12-11"
     },
     {
       "id": "E4",
@@ -42,13 +42,10 @@
       "status": "header max-age=63072000; includeSubDomains; preload - tsudev.com: pending (submitted 2026-11-25)",
       "url": "https://hstspreload.org/?domain=tsudev.com",
       "measured": "2026-11-25"
-    },
-    {
-      "id": "E10",
-      "status": "SECURITY.md + Private vulnerability reporting",
-      "url": "https://github.com/tsumind-org/sound-db/security",
-      "measured": "2026-11-25"
     }
   ],
-  "missing": ["E8", "E9"]
+  "missing": [
+    "E8",
+    "E9"
+  ]
 }

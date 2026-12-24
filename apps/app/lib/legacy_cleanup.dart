@@ -31,6 +31,21 @@ const legacyProKeys = [
   'setting.pro_theme',
 ];
 
+/// Khoá nhớ số bản ghi mỗi trang của bảng [tableId] (`DATA_TABLE.md` mục 5).
+String pageSizeKey(String tableId) => 'tsumind.pagesize.$tableId';
+
+/// Đọc số bản ghi đã nhớ. Bản cũ lưu dưới khoá trước đổi tên: chuyển sang khoá mới một lần rồi xoá khoá cũ.
+Future<String?> readPageSize(LocalStore store, String tableId) async {
+  final cu = 'tsudev.pagesize.$tableId'; // TMNC-EXCEPTION: đọc khoá cũ để chuyển
+  final giaTriCu = await store.getValue(cu);
+  var v = await store.getValue(pageSizeKey(tableId));
+  if (giaTriCu != null) {
+    if (v == null) await store.setValue(pageSizeKey(tableId), v = giaTriCu);
+    await store.removeValue(cu);
+  }
+  return v;
+}
+
 /// Xoá dấu vết gói Pro ở lần chạy đầu của bản mới (gọi lại vô hại).
 Future<void> removeLegacyProKeys(LocalStore store) async {
   for (final key in legacyProKeys) {

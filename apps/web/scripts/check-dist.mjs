@@ -43,6 +43,8 @@ function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
   const chuHienThi = boScript(html);
   for (const [mau, ly] of CAM) if (mau.test(chuHienThi)) loi.push(`${ten}: ${ly}`);
+  // PRODUCT_POLICY 3.10: trang không dẫn khách tới kho mã; Scorecard của bên thứ ba chỉ mang tên kho trong tham số.
+  if (/href="https:\/\/(?:[a-z]+\.)?github\.com\//i.test(html)) loi.push(`${ten}: có liên kết GitHub`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Sound Db \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
@@ -85,7 +87,7 @@ if (/'unsafe-(inline|eval)'/.test(csp)) loi.push(`_headers: CSP không được 
 for (const f of ['theme.js', 'lang.js', 'wasm/sounddb_dsp.js', 'wasm/sounddb_dsp_bg.wasm', 'worklet/thu-am.js', 'favicon.svg', 'favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png', 'og-image.png', '.well-known/security.txt']) {
   if (!existsSync(join(dist, f))) loi.push(`thiếu dist/${f}`);
 }
-const DONG = ['/auth/', '/api/'];
+const DONG = ['/auth/', '/api/', '/tai/'];
 for (const [ten, duong] of lienKet) {
   if (DONG.some((d) => duong.startsWith(d))) continue;
   const dich = join(dist, duong);

@@ -1,6 +1,7 @@
 // QA-09 (24/11/2026, SM-M325FV): Máy phát đang phát, ra màn hình chính rồi quay lại ⇒ âm đã dừng (Android tạm dừng
 // trình phát) nhưng nút vẫn "Dừng phát" - giao diện lệch trạng thái thật. Máy phát phải TỰ dừng khi app ra nền (an
 // toàn thính giác, lời cảnh báo ở đầu tab) và nút phải về "Phát".
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

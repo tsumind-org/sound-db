@@ -1,4 +1,5 @@
 // BRAND_ASSETS 4.1.0 (tsumind-standards v5.1.0): mọi liên kết tới tsumind.com có dấu hiệu TsuMIND (>= 16 px, nhãn "TsuMIND").
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/app.dart';

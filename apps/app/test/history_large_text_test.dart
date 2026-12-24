@@ -1,6 +1,7 @@
 // QA-08 (24/11/2026, SM-M325FV, font_scale 2.0 + bàn phím mở khi gõ tìm): thanh tìm/lọc cố định phía trên chiếm hết
 // chiều cao thẻ, danh sách (Expanded) còn 0 px ⇒ kết quả không hiện, không cuộn tới được. Thanh lọc phải cuộn CÙNG
 // danh sách.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/app.dart';

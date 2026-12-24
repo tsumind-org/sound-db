@@ -5,6 +5,7 @@
 //     --target integration_test/perf_test.dart
 // Kết quả: build/perf_*.json. Tự thu FrameTiming (không dùng watchPerformance: nó nối VM service trên máy để lấy GC
 // và bị từ chối khi chạy qua adb Wi-Fi - đo 23/11/2026). Khung "giật" = build hoặc raster vượt ngân sách vsync.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';

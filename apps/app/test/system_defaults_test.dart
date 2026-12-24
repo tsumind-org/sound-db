@@ -1,6 +1,7 @@
 // tsumind-standards PRODUCT_POLICY mục 1.2 + 1.4: giao diện lần chạy đầu theo hệ thống, máy đã cài không đổi đột ngột.
 import 'dart:io';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/data/database.dart';

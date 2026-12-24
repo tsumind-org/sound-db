@@ -2,6 +2,7 @@
 // Hồ sơ CPU Dart 10 s: dựng/vẽ khung 51 % (dựng lại CẢ ListView mỗi nhịp 50 ms 32 %, lưới + nhãn đồ thị 2 phút vẽ lại mỗi
 // khung 6,6 %), nhịp DSP 24 % trong đó FFT phổ 18 % - dù Đo mức không hiển thị phổ.
 // Mỗi nhịp chỉ được dựng phần có số đổi, và chỉ phân tích phổ đủ nhịp khi trang Phân tích đang hiển thị.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/app.dart';

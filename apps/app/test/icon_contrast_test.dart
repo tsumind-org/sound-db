@@ -4,6 +4,7 @@
 // Test đọc màu icon thực tế (IconTheme tại chỗ vẽ) và nền thực tế (viên chỉ báo phủ lên nền thanh).
 import 'dart:math' as math;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/theme/app_theme.dart';

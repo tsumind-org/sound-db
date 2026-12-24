@@ -2,6 +2,6 @@
 
 Đọc [AGENTS.md](AGENTS.md) trước (quy ước tsumind + phần B riêng repo), rồi `logs/STATE.md` và phiếu mở mới nhất
 trong `logs/handover/`. Flutter dùng đúng bản ghim ở `.fvmrc`; máy dev WSL:
-`export PATH=$HOME/.local/share/flutter-sdk/3.47.9/bin:$PATH`. npm phải >= 11 (`npx npm@11 install`).
+`export PATH=$HOME/.local/share/flutter-sdk/3.50.3/bin:$PATH`. npm phải >= 11 (`npx npm@11 install`).
 
 @AGENTS.md

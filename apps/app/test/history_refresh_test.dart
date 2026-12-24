@@ -1,5 +1,6 @@
 // QA-07 (24/11/2026, SM-M325FV): lưu phiên ở Đo mức rồi mở tab Lịch sử ⇒ vẫn "Chưa có phiên đo nào", 0-0 / 0, phải bấm
 // Tải lại mới thấy. Tab Lịch sử nằm trong IndexedStack, chỉ tải một lần và chỉ nghe đồng bộ, không nghe kho cục bộ.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/app.dart';

@@ -10,8 +10,8 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 env:
-  FLUTTER_VERSION: '3.47.9'
-  FLUTTER_COMMIT: 'c197ca5199e9ee5661e865596c9c07294dfab51c'
+  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
   WASM_BINDGEN_VERSION: '0.2.130'
 
 jobs:
@@ -95,7 +95,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: { node-version: 24 }
+        with: { node-version: '26.15.1' }
       - run: npm ci
       - name: Mã chết / export / phụ thuộc thừa (knip - PROJECT_STRUCTURE 3.1)
         run: npm run knip

@@ -1,0 +1,3 @@
+# Nút tải ở /tai-ve/ dẫn /tai/<thẻ>/<tệp> trên chính trang này (PRODUCT_POLICY 3.10). Lớp máy: chuyển tiếp 302 tới tệp đính kèm
+# bản phát hành, nơi duy nhất giữ tệp cài; chỉ nhận đúng một thẻ và một tên tệp của Sound Db.
+/tai/:the/:tep https://github.com/tsumind-org/sound-db/releases/download/:the/:tep 302

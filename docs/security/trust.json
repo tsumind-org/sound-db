@@ -15,8 +15,8 @@
     },
     {
       "id": "E3",
-      "status": "SHA256SUMS.txt + GitHub artifact attestation; VirusTotal 0/73 (v26.11.2401)",
-      "url": "https://github.com/tsumind-org/sound-db/releases/latest",
+      "status": "SHA256SUMS; VirusTotal 0/73 (v26.11.2401)",
+      "url": "https://sound.tsumind.com/tai-ve/",
       "measured": "2026-11-25"
     },
     {
@@ -42,13 +42,10 @@
       "status": "header max-age=63072000; includeSubDomains; preload - tsudev.com: pending (submitted 2026-11-25)",
       "url": "https://hstspreload.org/?domain=tsudev.com",
       "measured": "2026-11-25"
-    },
-    {
-      "id": "E10",
-      "status": "SECURITY.md + Private vulnerability reporting",
-      "url": "https://github.com/tsumind-org/sound-db/security",
-      "measured": "2026-11-25"
     }
   ],
-  "missing": ["E8", "E9"]
+  "missing": [
+    "E8",
+    "E9"
+  ]
 }

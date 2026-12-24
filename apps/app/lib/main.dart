@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'app.dart';

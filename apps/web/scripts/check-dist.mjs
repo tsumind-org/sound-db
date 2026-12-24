@@ -87,9 +87,12 @@ if (/'unsafe-(inline|eval)'/.test(csp)) loi.push(`_headers: CSP không được 
 for (const f of ['theme.js', 'lang.js', 'wasm/sounddb_dsp.js', 'wasm/sounddb_dsp_bg.wasm', 'worklet/thu-am.js', 'favicon.svg', 'favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png', 'og-image.png', '.well-known/security.txt']) {
   if (!existsSync(join(dist, f))) loi.push(`thiếu dist/${f}`);
 }
-const DONG = ['/auth/', '/api/', '/tai/'];
+const DONG = ['/auth/', '/api/'];
+// Tệp cài đi qua /tai/ (public/_redirects chuyển tiếp): chỉ nhận đúng dạng thẻ + tên tệp của Sound dB.
+const TAI = /^\/tai\/v[\d.]+(?:-[a-z]+\.\d+)?\/(?:sound-db_[\w.-]+|SHA256SUMS[\w.-]*)$/;
+if (!readFileSync(join(dist, '_redirects'), 'utf8').split('\n').some((d) => d.startsWith('/tai/:the/:tep '))) loi.push('_redirects: thiếu luật /tai/:the/:tep');
 for (const [ten, duong] of lienKet) {
-  if (DONG.some((d) => duong.startsWith(d))) continue;
+  if (DONG.some((d) => duong.startsWith(d)) || TAI.test(duong)) continue;
   const dich = join(dist, duong);
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết gãy ${duong}`);
 }

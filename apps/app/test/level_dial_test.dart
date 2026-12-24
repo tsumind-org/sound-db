@@ -1,4 +1,5 @@
 // Mặt đồng hồ `do-luong` (STD50 PR 2): vẽ được khi chưa đo (NaN), ở mức thường và vượt thang; giữ tỉ lệ 240:196.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sound_db/theme/app_theme.dart';

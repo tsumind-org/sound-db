@@ -1,5 +1,6 @@
 import 'dart:async';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:sounddb_dsp/sounddb_dsp.dart';
 import 'package:uuid/uuid.dart';

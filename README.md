@@ -19,7 +19,7 @@ Không có gói trả tiền (ADR-0012).
 | --- | --- | --- |
 | `packages/dsp-core` | Lõi DSP **tham chiếu** (độ chính xác của cả hệ) + lớp vỏ WASM | Rust |
 | `packages/dsp-dart` | Bản Dart của lõi, phải khớp `conformance/vectors.json` | Dart |
-| `apps/app` | App di động + desktop | Flutter 3.47.9 (`.fvmrc`) |
+| `apps/app` | App di động + desktop | Flutter 3.50.3 (`.fvmrc`) |
 | `apps/web` | Website + máy đo trên trình duyệt + bảng điều khiển tài khoản | Astro, TypeScript |
 | `services/sync-api` | Đăng nhập (RP OIDC của tsumind.com), token app (không giữ dữ liệu đo); phục vụ luôn website tĩnh | Cloudflare Workers + D1, Hono |
 | `tokens/` | Khối token riêng (bảng đen tuyền + xanh logo, màu biểu đồ) ghép lên `.standards/tokens` | JSON |
@@ -34,7 +34,7 @@ Kiến trúc và lý do chọn: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). 
 cargo test -p sounddb-dsp
 (cd packages/dsp-dart && dart test)
 
-# App (cần Flutter 3.47.9)
+# App (cần Flutter 3.50.3)
 cd apps/app && flutter pub get && flutter run            # thêm --dart-define=SOUNDDB_API=http://127.0.0.1:8787 để dùng máy chủ local
 
 # Website + máy chủ (cần npm >= 11: `npx npm@11 install`)

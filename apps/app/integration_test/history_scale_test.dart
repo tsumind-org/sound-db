@@ -3,6 +3,7 @@
 //   flutter drive --profile -d <serial> --driver test_driver/perf_driver.dart \
 //     --target integration_test/history_scale_test.dart
 // Ghi build/history_scale.json: thời gian nạp, đếm, trang đầu/cuối, mở tab Lịch sử tới khi hiện đủ.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';

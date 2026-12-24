@@ -19,7 +19,6 @@
 # Máy chủ: IdP OIDC tsudev.com + host cũ cho app đã cài; gỡ ở Phase P4 (NB1R)
 ^services/sync-api/
 ^apps/web/src/scripts/dang-nhap\.ts:
-^apps/app/pubspec\.yaml:
 # Bản sao từ bộ quy ước, công cụ mượn repo cũ, nhãn font, tên tổ chức GitHub cũ trong hướng dẫn ký
 ^\.gitignore:
 ^scripts/check-standards\.sh:

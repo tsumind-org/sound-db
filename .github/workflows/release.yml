@@ -72,6 +72,8 @@ jobs:
           case "${{ matrix.target }}" in
             android)
               [ "${SKIP_ANDROID:-}" = 1 ] && exit 0
+              # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
+              export JAVA_HOME="$JAVA_HOME_21_X64"
               flutter build apk "${args[@]}" --split-per-abi
               cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "$GITHUB_WORKSPACE/out/sound-db_${V}_arm64-setup.apk"
               cp build/app/outputs/flutter-apk/app-x86_64-release.apk "$GITHUB_WORKSPACE/out/sound-db_${V}_x64-setup.apk"

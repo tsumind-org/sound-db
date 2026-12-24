@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0055
 - **Từ**: tsumind-standards (phiên kiểm kê CL4) - **Đến**: tsumind-org/sound-db
 - **Thời điểm**: 21:36 17/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: MỞ - phần Environment xong 24/12/2026; phần ruleset chờ quyết định XD-0092 của bộ quy ước
 - **Ưu tiên / hạn**: cao
 - **AKB**: không
 
@@ -13,7 +13,7 @@ Kiểm kê chỉ đọc Phase CL4 (ADR-0034). Environment `production` (token Cl
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] `production`: chỉ cho `main`. `release`: chỉ cho `main` và/hoặc mẫu thẻ phát hành mà workflow đang dùng. Giữ người duyệt.
+- [x] `production`: chỉ cho `main`. `release`: chỉ cho `main` và/hoặc mẫu thẻ phát hành mà workflow đang dùng. Giữ người duyệt.
 - [ ] Gỡ `bypass_actors` (OrganizationAdmin) khỏi ruleset "main-bao-ve", hoặc chuyển `required_status_checks` sang ruleset "Bao ve main - bat buoc PR" (0 bypass).
 - [ ] Kiểm tên check bắt buộc còn đúng tên job hiện tại trước khi đổi, để không khoá mọi PR.
 
@@ -31,6 +31,6 @@ Kiểm kê chỉ đọc Phase CL4 (ADR-0034). Environment `production` (token Cl
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: `production` chỉ nhận nhánh `main`, `release` chỉ nhận mẫu đã khai; người duyệt giữ nguyên (đọc lại bằng API).
+- **Ngày**: 24/12/2026
 - **Ghi chú cho phiên gửi**:

@@ -22,4 +22,19 @@ void main() {
     expect(await store.getValue('setting.theme'), '1');
     expect(legacySecureKeys, contains('sounddb.refresh_token'));
   });
+
+  test('số bản ghi đã nhớ ở khoá cũ chuyển sang khoá mới một lần', () async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    final store = await LocalStore.openAt('${Directory.systemTemp.createTempSync('sounddb-pagesize').path}/db.sqlite');
+    const cu = 'tsudev.pagesize.sessions'; // TMNC-EXCEPTION: khoá của bản đã phát hành
+    expect(await readPageSize(store, 'sessions'), isNull);
+    await store.setValue(cu, '50');
+    expect(await readPageSize(store, 'sessions'), '50');
+    expect(await store.getValue('tsumind.pagesize.sessions'), '50');
+    expect(await store.getValue(cu), isNull);
+    await store.setValue(cu, '100');
+    expect(await readPageSize(store, 'sessions'), '50', reason: 'có cả hai thì khoá mới thắng');
+    expect(await store.getValue(cu), isNull);
+  });
 }

@@ -204,7 +204,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineModeHint =>
-      'Blocks every outgoing connection, including the Pro check with the store. Measuring keeps working fully.';
+      'Blocks every outgoing connection. Measuring keeps working fully.';
 
   @override
   String get audioNeverLeaves => 'Audio never leaves the device';
@@ -223,22 +223,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String versionLine(String version) {
     return 'Version $version · A TsuMIND product';
   }
-
-  @override
-  String proUntil(String date) {
-    return 'TsuMIND Pro until $date';
-  }
-
-  @override
-  String get freePlan => 'Free version';
-
-  @override
-  String get proTileOn =>
-      'The Pro badge shows in the app. Thank you for supporting the author.';
-
-  @override
-  String get proTileOff =>
-      'Free, with every feature. TsuMIND Pro is an optional way to support the author.';
 
   @override
   String get wipeConfirmTitle => 'Delete the data on this device?';
@@ -578,37 +562,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get windowFlatTop => 'Flat top';
 
   @override
-  String get proStatus => 'Status';
-
-  @override
-  String proActiveLine(String date) {
-    return 'TsuMIND Pro until $date. Thank you for supporting the author.';
-  }
-
-  @override
-  String proExpiredLine(String date) {
-    return 'TsuMIND Pro expired on $date. All features and data on your devices stay intact.';
-  }
-
-  @override
-  String get proFreeLine =>
-      'Free version: every measuring feature is available; data is stored only on this device and never sent to the internet.';
-
-  @override
-  String get proPlaySoon =>
-      'Buying TsuMIND Pro in Google Play is coming in the next update.';
-
-  @override
-  String get supportTsuMind => 'Support the author';
-
-  @override
-  String get proPayNote =>
-      'Pay with VietQR on the website. After buying you receive a .tsulic license - import it here from a file, by pasting or by scanning the QR code.';
-
-  @override
-  String get proCheckAgain => 'Check Pro plan again';
-
-  @override
   String get historySearchHint => 'Search label, note, device';
 
   @override
@@ -748,52 +701,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not read or write the file. Check free space and access permissions.';
 
   @override
-  String get proActiveStoreLine =>
-      'TsuMIND Pro is active through the store. Thank you for supporting the author.';
-
-  @override
-  String get licenseFromFile => 'Choose .tsulic file';
-
-  @override
-  String get licensePaste => 'Paste code';
-
-  @override
-  String get licenseScan => 'Scan QR code';
-
-  @override
-  String get licensePasteTitle => 'Paste license';
-
-  @override
-  String get licensePasteHint =>
-      'Paste the .tsulic text you received after buying.';
-
-  @override
-  String get licenseImportAction => 'Import';
-
-  @override
-  String get licenseScanHint =>
-      'Point the camera at the QR code of your .tsulic license. The license is checked on this device and never sent anywhere.';
-
-  @override
-  String get licenseAdded => 'License imported.';
-
-  @override
-  String get licenseErrFile => 'Could not read the license file.';
-
-  @override
-  String get licenseErrFormat => 'This is not a valid .tsulic license.';
-
-  @override
-  String get licenseErrSignature =>
-      'The license signature is not valid for this version of the app. Update the app or contact the seller.';
-
-  @override
-  String get licenseErrProduct => 'This license is for another product.';
-
-  @override
-  String get licenseErrRevoked => 'This license has been revoked.';
-
-  @override
   String get cameraDenied =>
       'Sound Db needs camera access to scan the code. You can still choose a file or paste the code.';
 
@@ -802,17 +709,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not open the camera. You can still choose a file or paste the code.';
 
   @override
-  String get showBadge => 'Show badge';
-
-  @override
-  String get showBadgeHint => 'Shown on this device only.';
-
-  @override
   String get wipeLocal => 'Delete data on this device';
 
   @override
   String get wipeLocalHint =>
-      'Deletes history, calibration, settings, imported licenses and paired devices on this device.';
+      'Deletes history, calibration, settings and paired devices on this device.';
 
   @override
   String get deviceSync => 'Device sync';

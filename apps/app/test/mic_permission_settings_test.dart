@@ -11,7 +11,6 @@ import 'package:record/record.dart' show InputDevice;
 import 'package:sound_db/app.dart';
 import 'package:sound_db/app_scope.dart';
 import 'package:sound_db/data/database.dart';
-import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/audio_input.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
@@ -34,12 +33,10 @@ Future<AppServices> _services() async {
   final store = await LocalStore.openAt('${Directory.systemTemp.createTempSync('sounddb-perm').path}/db.sqlite');
   final settings = Settings(store);
   await settings.load();
-  final pro = ProService(store);
   return AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings, input: _DeniedInput()),
-    pro: pro,
     deviceModel: 'Máy thử',
   );
 }

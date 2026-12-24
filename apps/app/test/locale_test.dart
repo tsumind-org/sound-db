@@ -11,7 +11,6 @@ import 'package:sound_db/core/format.dart';
 import 'package:sound_db/data/database.dart';
 import 'package:sound_db/features/settings/settings_page.dart';
 import 'package:sound_db/l10n/l10n.dart';
-import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -25,12 +24,10 @@ Future<LocalStore> freshStore() async {
 Future<AppServices> services(LocalStore store) async {
   final settings = Settings(store);
   await settings.load();
-  final pro = ProService(store);
   return AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
-    pro: pro,
     deviceModel: 'test',
   );
 }
@@ -38,7 +35,7 @@ Future<AppServices> services(LocalStore store) async {
 Map<String, Object?> _arb(String lang) =>
     jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, Object?>;
 
-/// Hộp thoại Pro lúc mở app đọc SQLite (ffi, luồng thật): cho nó chạy xong trước khi test kết thúc.
+/// SQLite (ffi) chạy ở luồng thật: cho nó chạy xong trước khi test kết thúc.
 Future<void> drain(WidgetTester tester) async {
   await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
   await tester.pumpAndSettle();
@@ -158,7 +155,7 @@ void main() {
       ]) {
         await go(label);
       }
-      expect(find.text('Free version'), findsOneWidget);
+      expect(find.textContaining('Pro'), findsNothing);
       expect(find.textContaining('Sign in'), findsNothing);
       // Neo vào danh sách của trang Cài đặt (không neo vào một ô: ListView lười gỡ ô đã cuộn khỏi màn hình).
       final list = find.descendant(of: find.byType(SettingsPage), matching: find.byType(Scrollable)).first;

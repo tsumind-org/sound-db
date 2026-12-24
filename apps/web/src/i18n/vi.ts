@@ -166,9 +166,9 @@ export const vi = {
       <li><strong>Âm thanh: không.</strong> Âm thanh chỉ được xử lý trong bộ nhớ của thiết bị, không ghi, không gửi đi.</li>
       <li><strong>Khi chưa đăng nhập:</strong> ứng dụng không gửi bất kỳ yêu cầu mạng nào.</li>
       <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị, kể cả khi đã
-        đăng nhập hay có TsuMIND Pro. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
+        đăng nhập. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
       <li><strong>Khi đăng nhập (tuỳ chọn):</strong> máy chủ chỉ giữ tên, email, ảnh đại diện từ cổng tài khoản (tới khi bạn
-        xoá tài khoản), gói TsuMIND Pro để hiện huy hiệu, tên/nền tảng/lần cuối thấy của thiết bị đã đăng nhập (xoá sau 90
+        xoá tài khoản), tên/nền tảng/lần cuối thấy của thiết bị đã đăng nhập (xoá sau 90
         ngày không dùng) và nhật ký bảo mật như đăng nhập, thu hồi thiết bị (tối đa 12 tháng).</li>
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
@@ -188,9 +188,9 @@ export const vi = {
   },
   dangNhap: {
     tieuDe: 'Đăng nhập',
-    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuMIND (Google, GitHub hoặc email) để hiện huy hiệu Pro và quản lý thiết bị. Không bắt buộc: đo không cần đăng nhập.',
+    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuMIND (Google, GitHub hoặc email) để quản lý thiết bị đã đăng nhập. Không bắt buộc: đo không cần đăng nhập.',
     loi: 'Đăng nhập không thành công hoặc đã bị hủy. Hãy thử lại.',
-    dan: `Đăng nhập là tuỳ chọn: để hiện huy hiệu TsuMIND Pro và quản lý thiết bị. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
+    dan: `Đăng nhập là tuỳ chọn: chỉ để quản lý thiết bị đã đăng nhập. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
       tsumind.com cho chọn <strong>Google</strong>, <strong>GitHub</strong> hoặc <strong>tài khoản TsuMIND</strong>.`,
     tiepTuc: 'Tiếp tục với tài khoản TsuMIND',
     chuaCo: 'Chưa có tài khoản? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
@@ -218,17 +218,11 @@ export const vi = {
   },
   bang: {
     tieuDe: 'Tài khoản',
-    moTa: 'Tài khoản Sound Db: gói TsuMIND Pro, thiết bị đã đăng nhập, hoạt động bảo mật; tải về hoặc xóa dữ liệu tài khoản. Dữ liệu đo chỉ nằm trên thiết bị.',
+    moTa: 'Tài khoản Sound Db: thiết bị đã đăng nhập, hoạt động bảo mật; tải về hoặc xóa dữ liệu tài khoản. Dữ liệu đo chỉ nằm trên thiết bị.',
     h1: 'Tài khoản Sound Db',
     dangTai: 'Đang tải...',
     chuaDangNhap: 'Bạn chưa đăng nhập.',
     dangNhap: 'Đăng nhập',
-    goi: 'Gói TsuMIND Pro',
-    proTrenThietBi: 'TsuMIND Pro được kiểm ngay trên app (giấy phép .tsulic hoặc cửa hàng ứng dụng), không gắn với tài khoản. Mua trên web xong, bạn nhận tệp .tsulic để nhập vào app.',
-    mienPhi: `Sound Db miễn phí, đủ mọi chức năng; lịch sử đo chỉ lưu trên thiết bị của bạn, không bao giờ gửi lên internet.
-          TsuMIND Pro là tuỳ chọn để ủng hộ tác giả, đổi lại tài khoản có huy hiệu Pro. Mua trên tsumind.com.`,
-    xemPro: 'Xem gói Pro',
-    ungHo: 'Ủng hộ tác giả',
     taiJson: 'Tải dữ liệu tài khoản (JSON)',
     dangXuat: 'Đăng xuất',
     thaoTac: 'Thao tác',

@@ -52,8 +52,8 @@ dependencies:
     sdk: flutter
   path: ^1.9.1
   device_info_plus: ^13.3.0
-  # Thành phần dùng chung TsuMIND (PRODUCT_POLICY 7.3/7.4/7.6): kiểm JWS quyền lợi, nhắc Pro, huy hiệu, màn Đồng bộ
-  # thiết bị `TsuLinkSyncScreen` (S6). Ghim SHA của thẻ (thẻ có thể dời); hai gói PHẢI cùng SHA.
+  # Thành phần dùng chung TsuMIND (giao diện, màn Đồng bộ thiết bị
+  # `TsuLinkSyncScreen`, S6). Ghim SHA của thẻ (thẻ có thể dời); hai gói PHẢI cùng SHA.
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
@@ -73,9 +73,6 @@ dependencies:
       path: bindings/dart
   # PHẢI trùng bản tsulink ghim (test nạp .so dựng sẵn qua ExternalLibrary).
   flutter_rust_bridge: 2.13.0
-  # Bản Play: hỏi thuê bao `tsudev_pro` còn hiệu lực (queryPurchasesAsync) - quyền lợi Pro không tài khoản (ADR-0008).
-  # Chỉ gọi khi dựng `--dart-define=SOUNDDB_STORE=play`; bản APK trực tiếp không kết nối Play Billing.
-  in_app_purchase_android: ^0.5.5
 
 dev_dependencies:
   flutter_test:
@@ -84,8 +81,6 @@ dev_dependencies:
     sdk: flutter
   flutter_driver:
     sdk: flutter
-  # Test ký `.tsulic` bằng khoá sinh trong test (KHÔNG ghim vào app) - cùng bản tsumind_ui dùng để kiểm.
-  cryptography: ^2.9.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

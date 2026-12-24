@@ -165,9 +165,9 @@ export const en: Dict = {
       <li><strong>Audio: none.</strong> Audio is only processed in the device memory, never recorded, never sent.</li>
       <li><strong>When signed out:</strong> the app makes no network requests at all.</li>
       <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device,
-        even when you are signed in or have TsuMIND Pro. The Sound Db server has no endpoint that accepts measurement data.</li>
+        even when you are signed in. The Sound Db server has no endpoint that accepts measurement data.</li>
       <li><strong>When signed in (optional):</strong> the server only keeps your name, email and avatar from the account portal
-        (until you delete your account), your TsuMIND Pro plan to show the badge, name/platform/last seen of signed-in devices
+        (until you delete your account), name/platform/last seen of signed-in devices
         (deleted after 90 days unused) and a security log such as sign-ins and device revocations (at most 12 months).</li>
       <li>No ad tracking, no location, no selling of data.</li>
     </ul>
@@ -187,9 +187,9 @@ export const en: Dict = {
   },
   dangNhap: {
     tieuDe: 'Sign in',
-    moTa: 'Sign in to Sound Db with your TsuMIND account (Google, GitHub or email) to show your Pro badge and manage devices. Optional: measuring needs no sign-in.',
+    moTa: 'Sign in to Sound Db with your TsuMIND account (Google, GitHub or email) to manage signed-in devices. Optional: measuring needs no sign-in.',
     loi: 'Sign-in failed or was cancelled. Please try again.',
-    dan: `Signing in is optional: it shows your TsuMIND Pro badge and lets you manage devices. Measurement history stays on your device. The tsumind.com sign-in
+    dan: `Signing in is optional: it only lets you manage signed-in devices. Measurement history stays on your device. The tsumind.com sign-in
       page lets you choose <strong>Google</strong>, <strong>GitHub</strong> or a <strong>TsuMIND account</strong>.`,
     tiepTuc: 'Continue with TsuMIND account',
     chuaCo: 'No account yet? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Register at tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
@@ -217,17 +217,11 @@ export const en: Dict = {
   },
   bang: {
     tieuDe: 'Account',
-    moTa: 'Your Sound Db account: TsuMIND Pro plan, signed-in devices, security activity; download or delete account data. Measurements stay on your devices.',
+    moTa: 'Your Sound Db account: signed-in devices, security activity; download or delete account data. Measurements stay on your devices.',
     h1: 'Sound Db account',
     dangTai: 'Loading...',
     chuaDangNhap: 'You are not signed in.',
     dangNhap: 'Sign in',
-    goi: 'TsuMIND Pro plan',
-    proTrenThietBi: 'TsuMIND Pro is checked inside the app (a .tsulic license or the app store), not tied to an account. After buying on the web you receive a .tsulic file to import into the app.',
-    mienPhi: `Sound Db is free, with every feature; measurement history stays on your device and is never sent to the
-          internet. TsuMIND Pro is an optional way to support the author, and your account gets the Pro badge. Buy on tsumind.com.`,
-    xemPro: 'See Pro plan',
-    ungHo: 'Support the author',
     taiJson: 'Download account data (JSON)',
     dangXuat: 'Sign out',
     thaoTac: 'Actions',

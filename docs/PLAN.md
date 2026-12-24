@@ -241,14 +241,13 @@ Nghiệm thu: `git grep -iE "oidc|OIDC_ISSUER|/auth/|dang-nhap"` (trừ `.standa
 
 Mô hình: **Sonnet** (kế hoạch rõ trong phiếu); lên Opus nếu danh sách trắng URL/scheme có ca mơ hồ.
 
-- [ ] Gỡ `apps/app/lib/pro/*` (`.tsulic`, `license_keys.dart`, `store_pro.dart`, `pro_page.dart`), `in_app_purchase_android` +
+- [x] (24/12/2026, ADR-0012) Gỡ `apps/app/lib/pro/*` (`.tsulic`, `license_keys.dart`, `store_pro.dart`, `pro_page.dart`), `in_app_purchase_android` +
   quyền `com.android.vending.BILLING`, chủ đề/huy hiệu Pro, nhắc gia hạn, chuỗi Pro trong `app_vi.arb`; lần chạy đầu xoá khoá `tsu.pro_*`
   (mở rộng `legacy_cleanup.dart`). Biến thể dựng `SOUNDDB_STORE=play` không có nút Ủng hộ (bỏ khi dựng).
-- [ ] Nút Ủng hộ chỉ ở Cài đặt + Giới thiệu, modal nguyên văn `.standards/docs/templates/UNG_HO_VA_MO_NGOAI_APP.md` mục 2 ⇒
-  `tsumind.com/ung-ho?app=sounddb`.
+- [x] Nút góp tiền: KHÔNG làm, ADR-0047 của bộ quy ước (23/12/2026) cấm mọi lối góp tiền.
 - [ ] Mọi lời gọi `url_launcher` qua MỘT hàm mở-ngoài có modal (focus "Huỷ", Esc/quay lại = Huỷ) + danh sách trắng ghim trong mã; test đủ
   bảng ca mục 3 điểm 9 (scheme cửa hàng, URL tuần tự hoá lại). Dùng `tsumind_ui` nếu đã có bản có modal, chưa có thì tự viết.
-- [ ] Web: bỏ khối/liên kết Pro, `tsumind.com/pro`; `THREAT_MODEL.md` bỏ giả mạo `.tsulic`, thêm "URL ngoài danh sách trắng"; AGENTS.md B.4/B.5
+- [x] (24/12/2026, còn dòng "URL ngoài danh sách trắng" làm cùng mục modal) Web: bỏ khối/liên kết Pro, `tsumind.com/pro`; `THREAT_MODEL.md` bỏ giả mạo `.tsulic`, thêm "URL ngoài danh sách trắng"; AGENTS.md B.4/B.5
   bỏ dòng Pro; ADR repo mới ghi thay ADR-0009/0010 phần Pro (theo ADR-0030 bộ quy ước).
 - [ ] `flutter analyze --fatal-infos`, `flutter test`; `npm test && npm run build`.
 

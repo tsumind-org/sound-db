@@ -4,6 +4,10 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 
 ## [Chưa phát hành]
 
+### Bỏ
+- App và website: bỏ hẳn gói TsuMIND Pro (giấy phép, thanh toán cửa hàng, huy hiệu, chủ đề màu Pro, nhắc gia hạn) và nút góp tiền. Mọi chức
+  năng vẫn miễn phí như trước; dữ liệu đo không đổi (ADR-0012).
+
 ## [26.12.1101] - 11/12/2026
 
 ### Bảo mật

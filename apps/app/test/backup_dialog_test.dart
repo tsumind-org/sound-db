@@ -9,7 +9,6 @@ import 'package:sound_db/app_scope.dart';
 import 'package:sound_db/data/database.dart';
 import 'package:sound_db/features/settings/settings_page.dart';
 import 'package:sound_db/l10n/app_localizations.dart';
-import 'package:sound_db/pro/pro_service.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
 import 'package:sound_db/theme/app_theme.dart';
@@ -34,7 +33,6 @@ void main() {
         store: store,
         settings: settings,
         measurement: MeasurementController(settings),
-        pro: ProService(store),
         deviceModel: 'Máy thử',
         backupArchive: FakeArchive(),
       );

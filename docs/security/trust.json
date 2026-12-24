@@ -15,9 +15,9 @@
     },
     {
       "id": "E3",
-      "status": "SHA256SUMS; VirusTotal 0/73 (v26.11.2401)",
-      "url": "https://sound.tsumind.com/tai-ve/",
-      "measured": "2026-11-25"
+      "status": "0/73 (v26.12.1101, Windows x64)",
+      "url": "https://www.virustotal.com/gui/file/4b37d9e907ec0cba359cb7f246127da3db6f16bb795dab99462ccf70c79ce9df",
+      "measured": "2026-12-11"
     },
     {
       "id": "E4",

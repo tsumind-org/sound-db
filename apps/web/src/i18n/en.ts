@@ -125,7 +125,7 @@ export const en: Dict = {
   },
   security: {
     tieuDe: 'Security and trust evidence',
-    moTa: 'Report a Sound Db vulnerability and check self-verifiable trust evidence: OpenSSF, SSL Labs, Mozilla Observatory, release signatures, with dates.',
+    moTa: 'Report a Sound Db vulnerability and check self-verifiable trust evidence: OpenSSF, SSL Labs, Mozilla Observatory, malware scans, with dates.',
     h1: 'Security and trust evidence',
     baoLoHong: 'Report a vulnerability',
     baoLoHongDan: 'Found a vulnerability? Send a <strong>private</strong> report to the email below; please do not post it publicly. We respond within <strong>7 days</strong>.',
@@ -136,7 +136,7 @@ export const en: Dict = {
     ten: {
       E1: 'OpenSSF Best Practices',
       E2: 'OpenSSF Scorecard',
-      E3: 'Release signatures',
+      E3: 'Release malware scan (VirusTotal)',
       E4: 'security.txt',
       E5: 'Qualys SSL Labs',
       E6: 'Mozilla HTTP Observatory',

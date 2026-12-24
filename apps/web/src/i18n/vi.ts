@@ -126,7 +126,7 @@ export const vi = {
   },
   security: {
     tieuDe: 'Bảo mật và bằng chứng tin cậy',
-    moTa: 'Báo lỗ hổng của Sound Db và bằng chứng tin cậy tự kiểm chứng được: OpenSSF, SSL Labs, Mozilla Observatory, chữ ký bản phát hành, kèm ngày đo.',
+    moTa: 'Báo lỗ hổng của Sound Db và bằng chứng tin cậy tự kiểm chứng được: OpenSSF, SSL Labs, Mozilla Observatory, quét mã độc, kèm ngày đo.',
     h1: 'Bảo mật và bằng chứng tin cậy',
     baoLoHong: 'Báo lỗ hổng',
     baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email dưới đây, đừng đăng công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>.',
@@ -137,7 +137,7 @@ export const vi = {
     ten: {
       E1: 'OpenSSF Best Practices',
       E2: 'OpenSSF Scorecard',
-      E3: 'Chữ ký bản phát hành',
+      E3: 'Quét mã độc bản phát hành (VirusTotal)',
       E4: 'security.txt',
       E5: 'Qualys SSL Labs',
       E6: 'Mozilla HTTP Observatory',

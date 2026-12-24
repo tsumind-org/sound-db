@@ -203,7 +203,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get offlineModeHint =>
-      'Chặn mọi kết nối ra ngoài, kể cả kiểm tra gói Pro với cửa hàng. Đo lường vẫn chạy đủ.';
+      'Chặn mọi kết nối ra ngoài. Đo lường vẫn chạy đủ.';
 
   @override
   String get audioNeverLeaves => 'Âm thanh không bao giờ rời thiết bị';
@@ -222,22 +222,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String versionLine(String version) {
     return 'Phiên bản $version · Một sản phẩm của TsuMIND';
   }
-
-  @override
-  String proUntil(String date) {
-    return 'TsuMIND Pro tới $date';
-  }
-
-  @override
-  String get freePlan => 'Bản miễn phí';
-
-  @override
-  String get proTileOn =>
-      'Huy hiệu Pro đang hiện trong app. Cảm ơn bạn đã ủng hộ tác giả.';
-
-  @override
-  String get proTileOff =>
-      'Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.';
 
   @override
   String get wipeConfirmTitle => 'Xóa dữ liệu trên máy này?';
@@ -575,37 +559,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get windowFlatTop => 'Đỉnh phẳng';
 
   @override
-  String get proStatus => 'Trạng thái';
-
-  @override
-  String proActiveLine(String date) {
-    return 'TsuMIND Pro tới $date. Cảm ơn bạn đã ủng hộ tác giả.';
-  }
-
-  @override
-  String proExpiredLine(String date) {
-    return 'TsuMIND Pro đã hết hạn ngày $date. Mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.';
-  }
-
-  @override
-  String get proFreeLine =>
-      'Bản miễn phí: mọi chức năng đo đều mở; dữ liệu chỉ lưu trên thiết bị này, không gửi lên internet.';
-
-  @override
-  String get proPlaySoon =>
-      'Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.';
-
-  @override
-  String get supportTsuMind => 'Ủng hộ tác giả';
-
-  @override
-  String get proPayNote =>
-      'Thanh toán bằng VietQR trên trang web. Mua xong bạn nhận giấy phép .tsulic - nhập ở đây bằng tệp, dán mã hoặc quét QR.';
-
-  @override
-  String get proCheckAgain => 'Kiểm tra lại gói Pro';
-
-  @override
   String get historySearchHint => 'Tìm theo nhãn, ghi chú, thiết bị';
 
   @override
@@ -735,51 +688,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập.';
 
   @override
-  String get proActiveStoreLine =>
-      'TsuMIND Pro đang hiệu lực qua cửa hàng. Cảm ơn bạn đã ủng hộ tác giả.';
-
-  @override
-  String get licenseFromFile => 'Chọn tệp .tsulic';
-
-  @override
-  String get licensePaste => 'Dán mã';
-
-  @override
-  String get licenseScan => 'Quét mã QR';
-
-  @override
-  String get licensePasteTitle => 'Dán giấy phép';
-
-  @override
-  String get licensePasteHint => 'Dán chuỗi .tsulic nhận được sau khi mua.';
-
-  @override
-  String get licenseImportAction => 'Nhập';
-
-  @override
-  String get licenseScanHint =>
-      'Đưa mã QR của giấy phép .tsulic vào khung. Giấy phép được kiểm ngay trên máy, không gửi đi đâu.';
-
-  @override
-  String get licenseAdded => 'Đã nhập giấy phép.';
-
-  @override
-  String get licenseErrFile => 'Không đọc được tệp giấy phép.';
-
-  @override
-  String get licenseErrFormat => 'Đây không phải giấy phép .tsulic hợp lệ.';
-
-  @override
-  String get licenseErrSignature =>
-      'Chữ ký giấy phép không hợp lệ với bản app này. Hãy cập nhật app hoặc liên hệ người bán.';
-
-  @override
-  String get licenseErrProduct => 'Giấy phép này dành cho sản phẩm khác.';
-
-  @override
-  String get licenseErrRevoked => 'Giấy phép này đã bị thu hồi.';
-
-  @override
   String get cameraDenied =>
       'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.';
 
@@ -788,17 +696,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không mở được camera. Bạn vẫn có thể chọn tệp hoặc dán mã.';
 
   @override
-  String get showBadge => 'Hiện huy hiệu';
-
-  @override
-  String get showBadgeHint => 'Chỉ hiện trên máy này.';
-
-  @override
   String get wipeLocal => 'Xóa dữ liệu trên máy này';
 
   @override
   String get wipeLocalHint =>
-      'Xóa lịch sử, hiệu chuẩn, cài đặt, giấy phép đã nhập và thiết bị đã ghép đôi trên máy này.';
+      'Xóa lịch sử, hiệu chuẩn, cài đặt và thiết bị đã ghép đôi trên máy này.';
 
   @override
   String get deviceSync => 'Đồng bộ thiết bị';

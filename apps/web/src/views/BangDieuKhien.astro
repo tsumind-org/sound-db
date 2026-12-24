@@ -5,7 +5,6 @@ import { duongDan as dd, t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const v = t(lang).bang;
-import DauTsuMind from '../components/DauTsuMind.astro';
 ---
 <Trang lang={lang} tieuDe={v.tieuDe} moTa={v.moTa} duongDan="/bang-dieu-khien/" anChiMuc>
   <div class="khung van-ban" id="bang">
@@ -19,15 +18,6 @@ import DauTsuMind from '../components/DauTsuMind.astro';
     <div id="da-dang-nhap" hidden>
       <p><strong id="ten"></strong> · <span id="email"></span></p>
 
-      <section class="goi-pro" aria-labelledby="tieu-de-pro">
-        <h2 id="tieu-de-pro">{v.goi}</h2>
-        <p id="trang-thai-pro">{v.proTrenThietBi}</p>
-        <p class="mo">{v.mienPhi}</p>
-        <p class="hang-nut">
-          <a class="nut nut--chinh nut--nho" href="https://tsumind.com/pro?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuMind />{v.xemPro}</a>
-          <a class="nut nut--phu nut--nho" href="https://tsumind.com/ung-ho?app=sounddb" target="_blank" rel="noopener noreferrer"><DauTsuMind />{v.ungHo}</a>
-        </p>
-      </section>
       <p class="hang-nut">
         <button id="nut-xuat" class="nut nut--phu nut--nho" type="button">{v.taiJson}</button>
         <button id="nut-dang-xuat" class="nut nut--phu nut--nho" type="button">{v.dangXuat}</button>

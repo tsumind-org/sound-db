@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const loi = [];
 const lienKet = [];
-// ADR-0009 + PRODUCT_POLICY 3.7.4-3.7.5: website sản phẩm KHÔNG bán (màn mua có câu định vị + ô xác nhận ở tsumind.com/pro),
+// ADR-0009, ADR-0012: website sản phẩm KHÔNG bán, không lối góp tiền,
 // không còn "đồng bộ/sao lưu đám mây", không chữ "phi lợi nhuận/non-profit/từ thiện", không logo Bộ Công Thương.
 const CAM = [
+  [/tsumind\.com\/(pro|ung-ho)\b|TsuMIND Pro\b|ủng hộ tác giả|support the author/i, 'gói trả tiền hoặc lối góp tiền (ADR-0012)'], // UNGHO-MAY: mẫu cấm để chặn, không hiện cho người dùng
   [/đồng bộ (và sao lưu )?(lên )?đám mây|sao lưu đám mây|cloud (sync|backup)|sync(ed)? to the cloud/i, 'nói đồng bộ/sao lưu đám mây (ADR-0009)'],
   [/phi lợi nhuận|non-?profit|từ thiện|tax-deductible|khấu trừ thuế/i, 'chữ cấm 3.7.4'],
   [/online\.gov\.vn|logoSaleNoti|Bộ Công Thương/i, 'logo/liên kết Bộ Công Thương (3.7.5 - chỉ tsumind.com)'],

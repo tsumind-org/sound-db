@@ -4,7 +4,6 @@ import 'data/backup.dart';
 import 'data/database.dart';
 import 'data/tsubak_archive.dart';
 import 'link/link_service.dart';
-import 'pro/pro_service.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
 
@@ -15,7 +14,6 @@ class AppServices {
     required this.store,
     required this.settings,
     required this.measurement,
-    required this.pro,
     required this.deviceModel,
     BackupArchive? backupArchive,
     LinkService? link,
@@ -25,7 +23,6 @@ class AppServices {
   final LocalStore store;
   final Settings settings;
   final MeasurementController measurement;
-  final ProService pro;
   final String deviceModel;
 
   /// Xuất/nhập `.tsubak` (Cài đặt › Sao lưu, PLAN Phase S4).

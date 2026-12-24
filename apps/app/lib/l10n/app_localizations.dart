@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -461,7 +458,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineModeHint.
   ///
   /// In vi, this message translates to:
-  /// **'Chặn mọi kết nối ra ngoài, kể cả kiểm tra gói Pro với cửa hàng. Đo lường vẫn chạy đủ.'**
+  /// **'Chặn mọi kết nối ra ngoài. Đo lường vẫn chạy đủ.'**
   String get offlineModeHint;
 
   /// No description provided for @audioNeverLeaves.
@@ -493,30 +490,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Phiên bản {version} · Một sản phẩm của TsuMIND'**
   String versionLine(String version);
-
-  /// No description provided for @proUntil.
-  ///
-  /// In vi, this message translates to:
-  /// **'TsuMIND Pro tới {date}'**
-  String proUntil(String date);
-
-  /// No description provided for @freePlan.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bản miễn phí'**
-  String get freePlan;
-
-  /// No description provided for @proTileOn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Huy hiệu Pro đang hiện trong app. Cảm ơn bạn đã ủng hộ tác giả.'**
-  String get proTileOn;
-
-  /// No description provided for @proTileOff.
-  ///
-  /// In vi, this message translates to:
-  /// **'Miễn phí, đủ mọi tính năng. TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.'**
-  String get proTileOff;
 
   /// No description provided for @wipeConfirmTitle.
   ///
@@ -1088,54 +1061,6 @@ abstract class AppLocalizations {
   /// **'Đỉnh phẳng'**
   String get windowFlatTop;
 
-  /// No description provided for @proStatus.
-  ///
-  /// In vi, this message translates to:
-  /// **'Trạng thái'**
-  String get proStatus;
-
-  /// No description provided for @proActiveLine.
-  ///
-  /// In vi, this message translates to:
-  /// **'TsuMIND Pro tới {date}. Cảm ơn bạn đã ủng hộ tác giả.'**
-  String proActiveLine(String date);
-
-  /// No description provided for @proExpiredLine.
-  ///
-  /// In vi, this message translates to:
-  /// **'TsuMIND Pro đã hết hạn ngày {date}. Mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.'**
-  String proExpiredLine(String date);
-
-  /// No description provided for @proFreeLine.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bản miễn phí: mọi chức năng đo đều mở; dữ liệu chỉ lưu trên thiết bị này, không gửi lên internet.'**
-  String get proFreeLine;
-
-  /// No description provided for @proPlaySoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mua TsuMIND Pro trong Google Play sẽ có ở bản cập nhật tới.'**
-  String get proPlaySoon;
-
-  /// No description provided for @supportTsuMind.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ủng hộ tác giả'**
-  String get supportTsuMind;
-
-  /// No description provided for @proPayNote.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thanh toán bằng VietQR trên trang web. Mua xong bạn nhận giấy phép .tsulic - nhập ở đây bằng tệp, dán mã hoặc quét QR.'**
-  String get proPayNote;
-
-  /// No description provided for @proCheckAgain.
-  ///
-  /// In vi, this message translates to:
-  /// **'Kiểm tra lại gói Pro'**
-  String get proCheckAgain;
-
   /// No description provided for @historySearchHint.
   ///
   /// In vi, this message translates to:
@@ -1352,90 +1277,6 @@ abstract class AppLocalizations {
   /// **'Không đọc hoặc ghi được tệp. Kiểm tra dung lượng trống và quyền truy cập.'**
   String get backupErrIo;
 
-  /// No description provided for @proActiveStoreLine.
-  ///
-  /// In vi, this message translates to:
-  /// **'TsuMIND Pro đang hiệu lực qua cửa hàng. Cảm ơn bạn đã ủng hộ tác giả.'**
-  String get proActiveStoreLine;
-
-  /// No description provided for @licenseFromFile.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chọn tệp .tsulic'**
-  String get licenseFromFile;
-
-  /// No description provided for @licensePaste.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dán mã'**
-  String get licensePaste;
-
-  /// No description provided for @licenseScan.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quét mã QR'**
-  String get licenseScan;
-
-  /// No description provided for @licensePasteTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dán giấy phép'**
-  String get licensePasteTitle;
-
-  /// No description provided for @licensePasteHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dán chuỗi .tsulic nhận được sau khi mua.'**
-  String get licensePasteHint;
-
-  /// No description provided for @licenseImportAction.
-  ///
-  /// In vi, this message translates to:
-  /// **'Nhập'**
-  String get licenseImportAction;
-
-  /// No description provided for @licenseScanHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đưa mã QR của giấy phép .tsulic vào khung. Giấy phép được kiểm ngay trên máy, không gửi đi đâu.'**
-  String get licenseScanHint;
-
-  /// No description provided for @licenseAdded.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã nhập giấy phép.'**
-  String get licenseAdded;
-
-  /// No description provided for @licenseErrFile.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không đọc được tệp giấy phép.'**
-  String get licenseErrFile;
-
-  /// No description provided for @licenseErrFormat.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đây không phải giấy phép .tsulic hợp lệ.'**
-  String get licenseErrFormat;
-
-  /// No description provided for @licenseErrSignature.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chữ ký giấy phép không hợp lệ với bản app này. Hãy cập nhật app hoặc liên hệ người bán.'**
-  String get licenseErrSignature;
-
-  /// No description provided for @licenseErrProduct.
-  ///
-  /// In vi, this message translates to:
-  /// **'Giấy phép này dành cho sản phẩm khác.'**
-  String get licenseErrProduct;
-
-  /// No description provided for @licenseErrRevoked.
-  ///
-  /// In vi, this message translates to:
-  /// **'Giấy phép này đã bị thu hồi.'**
-  String get licenseErrRevoked;
-
   /// No description provided for @cameraDenied.
   ///
   /// In vi, this message translates to:
@@ -1448,18 +1289,6 @@ abstract class AppLocalizations {
   /// **'Không mở được camera. Bạn vẫn có thể chọn tệp hoặc dán mã.'**
   String get cameraError;
 
-  /// No description provided for @showBadge.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hiện huy hiệu'**
-  String get showBadge;
-
-  /// No description provided for @showBadgeHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chỉ hiện trên máy này.'**
-  String get showBadgeHint;
-
   /// No description provided for @wipeLocal.
   ///
   /// In vi, this message translates to:
@@ -1469,7 +1298,7 @@ abstract class AppLocalizations {
   /// No description provided for @wipeLocalHint.
   ///
   /// In vi, this message translates to:
-  /// **'Xóa lịch sử, hiệu chuẩn, cài đặt, giấy phép đã nhập và thiết bị đã ghép đôi trên máy này.'**
+  /// **'Xóa lịch sử, hiệu chuẩn, cài đặt và thiết bị đã ghép đôi trên máy này.'**
   String get wipeLocalHint;
 
   /// No description provided for @deviceSync.

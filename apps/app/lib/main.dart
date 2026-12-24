@@ -9,7 +9,6 @@ import 'app_scope.dart';
 import 'data/database.dart';
 import 'data/legacy_dir.dart';
 import 'legacy_cleanup.dart';
-import 'pro/pro_service.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
 
@@ -27,20 +26,16 @@ Future<void> main() async {
   final store = await LocalStore.open();
   final settings = Settings(store);
   await settings.load();
-  final pro = ProService(store, offline: () => settings.offlineMode);
-  await pro.load();
+  await removeLegacyProKeys(store);
   final services = AppServices(
     store: store,
     settings: settings,
     measurement: MeasurementController(settings),
-    pro: pro,
     deviceModel: await _deviceModel(),
   );
   runApp(SoundDbApp(services: services));
-  // Không tài khoản (ADR-0008): xoá token đăng nhập cũ trong kho bí mật; quyền lợi Pro đọc từ `.tsulic` + cửa hàng (bản
-  // Play). Dữ liệu đo KHÔNG rời thiết bị (ADR-0009). Nhắc gia hạn 7.6 do HomeShell hiện sau khi quyền lợi đã làm mới.
+  // Không tài khoản (ADR-0008): xoá token đăng nhập cũ trong kho bí mật. Dữ liệu đo KHÔNG rời thiết bị (ADR-0009).
   unawaited(removeLegacySecureKeys());
-  unawaited(pro.refresh());
 }
 
 Future<String> _deviceModel() async {

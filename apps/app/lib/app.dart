@@ -44,7 +44,7 @@ class SoundDbApp extends StatelessWidget {
               onExport: BackupSection.export,
               child: UpdateLockScope(
                 gate: gate,
-                child: _StopWhenLocked(measurement: services.measurement, child: child!),
+                child: _StopWhenLocked(gate: gate, measurement: services.measurement, child: child!),
               ),
             );
           },
@@ -72,7 +72,8 @@ class SoundDbApp extends StatelessWidget {
 
 /// Khoá chờ cập nhật thì nhả micro ngay; phiên đang đo giữ nguyên để tiếp tục khi mở khoá.
 class _StopWhenLocked extends StatefulWidget {
-  const _StopWhenLocked({required this.measurement, required this.child});
+  const _StopWhenLocked({required this.gate, required this.measurement, required this.child});
+  final TsuUpdateGate gate;
   final MeasurementController measurement;
   final Widget child;
 
@@ -81,10 +82,29 @@ class _StopWhenLocked extends StatefulWidget {
 }
 
 class _StopWhenLockedState extends State<_StopWhenLocked> {
+  // Nghe thẳng cổng, không đợi dựng khung hình: cửa sổ thu nhỏ vẫn phải nhả micro ngay.
+  void _onGate() => widget.measurement.setBlocked(widget.gate.isLocked);
+
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    widget.measurement.setBlocked(UpdateLockScope.lockedOf(context));
+  void initState() {
+    super.initState();
+    widget.gate.addListener(_onGate);
+    _onGate();
+  }
+
+  @override
+  void didUpdateWidget(_StopWhenLocked old) {
+    super.didUpdateWidget(old);
+    if (old.gate == widget.gate && old.measurement == widget.measurement) return;
+    old.gate.removeListener(_onGate);
+    widget.gate.addListener(_onGate);
+    _onGate();
+  }
+
+  @override
+  void dispose() {
+    widget.gate.removeListener(_onGate);
+    super.dispose();
   }
 
   @override
@@ -128,28 +148,37 @@ class _HomeShellState extends State<HomeShell> {
     final wide = MediaQuery.sizeOf(context).width >= 840;
     // Trang ẩn của IndexedStack vẫn bật TickerMode (Visibility.maintain) ⇒ tắt rõ ràng: hoạt ảnh trang ẩn dừng và màn
     // cần dữ liệu tốn CPU (Bộ chỉnh âm xin dò cao độ) biết mình có đang hiển thị không (QA-11).
-    final body = IndexedStack(index: _index, children: [
-      for (var i = 0; i < _destinations.length; i++) TickerMode(enabled: i == _index, child: _destinations[i].page),
-    ]);
+    final body = IndexedStack(
+      index: _index,
+      children: [
+        for (var i = 0; i < _destinations.length; i++) TickerMode(enabled: i == _index, child: _destinations[i].page),
+      ],
+    );
     if (wide) {
       return Scaffold(
-        body: Row(children: [
-          NavigationRail(
-            selectedIndex: _index,
-            onDestinationSelected: (i) => setState(() => _index = i),
-            labelType: NavigationRailLabelType.all,
-            leading: const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12),
-              child: Text('Sound Db', style: TextStyle(fontWeight: FontWeight.w600)),
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              labelType: NavigationRailLabelType.all,
+              leading: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text('Sound Db', style: TextStyle(fontWeight: FontWeight.w600)),
+              ),
+              destinations: [
+                for (final d in _destinations)
+                  NavigationRailDestination(
+                    icon: Icon(d.icon),
+                    selectedIcon: Icon(d.selectedIcon),
+                    label: Text(d.label(context.l10n)),
+                  ),
+              ],
             ),
-            destinations: [
-              for (final d in _destinations)
-                NavigationRailDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selectedIcon), label: Text(d.label(context.l10n))),
-            ],
-          ),
-          const VerticalDivider(width: 1),
-          Expanded(child: body),
-        ]),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
+        ),
       );
     }
     return Scaffold(

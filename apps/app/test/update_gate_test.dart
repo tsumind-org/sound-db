@@ -9,13 +9,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:record/record.dart' show InputDevice;
 import 'package:sound_db/app.dart';
+import 'package:sound_db/data/database.dart' show LocalStore;
+import 'package:sound_db/features/settings/device_sync_page.dart';
+import 'package:sound_db/link/history_link.dart';
+import 'package:sound_db/link/history_link_controller.dart';
+import 'package:sound_db/link/link_service.dart';
 import 'package:sound_db/services/audio_input.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/update_gate.dart';
-import 'package:tsumind_ui/tsumind_ui.dart' show InMemoryKeyValueStore, TsuButton, TsuLinkPolicy;
+import 'package:tsumind_ui/tsumind_ui.dart';
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 import 'app_screens_test.dart' show services;
+import 'history_link_test.dart' show FakeRecords;
 
 /// APP_INTEGRITY mục 6: bản cũ thấy yêu cầu cập nhật, không có lối bỏ qua (`update_gate` trong app-integrity.json).
 class _Mic extends AudioInput {
@@ -27,6 +33,33 @@ class _Mic extends AudioInput {
   Future<void> start({InputDevice? device}) async => mo = true;
   @override
   Future<void> stop() async => mo = false;
+}
+
+/// Cổng TsuLink giả: chỉ ghi nhận đang mở hay đóng.
+class _CongLink implements TsuLinkController {
+  var mo = false;
+  @override
+  Stream<void> get changes => const Stream.empty();
+  @override
+  Future<TsuLinkSelf> open() async {
+    mo = true;
+    return const TsuLinkSelf(alias: 'A', fingerprint: 'AA');
+  }
+
+  @override
+  Future<void> close() async => mo = false;
+  @override
+  Future<List<TsuLinkDevice>> devices() async => const [];
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class _LinkGia extends LinkService {
+  _LinkGia(LocalStore store, this.cong) : super(store: store, alias: 'A');
+  final _CongLink cong;
+  late final _c = HistoryLinkController(inner: cong, history: HistoryLink(store, FakeRecords()));
+  @override
+  Future<HistoryLinkController> controller() async => _c;
 }
 
 class _Nguon implements TsuManifestSource {
@@ -150,6 +183,62 @@ void main() {
     await t.runAsync(s.measurement.start);
     expect(mic.mo, isTrue);
     await t.runAsync(s.measurement.pause);
+  });
+
+  /// Xuống nền (mở trình duyệt tải bản mới) rồi quay lại.
+  Future<void> xuongNenRoiQuayLai(WidgetTester t) async {
+    for (final s in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      t.binding.handleAppLifecycleStateChanged(s);
+    }
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 50));
+  }
+
+  testWidgets('đang mở Đồng bộ thiết bị thì khoá: đóng cổng, quay lại từ nền cũng không mở; mở khoá thì mở lại', (
+    t,
+  ) async {
+    var tra = (await t.runAsync(() => banKe(const {})))!;
+    final g = cong(() async => tra);
+    final link = _CongLink();
+    final s = (await t.runAsync(() => services(link: (store) => _LinkGia(store, link))))!;
+    await t.pumpWidget(SoundDbApp(services: s, updateGate: g));
+    await t.pumpAndSettle();
+    Future<void> cho() async {
+      // Đẩy Lịch sử vào kho qua SQLite chạy trên luồng thật.
+      for (var i = 0; i < 6; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    t
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(MaterialPageRoute<void>(builder: (_) => const DeviceSyncPage()))
+        .ignore();
+    await cho();
+    expect(link.mo, isTrue);
+
+    tra = (await t.runAsync(() => banKe(kenhMoi)))!;
+    await t.runAsync(g.check);
+    await cho();
+    expect(link.mo, isFalse);
+    await xuongNenRoiQuayLai(t);
+    await cho();
+    expect(link.mo, isFalse);
+
+    tra = (await t.runAsync(() => banKe(const {})))!;
+    await t.runAsync(g.check);
+    await cho();
+    expect(link.mo, isTrue);
+    await t.pumpWidget(const SizedBox());
+    await cho();
   });
 
   testWidgets('mất mạng: dùng app bình thường', (t) async {

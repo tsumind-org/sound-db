@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -28,8 +26,6 @@ class _DeviceSyncPageState extends State<DeviceSyncPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _controller ??= AppScope.of(context).link.controller();
-    // App bị khoá chờ cập nhật ⇒ đóng cổng mạng nội bộ, không đợi người dùng rời màn.
-    if (UpdateLockScope.lockedOf(context)) unawaited(_controller!.then((c) => c.close()).catchError((Object _) {}));
   }
 
   /// Camera quét QR chỉ trên Android (bản Windows dùng "Hiện mã QR" hoặc "So mã số").
@@ -51,7 +47,11 @@ class _DeviceSyncPageState extends State<DeviceSyncPage> {
       future: _controller,
       builder: (context, snap) {
         final c = snap.data;
-        if (c != null) return TsuLinkSyncScreen(controller: c, scanQr: _canScan ? _scan : null);
+        if (c != null) {
+          return ReleaseWhenLocked(
+            builder: (_) => TsuLinkSyncScreen(controller: c, scanQr: _canScan ? _scan : null),
+          );
+        }
         return Scaffold(
           appBar: AppBar(title: Text(l.deviceSync)),
           body: Center(

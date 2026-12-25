@@ -32,6 +32,16 @@ class UpdateLockScope extends InheritedNotifier<TsuUpdateGate> {
       context.dependOnInheritedWidgetOfExactType<UpdateLockScope>()?.notifier?.isLocked ?? false;
 }
 
+/// Phần giữ camera hay cổng mạng: bị khoá thì gỡ khỏi cây để tự nhả, hết khoá thì dựng lại. Chỉ gọi `close()` từ ngoài
+/// là chưa đủ, vì màn đồng bộ tự mở lại cổng khi app quay lại từ nền.
+class ReleaseWhenLocked extends StatelessWidget {
+  const ReleaseWhenLocked({super.key, required this.builder});
+  final WidgetBuilder builder;
+
+  @override
+  Widget build(BuildContext context) => UpdateLockScope.lockedOf(context) ? const SizedBox.shrink() : builder(context);
+}
+
 /// Cổng bắt buộc cập nhật (APP_INTEGRITY 2.2). Mọi bản dựng hiện phát hành qua GitHub; bản cho cửa hàng phải truyền
 /// `--dart-define=SOUNDDB_CHANNEL=<kênh>`.
 TsuUpdateGate createUpdateGate(LocalStore store) => TsuUpdateGate(

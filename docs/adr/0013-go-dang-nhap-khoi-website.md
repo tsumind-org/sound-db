@@ -12,8 +12,8 @@ không chức năng nào cần tài khoản.
 
 - Gỡ trang `/dang-nhap/`, `/bang-dieu-khien/` (vi, en), mọi route `/auth/*`, `/api/v1/me*`, `/api/v1/auth/*`. Hai trang cũ chuyển 301 về trang chủ.
 - Worker chỉ còn tệp tĩnh, CSP riêng cho `/do/` và `/api/v1/health`.
-- Dữ liệu tài khoản cũ trong D1 không route nào đọc hay ghi; `cleanup` vẫn xoá phần hết hạn. Người từng đăng nhập yêu cầu xem hay xoá qua
-  email ghi ở trang Bảo mật. Xoá hẳn các bảng cần chủ dự án xác nhận, làm ở migration riêng.
+- Dữ liệu tài khoản cũ trong D1 không route nào đọc hay ghi. Chủ dự án đồng ý xoá hẳn ngày 25/12/2026: migration `0006` bỏ mọi bảng, gỡ luôn mã
+  `cleanup`. Số dòng đo trước khi xoá: 1 tài khoản, 2 thiết bị, 13 token làm mới, 32 yêu cầu đăng nhập, 39 bộ đếm giới hạn, 6 dòng nhật ký.
 
 ## Hệ quả
 

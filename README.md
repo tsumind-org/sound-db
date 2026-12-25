@@ -20,7 +20,7 @@ Không có gói trả tiền (ADR-0012).
 | `packages/dsp-dart` | Bản Dart của lõi, phải khớp `conformance/vectors.json` | Dart |
 | `apps/app` | App di động + desktop | Flutter 3.50.3 (`.fvmrc`) |
 | `apps/web` | Website + máy đo trên trình duyệt | Astro, TypeScript |
-| `services/sync-api` | Phục vụ website tĩnh, CSP riêng cho máy đo, `/api/v1/health` | Cloudflare Workers + D1, Hono |
+| `services/sync-api` | Phục vụ website tĩnh, CSP riêng cho máy đo, `/api/v1/health` | Cloudflare Workers, Hono |
 | `tokens/` | Khối token riêng (bảng đen tuyền + xanh logo, màu biểu đồ) ghép lên `.standards/tokens` | JSON |
 
 Kiến trúc và lý do chọn: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Phương pháp đo và giới hạn:

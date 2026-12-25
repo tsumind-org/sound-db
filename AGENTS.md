@@ -40,7 +40,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Stack**: Rust (lõi DSP + WASM), Dart/Flutter (app), Astro + TypeScript (web), Cloudflare Workers + D1 + Hono
   (máy chủ). Chi tiết và lý do: `docs/ARCHITECTURE.md`.
 - **Hạng xác thực**: KHÔNG tài khoản ở app, web và máy chủ (ADR-0010, ADR-0013).
-- **Mức phân loại dữ liệu cao nhất**: D2 (số đo cá nhân CHỈ trên thiết bị, ADR-0009; dữ liệu tài khoản cũ trong D1 chờ chủ dự án xác nhận xoá).
+- **Mức phân loại dữ liệu cao nhất**: D2 (số đo cá nhân CHỈ trên thiết bị, ADR-0009; dữ liệu tài khoản cũ đã xoá bằng migration `0006`).
   Không có âm thanh, không vị trí.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (GitHub `tsumind-dev`).
 
@@ -100,7 +100,7 @@ npx npm@11 install && npm test && npm run build
   `src/views/` + hai lớp bọc `src/pages/x.astro`, `src/pages/en/x.astro`. Trang cần header riêng của Worker (như
   `/do/`) phải thêm cả bản `/en/` vào `run_worker_first`.
 - **Tệp chính của Worker chỉ export handler.** Export hằng/hàm thường từ `src/index.ts` làm workerd từ chối khởi
-  động ("Incorrect type for map entry"). Đặt chúng ở module khác (`src/maintenance.ts`).
+  động ("Incorrect type for map entry"). Đặt chúng ở module khác (`src/csp.ts`).
 - **CSP trang `/do/` do Worker đặt**, không qua `_headers`: hai luật `_headers` trùng khóa bị NỐI bằng dấu phẩy và
   trình duyệt áp cả hai CSP (WebAssembly bị chặn im lặng).
 - **Bộ test máy chủ chạy trên workerd của vitest-pool-workers**, `compatibility_date` của `wrangler.test.jsonc`

@@ -229,7 +229,8 @@ Mô hình: **Opus** (xác thực, migration D1 production, dữ liệu cá nhân
   xoá theo ADR-0008 mục 3, Luật 91/2025/QH15).
 - [x] `network-egress.json` từ mẫu (E1 bản kê `tsumind.com`, E2 GitHub Releases, E3 Play, E4 LAN tsulink, `neutral_hosts`/`scan_exclude` có
   lý do); `.standards/scripts/check-network-egress.sh` đạt; thêm vào CI.
-- [ ] 👤 Xác nhận xoá dữ liệu tài khoản cũ trong D1 ⇒ migration `0006` DROP bảng, ghi nhật ký xoá; gỡ secret `SESSION_SECRET`, `IP_HASH_SALT`
+- [x] 👤 Xác nhận xoá dữ liệu tài khoản cũ trong D1 (chủ dự án đồng ý 25/12/2026) ⇒ migration `0006` DROP bảng.
+- [ ] 👤 Duyệt lượt deploy chạy migration `0006`; sau đó gỡ secret Worker `SESSION_SECRET`, `IP_HASH_SALT`, ghi nhật ký xoá vào STATE.
 - [ ] Phiếu `XD`/`HD` tới `tsumind-org/tsumind`: gỡ client OIDC `sounddb` (hai redirect) khỏi `OAuthClient`; `AGENTS.md` B.1/B.5 bỏ mục
   đăng nhập. HD-0027 + phiếu 01 ⇒ Kết quả "không áp dụng - đã gỡ OIDC" + ĐÓNG.
 - [x] Test máy chủ (vitest-pool-workers): `/auth/*`, `/api/v1/me*` 404; `npm test && npm run build`, `astro check`.
@@ -364,7 +365,7 @@ hoặc ghi lý do còn mở; STATE + AKB cập nhật.
 
 ## Việc 👤 của đợt Q13 (không chặn Phase khác)
 
-- P4: xác nhận xoá dữ liệu tài khoản trên D1 production (migration 0006) + duyệt deploy.
+- P4: duyệt deploy chạy migration 0006 (đã đồng ý xoá 25/12/2026).
 - P8/P9: duyệt giao diện kính nhẹ + trang tải về mới trước khi gộp (mục 6.5 - giao diện).
 - P10: đăng nhập bestpractices.dev; P11: cầm máy Android + Windows cùng Wi-Fi cho Tsu Link, TalkBack nghe thật.
 - P11: phiên điều phối đặt Environment `versions` (`dat-versions-env.sh`); Play Console chỉ từ 26/12/2026 (Phase ⏰).

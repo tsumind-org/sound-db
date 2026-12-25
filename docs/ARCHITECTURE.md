@@ -47,14 +47,14 @@ Linux, macOS, iOS: **tạm dừng phát triển** - CI và `release.yml` không 
 | --- | --- | --- | --- |
 | Âm thanh thô | - | KHÔNG lưu, không gửi | chỉ trong bộ nhớ của thiết bị |
 | Phiên đo (tóm tắt, chuỗi LAeq/giây, phổ 1/3 octave), hồ sơ hiệu chuẩn | D2 | CHỈ SQLite cục bộ (ADR-0009) | không vị trí, không lên máy chủ |
-| Tài khoản của bản cũ (email, tên, ảnh, thiết bị, nhật ký) | D2 | D1 | không route nào đọc hay ghi; chờ chủ dự án xác nhận xoá (ADR-0013) |
+| Tài khoản của bản cũ | - | đã xoá | migration `0006` xoá mọi bảng của D1 (ADR-0013) |
 
 ## 4. Hạn mức đang dùng
 
 | Dịch vụ | Gói | Hạn mức | Ước lượng dùng | Cập nhật |
 | --- | --- | --- | --- | --- |
 | Cloudflare Workers | Free | 100.000 yêu cầu/ngày | tệp tĩnh không tính; chỉ trang `/do/` và health chạy Worker | 25/12/2026 |
-| Cloudflare D1 | Free | 5 GB, 5 triệu lượt đọc hàng/ngày | chỉ dữ liệu tài khoản cũ chờ xoá | 25/12/2026 |
+| Cloudflare D1 | Free | 5 GB, 5 triệu lượt đọc hàng/ngày | cơ sở dữ liệu trống, chỉ giữ cho bước migration | 25/12/2026 |
 | GitHub Actions | Public | không giới hạn phút | CI + build 5 nền tảng | 17/11/2026 |
 
 ## 5. Luồng chính

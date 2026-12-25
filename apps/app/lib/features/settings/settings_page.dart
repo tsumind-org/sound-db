@@ -1,10 +1,11 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:tsumind_ui/tsumind_ui.dart' show showTsuOpenExternal;
 
 import '../../app_scope.dart';
 import '../../core/format.dart';
 import '../../l10n/l10n.dart';
+import '../../services/update_gate.dart' show appVersion;
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/common.dart';
@@ -15,7 +16,6 @@ import 'calibration.dart';
 /// Website sản phẩm (Giới thiệu).
 const siteUrl = String.fromEnvironment('SOUNDDB_SITE', defaultValue: 'https://sound.tsumind.com');
 
-const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.12.0101');
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -140,12 +140,12 @@ class SettingsPage extends StatelessWidget {
                 ),
                 title: const Text('Sound Db'),
                 subtitle: Text(l.versionLine(appVersion)),
-                onTap: () => launchUrl(Uri.parse(siteUrl), mode: LaunchMode.externalApplication),
+                onTap: () => showTsuOpenExternal(context, siteUrl, ten: 'Sound Db', dich: 'trang sản phẩm'),
               ),
               ListTile(
                 leading: const TsuMindMark(size: 24),
                 title: const Text('tsumind.com'),
-                onTap: () => launchUrl(Uri.parse('https://tsumind.com'), mode: LaunchMode.externalApplication),
+                onTap: () => showTsuOpenExternal(context, 'https://tsumind.com', ten: 'Sound Db', dich: 'trang chủ TsuMIND'),
               ),
               const SizedBox(height: SdbSpacing.s8),
             ],

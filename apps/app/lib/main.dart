@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 import 'app.dart';
 import 'app_scope.dart';
@@ -12,6 +13,7 @@ import 'data/legacy_dir.dart';
 import 'legacy_cleanup.dart';
 import 'services/measurement.dart';
 import 'services/settings.dart';
+import 'services/update_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +36,9 @@ Future<void> main() async {
     measurement: MeasurementController(settings),
     deviceModel: await _deviceModel(),
   );
-  runApp(SoundDbApp(services: services));
+  final gate = createUpdateGate(store);
+  TsuGateBackObserver(gate).attach(); // trước runApp, để nút Quay lại vào lớp khoá trước
+  runApp(SoundDbApp(services: services, updateGate: gate));
   // Không tài khoản (ADR-0008): xoá token đăng nhập cũ trong kho bí mật. Dữ liệu đo KHÔNG rời thiết bị (ADR-0009).
   unawaited(removeLegacySecureKeys());
 }

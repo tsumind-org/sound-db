@@ -1,20 +1,27 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:tsumind_ui/tsumind_ui.dart' show showTsuOpenExternal;
+import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 import 'app_scope.dart';
 import 'l10n/l10n.dart';
 import 'features/analysis/analysis_page.dart';
 import 'features/history/history_page.dart';
 import 'features/meter/meter_page.dart';
+import 'features/settings/backup_section.dart';
 import 'features/settings/settings_page.dart';
 import 'features/tools/tools_page.dart';
+import 'services/update_gate.dart';
 import 'theme/app_theme.dart';
 
 class SoundDbApp extends StatelessWidget {
-  const SoundDbApp({super.key, required this.services});
+  const SoundDbApp({super.key, required this.services, this.updateGate});
 
   final AppServices services;
+
+  /// Có bản mới thì khoá toàn bộ chức năng, chỉ còn cập nhật và xuất dữ liệu. `null` chỉ dùng trong test màn hình.
+  final TsuUpdateGate? updateGate;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +35,14 @@ class SoundDbApp extends StatelessWidget {
           builder: (context, child) {
             // Chuỗi/định dạng dùng ngoài cây widget (dịch vụ, format.dart) theo đúng ngôn ngữ đang hiển thị.
             setActiveLocale(Localizations.localeOf(context));
-            return child!;
+            final gate = updateGate;
+            if (gate == null) return child!;
+            return TsuUpdateGateView(
+              gate: gate,
+              onUpdate: (c) => showTsuOpenExternal(c, downloadPage, ten: 'Sound Db', dich: 'trang tải bản mới'),
+              onExport: BackupSection.export,
+              child: child!,
+            );
           },
           theme: buildTheme(Brightness.light),
           darkTheme: buildTheme(Brightness.dark),

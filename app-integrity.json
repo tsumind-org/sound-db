@@ -1,9 +1,32 @@
 {
   "v": 1,
   "product": "sounddb",
-  "channels": ["github", "scoop", "winget", "play"],
-  "platforms": ["windows", "android"],
+  "channels": [
+    "github",
+    "scoop"
+  ],
+  "platforms": [
+    "windows",
+    "android"
+  ],
+  "update_gate": {
+    "since": "26.12.2501",
+    "test": "apps/app/test/update_gate_test.dart",
+    "no_skip_test": {
+      "test": "apps/app/test/update_gate_test.dart",
+      "case": "có bản mới, chưa dưới mức tối thiểu: vẫn khoá, đúng hai nút, không có nút bỏ qua"
+    }
+  },
   "install_scope": "per-user",
-  "silent_update": { "na": "Luồng cập nhật một chạm (mục 2.7) và test 6 ca làm ở Phase P7 (PLAN.md), trước 23/12/2026; tới lúc đó bản cài chỉ cập nhật qua winget/scoop/cửa hàng" },
-  "version_raise": { "na": "Chưa nâng bản kê qua CI; làm ở Phase P11 cùng bản phát hành duy nhất (HD-0087, hạn 01/01/2027)" }
+  "silent_update": {
+    "na": "Windows chỉ có gói zip chạy tại chỗ, Android cài ngoài cửa hàng: nút Cập nhật ngay mở trang tải trên website. Cập nhật một chạm làm ở Phase P7 (docs/PLAN.md)"
+  },
+  "version_raise": {
+    "environment": "versions",
+    "workflow": ".github/workflows/kenh-phat-hanh.yml",
+    "scoop": {
+      "manifest": "sound-db",
+      "asset": "sound-db_{version}_windows-x64.zip"
+    }
+  }
 }

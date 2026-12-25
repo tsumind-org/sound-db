@@ -29,7 +29,7 @@ class BackupSection extends StatelessWidget {
           leading: const Icon(Icons.upload_file_outlined),
           title: Text(l.backupExport),
           subtitle: Text(l.backupExportHint),
-          onTap: () => _export(context),
+          onTap: () => export(context),
         ),
         ListTile(
           key: const Key('backup-import'),
@@ -44,7 +44,8 @@ class BackupSection extends StatelessWidget {
 
   static String backupFileName(DateTime now) => 'sound-db-${now.toIso8601String().substring(0, 10)}.tsubak';
 
-  Future<void> _export(BuildContext context) async {
+  /// Xuất `.tsubak`: mục Sao lưu và hộp thoại bắt buộc cập nhật dùng chung.
+  static Future<void> export(BuildContext context) async {
     final backup = AppScope.of(context).backup;
     final password = await showDialog<_ExportChoice>(
       context: context,

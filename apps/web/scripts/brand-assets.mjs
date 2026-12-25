@@ -199,6 +199,17 @@ async function main() {
   const at = (size, src = rounded) =>
     sharp(src).resize(size, size, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
   const png = async (size, src) => sharp(await at(size, src)).png({ palette: true, quality: 92, effort: 10, compressionLevel: 9 }).toBuffer();
+  // Logo web chừa lề trong suốt để nét ngoài cùng không chạm mép (BRAND_ASSETS 15.2 điểm 1).
+  const chuaLe = (size, src) => {
+    const le = Math.max(2, Math.round(size / 24));
+    const inner = size - 2 * le;
+    return sharp(src)
+      .resize(inner, inner, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' })
+      .extend({ top: le, bottom: le, left: le, right: le, background: CLEAR })
+      .png({ compressionLevel: 9 })
+      .toBuffer();
+  };
+  const nen = (buf) => sharp(buf).png({ palette: true, quality: 92, effort: 10, compressionLevel: 9 }).toBuffer();
   const onSolid = async (size, scale, src = rounded) => {
     const inner = Math.round(size * scale);
     const pad = Math.round((size - inner) / 2);
@@ -219,11 +230,19 @@ async function main() {
   const variants = markLight ? [['', webMark], ['-light', markLight]] : [['', webMark]];
   for (const [suffix, src] of variants) {
     for (const s of [48, 96, 144, 192]) {
-      const base = sharp(await at(s, src));
+      const base = sharp(await chuaLe(s, src));
       emit(pub(`brand/logo-${CFG.id}${suffix}-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
       emit(pub(`brand/logo-${CFG.id}${suffix}-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
     }
-    emit(pub(`brand/logo-${CFG.id}${suffix}.png`), await png(512, src));
+    emit(pub(`brand/logo-${CFG.id}${suffix}.png`), await nen(await chuaLe(512, src)));
+  }
+  // Dấu hiệu TsuMIND ở chân trang và trong app: bản chép của bộ quy ước (assets/brand/tsumind/dist/symbol, 512 px).
+  const tsumind = fs.readFileSync(path.join(ROOT, 'assets/brand/source/logo-tsumind.png'));
+  emit(pub('brand/logo-tsumind-256.png'), await nen(await chuaLe(256, tsumind)));
+  for (const s of [48, 96]) {
+    const base = sharp(await chuaLe(s, tsumind));
+    emit(pub(`brand/logo-tsumind-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
+    emit(pub(`brand/logo-tsumind-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
   }
 
   // --- Favicon + PWA. favicon.svg (vector, tự đổi theo prefers-color-scheme) đứng TRƯỚC favicon.ico trong <head>.
@@ -286,7 +305,7 @@ async function main() {
   // Icon trong bundle (data/flutter_assets/assets/brand/icon-512.png): tệp .desktop của gói Linux dùng.
   emit(flutter('assets/brand/icon-512.png'), await at(512));
   // Dấu hiệu TsuMIND đặt trước liên kết tới tsumind.com trong app (BRAND_ASSETS 4.1.0) - cùng nguồn với chân trang web.
-  emit(flutter('assets/brand/tsumind-mark.png'), await png(96, fs.readFileSync(path.join(WEB, 'public/brand/logo-tsumind-256.png'))));
+  emit(flutter('assets/brand/tsumind-mark.png'), await nen(await chuaLe(96, tsumind)));
 
   // --- Ghi hoặc kiểm.
   const bad = [];

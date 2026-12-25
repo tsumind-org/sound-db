@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "tsudev-sound-db",
-  "winget": "tsudev.SoundDb",
+  "winget": "tsumind.SoundDb",
   "homepage": "https://sound.tsumind.com",
   "license": "Apache-2.0",
   "description": {

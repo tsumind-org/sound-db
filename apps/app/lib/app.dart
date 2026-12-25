@@ -42,6 +42,7 @@ class SoundDbApp extends StatelessWidget {
               gate: gate,
               onUpdate: (c) => showTsuOpenExternal(c, downloadPage, ten: 'Sound Db', dich: 'trang tải bản mới'),
               onExport: BackupSection.export,
+              logo: Image.asset('assets/brand/icon-512.png', filterQuality: FilterQuality.medium),
               child: UpdateLockScope(
                 gate: gate,
                 child: _StopWhenLocked(gate: gate, measurement: services.measurement, child: child!),

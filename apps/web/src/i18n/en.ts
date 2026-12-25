@@ -129,9 +129,10 @@ export const en: Dict = {
     baoLoHong: 'Report a vulnerability',
     baoLoHongDan: 'Found a vulnerability? Send a <strong>private</strong> report to the email below; please do not post it publicly. We respond within <strong>7 days</strong>.',
     bangChung: 'Self-verifiable evidence',
-    bangChungDan: 'Each row links to a result page hosted by a third party, so you can check it yourself. Scores are shown exactly as measured on the date given, even when not top marks.',
+    bangChungDan: 'Results are measured and hosted by third parties; where a row has a link, you can check it yourself. Scores are shown exactly as measured on the date given, even when not top marks.',
     cot: ['Evidence', 'Result', 'Verify', 'Measured'],
     kiemChung: 'Verify ↗',
+    khongLienKet: 'No link',
     ten: {
       E1: 'OpenSSF Best Practices',
       E2: 'OpenSSF Scorecard',

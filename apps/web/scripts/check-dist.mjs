@@ -44,8 +44,8 @@ function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
   const chuHienThi = boScript(html);
   for (const [mau, ly] of CAM) if (mau.test(chuHienThi)) loi.push(`${ten}: ${ly}`);
-  // PRODUCT_POLICY 3.10: trang không dẫn khách tới kho mã; Scorecard của bên thứ ba chỉ mang tên kho trong tham số.
-  if (/href="https:\/\/(?:[a-z]+\.)?github\.com\//i.test(html)) loi.push(`${ten}: có liên kết GitHub`);
+  // PRODUCT_POLICY 3.10: trang không dẫn khách tới kho mã, kể cả địa chỉ nằm trong tham số (scorecard.dev).
+  if (/href="https?:[^"]*github(?:usercontent)?\.com/i.test(html)) loi.push(`${ten}: có liên kết GitHub`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Sound Db \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
@@ -109,6 +109,8 @@ if (secTxt.match(/^Contact:\s*(\S+)/m)?.[1] !== 'mailto:security@tsumind.com') l
 if (!/^Policy: https:\/\/sound\.tsumind\.com\/security\/$/m.test(secTxt)) loi.push('security.txt: Policy phải trỏ /security/');
 // SEC2: mỗi bằng chứng có liên kết https của bên thứ ba + ngày đo thật (không ở tương lai, không chỗ trống chờ điền);
 // trang /security (vi + en) hiện đủ mục.
+// E2 (Scorecard): địa chỉ kết quả mang tên kho GitHub nên trang chỉ hiện điểm (PRODUCT_POLICY 3.10).
+const KHONG_LIEN_KET = new Set(['E2']);
 const tin = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../docs/security/trust.json'), 'utf8'));
 for (const e of tin.evidence) {
   if (!/^https:\/\//.test(e.url ?? '')) loi.push(`trust.json ${e.id}: thiếu liên kết kiểm chứng https`);
@@ -119,7 +121,9 @@ for (const e of tin.evidence) {
 for (const [trang, chu] of [['security/index.html', 'Báo lỗ hổng'], ['en/security/index.html', 'Report a vulnerability']]) {
   const html = readFileSync(join(dist, trang), 'utf8');
   if (!html.includes(chu) || !html.includes('mailto:security@tsumind.com')) loi.push(`${trang}: thiếu mục ${chu}`);
-  for (const e of tin.evidence) if (!html.includes(e.url.replace(/&/g, '&amp;'))) loi.push(`${trang}: thiếu liên kết ${e.id}`);
+  // Mục không kèm liên kết (Scorecard) vẫn phải hiện kết quả.
+  for (const e of tin.evidence) if (!html.includes(`<td>${e.status.replace(/&/g, '&amp;')}</td>`)) loi.push(`${trang}: thiếu kết quả ${e.id}`);
+  for (const e of tin.evidence) if (!KHONG_LIEN_KET.has(e.id) && !html.includes(e.url.replace(/&/g, '&amp;'))) loi.push(`${trang}: thiếu liên kết ${e.id}`);
 }
 // Đường dẫn cũ phải chuyển 301 thẳng tới trang có thật (HD-0245).
 {

@@ -12,8 +12,6 @@
 
 ```bash
 npx wrangler d1 create sound-db --location apac          # chép database_id vào services/sync-api/wrangler.jsonc
-openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET --config services/sync-api/wrangler.jsonc
-openssl rand -base64 24 | npx wrangler secret put IP_HASH_SALT --config services/sync-api/wrangler.jsonc
 npm run deploy
 ```
 
@@ -33,31 +31,21 @@ tsu-nhan-bi-mat --min 35 --max 90 --stdout | gh secret set CLOUDFLARE_API_TOKEN 
 
 Đọc giá trị đã lưu: `set -a; . ~/.config/tsumind/cloudflare-tsumind-pages.env; set +a` - không `cat`, không đưa vào tham số lệnh.
 
-Đăng ký client OIDC ở TsuMIND (chỉ OWNER, chèn bảng - TsuMIND `docs/auth.md` mục 8):
-
-```sql
-INSERT INTO "OAuthClient" (id, name, "redirectUris", "postLogoutRedirectUris", scopes)
-VALUES ('sounddb', 'Sound Db', ARRAY['https://sound.tsudev.com/auth/callback', 'https://sounddb.tsudev.com/auth/callback'], ARRAY['https://sound.tsudev.com/'], ARRAY['profile', 'email']);
-```
-
 ## 3. Nghiệm thu sau mỗi lần triển khai
 
 ```bash
 curl -s https://sound.tsumind.com/api/v1/health                     # {"ok":true,...}
 curl -sI https://sound.tsumind.com/do/ | grep -i content-security   # có 'wasm-unsafe-eval', đúng MỘT dòng
 curl -sI https://sound.tsumind.com/ | grep -i content-security      # KHÔNG có wasm-unsafe-eval
-curl -s -o /dev/null -w '%{http_code}\n' https://sound.tsumind.com/api/v1/me   # 401
-curl -sI https://sound.tsumind.com/auth/web/start | grep -i '^location: https://tsudev'   # (sau khi đăng ký client)
+curl -s -o /dev/null -w '%{http_code}\n' https://sound.tsumind.com/auth/web/start   # 404 (ADR-0013)
 ```
 
 Mã 200 không chứng minh trang có nội dung: mở `/do/`, bấm Bắt đầu đo, thấy số nhảy.
 
-## 4. Sao lưu và xoay khóa
+## 4. Dữ liệu tài khoản cũ
 
-- `npx wrangler d1 export sound-db --remote --output sound-db-$(date +%Y%m%d).sql` (dữ liệu D2: mã hoá bằng `age`
-  trước khi cất).
-- Xoay `SESSION_SECRET`: mọi access token cũ hết hiệu lực (app tự xoay bằng refresh token, người dùng không thấy).
-- Lộ `SESSION_SECRET`: xoay NGAY + `DELETE FROM refresh_tokens;` (buộc mọi thiết bị đăng nhập lại).
+D1 còn dữ liệu của người từng đăng nhập (D2) cho tới khi chủ dự án xác nhận xoá. Yêu cầu xem hay xoá tới qua `contact@tsumind.com`. Bản xuất
+`wrangler d1 export` phải mã hoá bằng `age` trước khi cất.
 
 ### 4.1. Khoá ký Android và bí mật lúc lưu trữ (MH1, SECURITY_BASELINE 12.2)
 

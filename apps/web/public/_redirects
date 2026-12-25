@@ -1,3 +1,12 @@
 # Nút tải ở /tai-ve/ dẫn /tai/<thẻ>/<tệp> trên chính trang này (PRODUCT_POLICY 3.10). Lớp máy: chuyển tiếp 302 tới tệp đính kèm
 # bản phát hành, nơi duy nhất giữ tệp cài; chỉ nhận đúng một thẻ và một tên tệp của Sound Db.
 /tai/:the/:tep https://github.com/tsumind-org/sound-db/releases/download/:the/:tep 302
+# Trang tài khoản đã gỡ (ADR-0013).
+/dang-nhap/ / 301
+/bang-dieu-khien/ / 301
+/en/dang-nhap/ /en/ 301
+/en/bang-dieu-khien/ /en/ 301
+/dang-nhap / 301
+/bang-dieu-khien / 301
+/en/dang-nhap /en/ 301
+/en/bang-dieu-khien /en/ 301

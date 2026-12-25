@@ -9,8 +9,7 @@ Miễn phí, mã nguồn mở; dữ liệu đo chỉ ở trên thiết bị củ
 Không có gói trả tiền (ADR-0012).
 
 - Website: <https://sound.tsumind.com> · máy đo trên web: <https://sound.tsumind.com/do/>
-- Hạng sản phẩm: **B - app có kết nối** (`.standards/docs/AUTH_AND_ACCOUNT.md` mục 1): mọi chức năng đo chạy
-  ngoại tuyến ở chế độ khách; đăng nhập trên web chỉ để quản lý thiết bị đã đăng nhập trước đây.
+- Không tài khoản, không đăng nhập, ở cả app lẫn website (ADR-0010, ADR-0013). Mọi chức năng đo chạy ngoại tuyến.
 - Giấy phép: [Apache 2.0](LICENSE).
 
 ## Cấu trúc (hình trạng B - monorepo)
@@ -20,8 +19,8 @@ Không có gói trả tiền (ADR-0012).
 | `packages/dsp-core` | Lõi DSP **tham chiếu** (độ chính xác của cả hệ) + lớp vỏ WASM | Rust |
 | `packages/dsp-dart` | Bản Dart của lõi, phải khớp `conformance/vectors.json` | Dart |
 | `apps/app` | App di động + desktop | Flutter 3.50.3 (`.fvmrc`) |
-| `apps/web` | Website + máy đo trên trình duyệt + bảng điều khiển tài khoản | Astro, TypeScript |
-| `services/sync-api` | Đăng nhập (RP OIDC của tsumind.com), token app (không giữ dữ liệu đo); phục vụ luôn website tĩnh | Cloudflare Workers + D1, Hono |
+| `apps/web` | Website + máy đo trên trình duyệt | Astro, TypeScript |
+| `services/sync-api` | Phục vụ website tĩnh, CSP riêng cho máy đo, `/api/v1/health` | Cloudflare Workers + D1, Hono |
 | `tokens/` | Khối token riêng (bảng đen tuyền + xanh logo, màu biểu đồ) ghép lên `.standards/tokens` | JSON |
 
 Kiến trúc và lý do chọn: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Phương pháp đo và giới hạn:
@@ -35,21 +34,14 @@ cargo test -p sounddb-dsp
 (cd packages/dsp-dart && dart test)
 
 # App (cần Flutter 3.50.3)
-cd apps/app && flutter pub get && flutter run            # thêm --dart-define=SOUNDDB_API=http://127.0.0.1:8787 để dùng máy chủ local
+cd apps/app && flutter pub get && flutter run
 
 # Website + máy chủ (cần npm >= 11: `npx npm@11 install`)
 npm install
 npm run wasm && npm --workspace apps/web run build
 npm --workspace services/sync-api run migrate:local
-npm --workspace services/sync-api run dev                # http://127.0.0.1:8787 (cần services/sync-api/.dev.vars)
+npm --workspace services/sync-api run dev                # http://127.0.0.1:8787
 npm test                                                  # test API trên workerd thật
-```
-
-`services/sync-api/.dev.vars` (không commit) - sinh ngẫu nhiên tại máy, không chép bí mật thật vào đây:
-
-```bash
-printf 'SESSION_SECRET=%s\nIP_HASH_SALT=%s\nPUBLIC_ORIGIN=http://localhost:8787\n' \
-  "$(openssl rand -base64 48)" "$(openssl rand -base64 24)" > services/sync-api/.dev.vars && chmod 600 services/sync-api/.dev.vars
 ```
 
 Bí mật thật (Cloudflare, khoá ký...) chỉ nhận bằng `tsu-nhan-bi-mat`, không dán vào chat/tệp - `docs/DEPLOYMENT.md` mục 2.
@@ -73,7 +65,7 @@ calibration - on Windows, Android and in the browser (<https://sound.tsumind.com
 - **One DSP, two implementations**: the Rust core in `packages/dsp-core` is the reference (also compiled to
   WebAssembly for the web meter); the Dart port in `packages/dsp-dart` used by the Flutter app must reproduce the
   Rust conformance vectors (`conformance/vectors.json`), checked in CI.
-- **Offline first**: every measurement works without an account; signing in on the web with a TsuMIND account
-  (OIDC against tsumind.com) only lists previously signed-in devices. Measurement data never leaves the device (ADR-0009).
+- **Offline first**: every measurement works offline. There are no accounts and no sign-in, in the app or on the
+  website (ADR-0013). Measurement data never leaves the device (ADR-0009).
 - **Free and open source**: every feature is free, there is no paid plan.
 - **Build and test**: see [CONTRIBUTING.md](CONTRIBUTING.md) (English). Security: [SECURITY.md](SECURITY.md).

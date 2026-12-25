@@ -220,18 +220,19 @@ có Kết quả.
 
 Mô hình: **Opus** (xác thực, migration D1 production, dữ liệu cá nhân).
 
-- [ ] Kiểm kê đường mạng (bảng vào NB1R Kết quả): app (`url_launcher`, tsulink LAN E4, `in_app_purchase_android` E3 - gỡ ở P5), web,
+- [x] Kiểm kê đường mạng (bảng vào NB1R Kết quả): app (`url_launcher`, tsulink LAN E4, `in_app_purchase_android` E3 - gỡ ở P5), web,
   Worker. `allowBackup`, quyền mạng Android.
-- [ ] Web: gỡ `dang-nhap.astro`, `bang-dieu-khien.astro` (+ bản `/en/`), `src/scripts/dang-nhap.ts`, chữ "Tài khoản" ở header; trang
+- [x] Web: gỡ `dang-nhap.astro`, `bang-dieu-khien.astro` (+ bản `/en/`), `src/scripts/dang-nhap.ts`, chữ "Tài khoản" ở header; trang
   quyền riêng tư ghi "không thu thập, không gửi dữ liệu; mạng chỉ để kiểm phiên bản/tải cập nhật"; 301 hai đường cũ về trang chủ.
-- [ ] Worker: gỡ `src/auth/*`, `src/me/*`, `OIDC_ISSUER`, secret phiên; giữ phục vụ tĩnh, `/do/` CSP, `/api/v1/health`. Migration mới
+- [x] Worker: gỡ mã (25/12/2026, ADR-0013); việc xoá bảng tách ra mục dưới. Gỡ `src/auth/*`, `src/me/*`, `OIDC_ISSUER`, secret phiên; giữ phục vụ tĩnh, `/do/` CSP, `/api/v1/health`. Migration mới
   `0006_*` DROP bảng người dùng/thiết bị/nhật ký (0001-0005 bất biến) - 👤 xác nhận xoá (D1 chỉ có tài khoản thử của chủ dự án; ghi nhật ký
   xoá theo ADR-0008 mục 3, Luật 91/2025/QH15).
-- [ ] `network-egress.json` từ mẫu (E1 bản kê `tsumind.com`, E2 GitHub Releases, E3 Play, E4 LAN tsulink, `neutral_hosts`/`scan_exclude` có
+- [x] `network-egress.json` từ mẫu (E1 bản kê `tsumind.com`, E2 GitHub Releases, E3 Play, E4 LAN tsulink, `neutral_hosts`/`scan_exclude` có
   lý do); `.standards/scripts/check-network-egress.sh` đạt; thêm vào CI.
+- [ ] 👤 Xác nhận xoá dữ liệu tài khoản cũ trong D1 ⇒ migration `0006` DROP bảng, ghi nhật ký xoá; gỡ secret `SESSION_SECRET`, `IP_HASH_SALT`
 - [ ] Phiếu `XD`/`HD` tới `tsumind-org/tsumind`: gỡ client OIDC `sounddb` (hai redirect) khỏi `OAuthClient`; `AGENTS.md` B.1/B.5 bỏ mục
   đăng nhập. HD-0027 + phiếu 01 ⇒ Kết quả "không áp dụng - đã gỡ OIDC" + ĐÓNG.
-- [ ] Test máy chủ (vitest-pool-workers): `/auth/*`, `/api/v1/me*` 404; `npm test && npm run build`, `astro check`.
+- [x] Test máy chủ (vitest-pool-workers): `/auth/*`, `/api/v1/me*` 404; `npm test && npm run build`, `astro check`.
 
 Nghiệm thu: `git grep -iE "oidc|OIDC_ISSUER|/auth/|dang-nhap"` (trừ `.standards/`, migrations cũ, CHANGELOG, ADR) rỗng;
 `check-network-egress.sh` + `check-standards.sh` 5f ĐẠT; deploy (👤 hoặc `duyet-moi-truong.py`) + đo `/api/v1/health` 200. NB1R ĐÓNG

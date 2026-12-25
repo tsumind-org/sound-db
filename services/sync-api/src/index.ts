@@ -1,11 +1,7 @@
 import { Hono, type Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
-import { authRoutes } from './auth/routes';
 import type { AppEnv, Env } from './env';
-import { ApiError, errorResponse } from './lib/errors';
-import { authOnCanonicalHost } from './lib/hosts';
-import { meRoutes } from './me/routes';
 import { METER_CSP, cleanup } from './maintenance';
 
 const app = new Hono<AppEnv>();
@@ -14,7 +10,8 @@ const app = new Hono<AppEnv>();
 // nhận header từ apps/web/public/_headers.
 app.use('*', async (c, next) => {
   await next();
-  if (c.req.path.startsWith('/api/') && Math.random() < 0.01) {
+  // Dữ liệu tài khoản cũ (ADR-0013) vẫn phải hết hạn đúng lúc: Worker nay ít lượt gọi nên dọn thường hơn.
+  if (Math.random() < 0.05) {
     c.executionCtx.waitUntil(cleanup(c.env).catch((e) => console.error('cleanup', e)));
   }
   const h = c.res.headers;
@@ -26,8 +23,6 @@ app.use('*', async (c, next) => {
   h.set('Cross-Origin-Resource-Policy', 'same-origin');
   if (!h.has('Content-Security-Policy')) h.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
 });
-
-app.use('/auth/*', authOnCanonicalHost);
 
 // Máy đo trên trình duyệt (vi `/do/`, en `/en/do/`) cần micro + WebAssembly.
 const meterPage = async (c: Context<AppEnv>) => {
@@ -47,13 +42,9 @@ app.get('/en/do/*', meterPage);
 
 app.get('/api/v1/health', (c) => c.json({ ok: true, service: 'sound-db', time: new Date().toISOString() }));
 
-app.route('/', authRoutes);
-app.route('/', meRoutes);
-
 app.notFound((c) => c.json({ code: 'not_found', message: 'Không tìm thấy.' }, 404));
 
 app.onError((err, c) => {
-  if (err instanceof ApiError) return errorResponse(c, err);
   if (err instanceof HTTPException) {
     return c.json({ code: 'http_error', message: err.status === 413 ? 'Dữ liệu gửi lên quá lớn.' : 'Yêu cầu không hợp lệ.' }, err.status);
   }

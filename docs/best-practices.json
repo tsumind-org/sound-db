@@ -39,7 +39,7 @@
     ],
     "documentation_interface": [
       "Met",
-      "The external interfaces are documented: the DSP core API in Rust doc comments, the flat WASM/FFI snapshot layout in packages/dsp-core/src/level.rs, the sync API and sign-in flow in docs/ARCHITECTURE.md and ADR-0003/0004: https://github.com/tsumind-org/sound-db/blob/main/docs/ARCHITECTURE.md"
+      "The external interfaces are documented: the DSP core API in Rust doc comments, the flat WASM/FFI snapshot layout in packages/dsp-core/src/level.rs, the web Worker and device sync in docs/ARCHITECTURE.md: https://github.com/tsumind-org/sound-db/blob/main/docs/ARCHITECTURE.md"
     ],
     "sites_https": [
       "Met",
@@ -135,7 +135,7 @@
     ],
     "build_floss_tools": [
       "Met",
-      "Rust, Dart, Flutter, Node.js, TypeScript, Astro, wrangler and all dependencies (rustfft, realfft, hono, jose, zod) are FLOSS."
+      "Rust, Dart, Flutter, Node.js, TypeScript, Astro, wrangler and all dependencies (rustfft, realfft, hono, cryptography, tsulink) are FLOSS."
     ],
     "test": [
       "Met",
@@ -147,7 +147,7 @@
     ],
     "test_most": [
       "Met",
-      "Tests cover the public behaviour: IEC 61672-1 weighting tables and tolerances, IEC 61260-1 band edges, levels/Leq/dose against synthetic signals, pitch detection, Rust/Dart agreement on every conformance vector, sign-in (state, nonce, PKCE), token rotation and reuse revocation, sync isolation and Pro gating."
+      "Tests cover the public behaviour: IEC 61672-1 weighting tables and tolerances, IEC 61260-1 band edges, levels/Leq/dose against synthetic signals, pitch detection, Rust/Dart agreement on every conformance vector, the update gate, device sync and the web Worker (removed account routes answer 404)."
     ],
     "test_continuous_integration": [
       "Met",
@@ -155,7 +155,7 @@
     ],
     "test_policy": [
       "Met",
-      "CONTRIBUTING.md: every change in behaviour comes with tests in the same pull request; a bug fix comes with a regression test; sign-in, token and sync changes also need a negative test: https://github.com/tsumind-org/sound-db/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md: every change in behaviour comes with tests in the same pull request; a bug fix comes with a regression test; update gate, backup and device sync changes also need a negative test: https://github.com/tsumind-org/sound-db/blob/main/CONTRIBUTING.md"
     ],
     "tests_are_added": [
       "Met",
@@ -179,35 +179,35 @@
     ],
     "know_secure_design": [
       "Met",
-      "The maintainer documented the security design: audio never leaves the device, no network without sign-in, OIDC + PKCE in the system browser, rotated refresh tokens, per-user isolation and the threat model: https://github.com/tsumind-org/sound-db/blob/main/docs/THREAT_MODEL.md"
+      "The maintainer documented the security design: audio and measurements never leave the device, no accounts, signed update manifest, encrypted local-network sync and the threat model: https://github.com/tsumind-org/sound-db/blob/main/docs/THREAT_MODEL.md"
     ],
     "know_common_errors": [
       "Met",
-      "SECURITY.md and the tests address common errors and their mitigations: CSRF (Origin + header), OIDC state/nonce/PKCE, JWT algorithm confusion (fixed algorithm lists), refresh token replay, cookie scope (__Host-), XSS (strict CSP), oversized input (schema limits), abuse (rate limits), PII in logs (salted IP hashes): https://github.com/tsumind-org/sound-db/blob/main/SECURITY.md"
+      "SECURITY.md and the threat model address common errors and their mitigations: XSS (strict CSP without unsafe-inline), forged update data (Ed25519 signature on the manifest), untrusted peers and malformed records in device sync, personal data exposure (no accounts, no server storage of measurements): https://github.com/tsumind-org/sound-db/blob/main/SECURITY.md"
     ],
     "crypto_published": [
       "Met",
-      "Only published algorithms: SHA-256, HMAC-SHA256 (HS256 access tokens), ECDSA P-256 (ES256, RFC 7518) for id_token and entitlement verification and client assertions, PKCE S256 (RFC 7636), TLS."
+      "Only published algorithms: SHA-256, Ed25519 (update manifest signature), ECDSA P-256 (device identity and mutual TLS certificates), X25519MLKEM768 with X25519 as fallback (key agreement in device sync), XChaCha20-Poly1305 and Argon2id (encrypted backup and sync store), BLAKE3 (file hashing), TLS 1.3."
     ],
     "crypto_call": [
       "Met",
-      "No primitives are implemented in the project: the server calls WebCrypto through the jose library and crypto.subtle; the app uses the Dart crypto package, Random.secure and the OS secret store (flutter_secure_storage)."
+      "No primitives are implemented in the project: the app verifies the update manifest with the Dart cryptography package and leaves device sync and encrypted backup to the shared tsulink library (rustls and published Rust crates). The server uses no cryptography of its own."
     ],
     "crypto_floss": [
       "Met",
-      "jose (MIT), the Dart crypto package (BSD-3-Clause), flutter_secure_storage (BSD-3-Clause) and the workerd WebCrypto runtime (Apache-2.0) are FLOSS."
+      "The Dart cryptography package (Apache-2.0), flutter_secure_storage (BSD-3-Clause) and tsulink with rustls and aws-lc-rs are FLOSS."
     ],
     "crypto_keylength": [
       "Met",
-      "HMAC keys are at least 32 random bytes (documented requirement for SESSION_SECRET), ECDSA P-256 (128-bit security), SHA-256."
+      "Ed25519, X25519 and ECDSA P-256 (128-bit security), ML-KEM-768 (hybrid with X25519), XChaCha20-Poly1305 with 256-bit keys, SHA-256."
     ],
     "crypto_working": [
       "Met",
-      "No broken or weak algorithms (MD5, SHA-1, DES, RC4, ECB) are used; JWT verification accepts only ES256 (tsumind.com tokens) or HS256 (own access tokens)."
+      "No broken or weak algorithms (MD5, SHA-1, DES, RC4, ECB) are used; the update manifest is accepted only with an Ed25519 signature from a pinned key."
     ],
     "crypto_weaknesses": [
       "Met",
-      "No security mechanism depends on an algorithm with known serious weaknesses; alg none and algorithm switching are rejected by fixed algorithm lists."
+      "No security mechanism depends on an algorithm with known serious weaknesses; the update manifest accepts one fixed algorithm (Ed25519) and the device sync channel accepts only TLS 1.3 key groups."
     ],
     "crypto_pfs": [
       "Met",
@@ -215,11 +215,11 @@
     ],
     "crypto_password_storage": [
       "N/A",
-      "The project does not store user passwords. Sign-in is delegated to tsumind.com through OIDC; the server keeps only SHA-256 hashes of opaque refresh tokens."
+      "The project has no accounts and does not store user passwords (ADR-0013)."
     ],
     "crypto_random": [
       "Met",
-      "State, nonce, PKCE verifiers, refresh tokens and identifiers come from cryptographically secure generators: crypto.getRandomValues and crypto.randomUUID on the server, Random.secure in the app."
+      "Keys and nonces for device sync and encrypted backup come from the operating system secure generator through the tsulink library."
     ],
     "delivery_mitm": [
       "Met",

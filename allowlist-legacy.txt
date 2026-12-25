@@ -16,16 +16,14 @@
 # Khoá lưu cục bộ đã có trên máy người dùng (localStorage/SharedPreferences)
 ^apps/web/public/theme\.js:
 ^apps/app/lib/features/history/history_page\.dart:
-# Máy chủ: IdP OIDC tsudev.com + host cũ cho app đã cài; gỡ ở Phase P4 (NB1R)
+# Máy chủ: host cũ cho app đã cài (ADR-0007)
 ^services/sync-api/
-^apps/web/src/scripts/dang-nhap\.ts:
 # Bản sao từ bộ quy ước, công cụ mượn repo cũ, nhãn font, tên tổ chức GitHub cũ trong hướng dẫn ký
 ^\.gitignore:
 ^scripts/check-standards\.sh:
 ^scripts/sync-standards\.sh:
 ^scripts/web/
 ^apps/web/src/styles/fonts
-^apps/web/public/_headers:
 ^apps/web/src/i18n/.*:.*tsudev-org
 ^AGENTS\.md:
 ^docs/PLAN\.md:

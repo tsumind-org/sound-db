@@ -13,6 +13,7 @@ const lienKet = [];
 const CAM = [
   [/tsumind\.com\/(pro|ung-ho)\b|TsuMIND Pro\b|ủng hộ tác giả|support the author/i, 'gói trả tiền hoặc lối góp tiền (ADR-0012)'], // UNGHO-MAY: mẫu cấm để chặn, không hiện cho người dùng
   [/đồng bộ (và sao lưu )?(lên )?đám mây|sao lưu đám mây|cloud (sync|backup)|sync(ed)? to the cloud/i, 'nói đồng bộ/sao lưu đám mây (ADR-0009)'],
+  [/đăng nhập bằng|tiếp tục với tài khoản|sign in with|continue with/i, 'lối đăng nhập (ADR-0013)'],
   [/phi lợi nhuận|non-?profit|từ thiện|tax-deductible|khấu trừ thuế/i, 'chữ cấm 3.7.4'],
   [/online\.gov\.vn|logoSaleNoti|Bộ Công Thương/i, 'logo/liên kết Bộ Công Thương (3.7.5 - chỉ tsumind.com)'],
 ];
@@ -87,7 +88,7 @@ if (/'unsafe-(inline|eval)'/.test(csp)) loi.push(`_headers: CSP không được 
 for (const f of ['theme.js', 'lang.js', 'wasm/sounddb_dsp.js', 'wasm/sounddb_dsp_bg.wasm', 'worklet/thu-am.js', 'favicon.svg', 'favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png', 'og-image.png', '.well-known/security.txt']) {
   if (!existsSync(join(dist, f))) loi.push(`thiếu dist/${f}`);
 }
-const DONG = ['/auth/', '/api/'];
+const DONG = ['/api/'];
 // Tệp cài đi qua /tai/ (public/_redirects chuyển tiếp): chỉ nhận đúng dạng thẻ + tên tệp của Sound dB.
 const TAI = /^\/tai\/v[\d.]+(?:-[a-z]+\.\d+)?\/(?:sound-db_[\w.-]+|SHA256SUMS[\w.-]*)$/;
 if (!readFileSync(join(dist, '_redirects'), 'utf8').split('\n').some((d) => d.startsWith('/tai/:the/:tep '))) loi.push('_redirects: thiếu luật /tai/:the/:tep');

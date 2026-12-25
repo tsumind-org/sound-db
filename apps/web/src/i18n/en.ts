@@ -7,7 +7,7 @@ export const en: Dict = {
     boQua: 'Skip to content',
     trangChu: 'Sound Db - Home',
     menuChinh: 'Main',
-    menu: { do: 'Measure on the web', huongDan: 'Guide', baoMat: 'Security', taiKhoan: 'Account' },
+    menu: { do: 'Measure on the web', huongDan: 'Guide', baoMat: 'Security' },
     taiVe: 'Download',
     gioiThieu: `Sound Db is the sound meter of the TsuMIND ecosystem, open source under the
       Apache 2.0 license.`,
@@ -60,7 +60,7 @@ export const en: Dict = {
     diemManh: [
       ['No hidden processing', 'Automatic gain, echo cancellation and noise suppression of the OS are turned off; Android uses the unprocessed source.'],
       ['Open source', 'Anyone can read and rerun the accuracy test suite. Apache 2.0 license.'],
-      ['Secure by default', 'Sign-in through the system browser with PKCE, tokens in the OS secret store.'],
+      ['No account needed', 'No sign-up, no sign-in. Open it and start measuring.'],
     ],
   },
   do: {
@@ -154,41 +154,25 @@ export const en: Dict = {
   },
   baoMat: {
     tieuDe: 'Security and privacy',
-    moTa: 'How Sound Db protects your data: audio never leaves the device, TsuMIND sign-in with PKCE, encrypted tokens, automatic data deletion and vulnerability reports.',
+    moTa: 'How Sound Db protects your data: audio never leaves the device, measurements stay on your device, no account needed, how to request deletion.',
     noiDung: `
     <h2>What data is collected</h2>
     <ul>
       <li><strong>Audio: none.</strong> Audio is only processed in the device memory, never recorded, never sent.</li>
-      <li><strong>When signed out:</strong> the app makes no network requests at all.</li>
-      <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device,
-        even when you are signed in. The Sound Db server has no endpoint that accepts measurement data.</li>
-      <li><strong>When signed in (optional):</strong> the server only keeps your name, email and avatar from the account portal
-        (until you delete your account), name/platform/last seen of signed-in devices
-        (deleted after 90 days unused) and a security log such as sign-ins and device revocations (at most 12 months).</li>
+      <li><strong>Network:</strong> the app only goes online to check whether a new version exists. Syncing between devices stays on your local network.</li>
+      <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device. The Sound Db server has no endpoint that accepts measurement data.</li>
+      <li><strong>Accounts: gone.</strong> Sound Db no longer has sign-in. For people who signed in before 25 December 2026, the
+        server still holds a name, email, avatar, device list and security log (log at most 12 months) until deleted; nothing uses it any more.</li>
       <li>No ad tracking, no location, no selling of data.</li>
     </ul>
-    <h2>Sign-in</h2>
-    <p>Sound Db stores no passwords. You sign in with a TsuMIND account (Google, GitHub or email) through OpenID Connect with
-      PKCE in the system browser, never in an embedded frame. Refresh tokens live in the OS secret store and rotate after every
-      use; if a used token is replayed, that device is signed out immediately.</p>
     <h2>Your rights</h2>
     <ul>
-      <li>See, download (JSON), revoke devices and delete your account on the <a href="/en/bang-dieu-khien/">Account page</a> - your rights to access, correct, delete and withdraw consent under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
-      <li>Turn on <em>Fully offline mode</em> in the app to block every connection.</li>
-      <li>The <em>Sign out and delete local data</em> button wipes all data on the device.</li>
+      <li>If you signed in to Sound Db before 25 December 2026: email <a href="mailto:contact@tsumind.com">contact@tsumind.com</a> to see, get a copy of, correct or delete that data, under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
+      <li><em>Delete data on this device</em> in Settings removes Sound Db data on the device.</li>
     </ul>
     <h2>Reporting vulnerabilities</h2>
     <p>Send a private report through <a href="mailto:security@tsumind.com">security@tsumind.com</a>.
       See also <a href="/.well-known/security.txt">security.txt</a> and the <a href="/en/security/">trust evidence</a>.</p>`,
-  },
-  dangNhap: {
-    tieuDe: 'Sign in',
-    moTa: 'Sign in to Sound Db with your TsuMIND account (Google, GitHub or email) to manage signed-in devices. Optional: measuring needs no sign-in.',
-    loi: 'Sign-in failed or was cancelled. Please try again.',
-    dan: `Signing in is optional: it only lets you manage signed-in devices. Measurement history stays on your device. The tsumind.com sign-in
-      page lets you choose <strong>Google</strong>, <strong>GitHub</strong> or a <strong>TsuMIND account</strong>.`,
-    tiepTuc: 'Continue with TsuMIND account',
-    chuaCo: 'No account yet? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Register at tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
   },
   taiVe: {
     tieuDe: 'Download',
@@ -209,42 +193,5 @@ export const en: Dict = {
     lenhKiem: 'Commands to verify the download',
     powershell: 'On Windows PowerShell:',
     lenhKiemWin: 'SHA-256 check command on Windows',
-  },
-  bang: {
-    tieuDe: 'Account',
-    moTa: 'Your Sound Db account: signed-in devices, security activity; download or delete account data. Measurements stay on your devices.',
-    h1: 'Sound Db account',
-    dangTai: 'Loading...',
-    chuaDangNhap: 'You are not signed in.',
-    dangNhap: 'Sign in',
-    taiJson: 'Download account data (JSON)',
-    dangXuat: 'Sign out',
-    thaoTac: 'Actions',
-    thietBi: 'Signed-in devices',
-    bangThietBi: 'Device table',
-    cotThietBi: ['Device', 'Platform', 'Last seen'],
-    hoatDong: 'Recent security activity',
-    bangHoatDong: 'Security activity table',
-    cotHoatDong: ['Event', 'Time'],
-    xoaDuLieu: 'Delete account',
-    xoaDan: 'Permanently delete your Sound Db account with its devices and security log on the server. Measurement history on your devices is not affected; your shared sign-in account stays as is.',
-    nutXoa: 'Delete Sound Db account',
-  },
-  js: {
-    loiHttp: 'HTTP error {x}',
-    loi: 'Error',
-    thatBai: 'The action failed. Please try again.',
-    dangXuatThietBi: 'Sign out device',
-    xacNhanDangXuat: 'Sign "{x}" out of your account?',
-    suKien: {
-      login: 'Signed in',
-      device_added: 'Device added',
-      device_revoked: 'Device revoked',
-      logout: 'Device signed out',
-      refresh_reuse_revoked: 'Token reuse detected - device revoked',
-    },
-    khongTai: 'Could not load data: {x}',
-    nhapXacNhan: 'Type "xoa-vinh-vien" to confirm deleting all Sound Db data:',
-    sai: 'The confirmation text does not match - nothing was deleted.',
   },
 };

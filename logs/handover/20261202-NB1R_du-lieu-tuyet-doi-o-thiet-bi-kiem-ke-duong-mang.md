@@ -1,7 +1,7 @@
 # PHIẾU - NB1R: dữ liệu tuyệt đối ở thiết bị - kiểm kê đường mạng, gỡ tài khoản/báo lỗi mạng, khai `network-egress.json`
 
 - **Mã phiếu**: 20261202-NB1R - **Từ**: phiên điều phối `tsudev-standards` - **Đến**: phiên của repo `sound-db`
-- **Trạng thái**: MỞ - **Mức**: CAO - **Chuẩn**: bộ quy ước `v12.0.0`, `docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md`,
+- **Trạng thái**: ĐANG XỬ LÝ (25/12/2026 - mã đã gỡ, còn xoá dữ liệu cũ và đo máy thật) - **Mức**: CAO - **Chuẩn**: bộ quy ước `v12.0.0`, `docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md`,
   `PRODUCT_POLICY.md` v5.0.0 mục 7, `APP_INTEGRITY.md` v2.0.0, `SECURITY_BASELINE.md` 12.8
 - **Hạn**: trước bản phát hành kế tiếp của repo (cổng `check-standards.sh` 5f đang LƯU Ý, sẽ TRƯỢT khi có `network-egress.json`)
 
@@ -33,4 +33,15 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
 
 ## Kết quả (phiên repo điền)
 
--
+25/12/2026, Phase P4, ADR-0013 của repo.
+
+| Đường mạng | Loại | Trạng thái |
+| --- | --- | --- |
+| Bản kê phiên bản `tsumind.com` | E1 | giữ, khai ở `network-egress.json`; app không tự tải gói, chỉ mở trang tải |
+| Google Play | E3 | giữ cho bản cài từ cửa hàng |
+| Đồng bộ Lịch sử qua TsuLink trong mạng nội bộ | E4 | giữ, cổng chỉ mở khi màn hiện |
+| Mở `sound.tsumind.com`, `tsumind.com` bằng trình duyệt | người dùng bấm | giữ, hỏi trước khi mở |
+| Đăng nhập OIDC, phiên web, API tài khoản | - | đã gỡ ở web và máy chủ |
+
+- `allowBackup="false"`; app không có tài khoản, telemetry hay báo lỗi qua mạng. `check-network-egress.sh` đạt.
+- Còn lại: chủ dự án xác nhận xoá dữ liệu tài khoản cũ trong D1; chế độ máy bay và đo proxy chạy ở P11.

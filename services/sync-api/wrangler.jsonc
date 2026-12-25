@@ -1,5 +1,5 @@
 // sound.tsumind.com: MỘT Worker phục vụ cả website tĩnh (apps/web/dist) lẫn API.
-// /api/* và /auth/* chạy mã Worker trước; mọi đường khác là tệp tĩnh (0 lượt gọi Worker
+// /api/* và trang máy đo chạy mã Worker trước; mọi đường khác là tệp tĩnh (0 lượt gọi Worker
 // tính phí). Cùng khung với lotus/swico/trafficmonitor.tsumind.com (Workers Static Assets,
 // Custom Domain tự tạo DNS + chứng chỉ trong zone tsumind.com).
 {
@@ -13,7 +13,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/auth/*", "/do/*", "/en/do/*"]
+    "run_worker_first": ["/api/*", "/do/*", "/en/do/*"]
   },
   "d1_databases": [
     {
@@ -23,22 +23,15 @@
       "migrations_dir": "migrations"
     }
   ],
-  "vars": {
-    "PUBLIC_ORIGIN": "https://sound.tsumind.com",
-    // Host cũ (ADR-0007): giữ VĨNH VIỄN cho app đã cài (API), /auth/* chuyển về host chuẩn, trang tự chuyển (theme.js).
-    "ALIAS_ORIGINS": "https://sound.tsudev.com,https://sounddb.tsudev.com",
-    "OIDC_ISSUER": "https://tsudev.com/oidc",
-    "OIDC_CLIENT_ID": "sounddb"
-  },
-  // Secret (wrangler secret put): SESSION_SECRET (>= 32 byte ngẫu nhiên), IP_HASH_SALT.
-  // KHÔNG dùng cron: tài khoản đã hết 5 cron của gói Free (đo 17/11/2026). Dọn dữ liệu hết hạn chạy kèm ~1%
-  // yêu cầu /api (src/index.ts, waitUntil - không chặn phản hồi).
+  // Không secret, không biến: máy chủ không còn đăng nhập (ADR-0013). D1 chỉ còn dữ liệu tài khoản cũ chờ xoá.
+  // KHÔNG dùng cron: tài khoản đã hết 5 cron của gói Free (đo 17/11/2026). Dọn dữ liệu hết hạn chạy kèm ~5%
+  // yêu cầu qua Worker (src/index.ts, waitUntil - không chặn phản hồi).
   "observability": { "enabled": true },
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
     { "pattern": "sound.tsumind.com", "custom_domain": true },
-    // Hai tên cũ giữ cho app đã cài (HD-0007, TMNC-EXCEPTION): API vẫn phục vụ, trang tĩnh chuyển về host chuẩn (theme.js).
+    // Hai tên cũ giữ cho app đã cài (HD-0007, TMNC-EXCEPTION): health vẫn trả lời, trang tĩnh chuyển về host chuẩn (theme.js).
     { "pattern": "sound.tsudev.com", "custom_domain": true },
     { "pattern": "sounddb.tsudev.com", "custom_domain": true }
   ]

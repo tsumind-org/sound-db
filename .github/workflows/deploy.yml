@@ -37,8 +37,10 @@ jobs:
           sleep 10
           curl -fsS https://sound.tsumind.com/api/v1/health | grep -q '"ok":true'
           test "$(curl -sI https://sound.tsumind.com/do/ | grep -ci '^content-security-policy:.*wasm-unsafe-eval')" = 1
-          test "$(curl -s -o /dev/null -w '%{http_code}' https://sound.tsumind.com/api/v1/me)" = 401
-          # Tên cũ giữ vĩnh viễn cho app đã cài (ADR-0007, TMNC-EXCEPTION): API còn chạy, /auth/* về tên mới.
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://sound.tsumind.com/api/v1/me)" = 404
+          # Tên cũ giữ vĩnh viễn cho app đã cài (ADR-0007, TMNC-EXCEPTION): health còn trả lời.
           curl -fsS https://sound.tsudev.com/api/v1/health | grep -q '"ok":true' # TMNC-EXCEPTION
           curl -fsS https://sounddb.tsudev.com/api/v1/health | grep -q '"ok":true' # TMNC-EXCEPTION
-          curl -sI https://sounddb.tsudev.com/auth/web/start | grep -qi '^location: https://sound.tsumind.com/auth/web/start' # TMNC-EXCEPTION
+          # Đăng nhập đã gỡ (ADR-0013): không còn luồng OIDC, trang cũ về trang chủ.
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://sound.tsumind.com/auth/web/start)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://sound.tsumind.com/dang-nhap/)" = 301

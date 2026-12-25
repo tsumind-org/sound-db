@@ -8,6 +8,8 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 - App khoá chức năng khi có bản mới, chỉ còn hai nút "Cập nhật ngay" và "Xuất dữ liệu" (HD-0261). Không có mạng thì dùng bình thường.
   Đang đo, đang phát âm hay đang đồng bộ mà app khoá thì dừng ngay, nhả micro.
 - Liên kết ra website hỏi xác nhận trước khi mở. Nâng `tsumind_ui` lên v2.1.1, `tsulink` lên v0.13.1.
+- Website: bỏ trang Đăng nhập và Tài khoản; Sound Db không còn tài khoản ở bất kỳ đâu (ADR-0013). Ai từng đăng nhập có thể gửi thư tới
+  contact@tsumind.com để xem hay xoá dữ liệu cũ.
 - Website: nút Tải về tải thẳng tệp cài từ sound.tsumind.com; góp ý và báo lỗ hổng qua email. Trang không còn dẫn tới GitHub.
 
 ### Bỏ

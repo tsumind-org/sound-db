@@ -121,6 +121,16 @@ for (const [trang, chu] of [['security/index.html', 'Báo lỗ hổng'], ['en/se
   if (!html.includes(chu) || !html.includes('mailto:security@tsumind.com')) loi.push(`${trang}: thiếu mục ${chu}`);
   for (const e of tin.evidence) if (!html.includes(e.url.replace(/&/g, '&amp;'))) loi.push(`${trang}: thiếu liên kết ${e.id}`);
 }
+// Đường dẫn cũ phải chuyển 301 thẳng tới trang có thật (HD-0245).
+{
+  const cu = {'bao-mat': 'security', 'en/bao-mat': 'en/security', 'huong-dan': 'docs', 'en/huong-dan': 'en/docs', 'tai-ve': 'download', 'en/tai-ve': 'en/download'};
+  const rd = readFileSync(join(dist, '_redirects'), 'utf8').split('\n');
+  for (const [a, b] of Object.entries(cu)) {
+    for (const d of [`/${a}/ /${b}/ 301`, `/${a} /${b}/ 301`]) if (!rd.includes(d)) loi.push(`_redirects: thiếu dòng "${d}"`);
+    if (!existsSync(join(dist, b, 'index.html'))) loi.push(`301 trỏ tới trang không có: /${b}/`);
+    if (existsSync(join(dist, a, 'index.html'))) loi.push(`còn trang ở đường dẫn cũ: /${a}/`);
+  }
+}
 if (loi.length) {
   console.error(`check-dist: ${loi.length} lỗi\n  ${loi.join('\n  ')}`);
   process.exit(1);

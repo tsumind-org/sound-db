@@ -1,5 +1,5 @@
 ---
-// Trang /security (SEC2): báo lỗ hổng + bằng chứng tin cậy TỰ KIỂM CHỨNG ĐƯỢC. Số liệu lấy lúc build từ
+// Trang /security (SEC2): dữ liệu và quyền (trang /bao-mat/ cũ gộp vào đây, HD-0245), báo lỗ hổng + bằng chứng tin cậy TỰ KIỂM CHỨNG ĐƯỢC. Số liệu lấy lúc build từ
 // docs/security/trust.json - mỗi mục có liên kết tới trang kết quả của bên thứ ba và ngày đo; không gọi API ngoài lúc xem.
 import Trang from '../layouts/Trang.astro';
 import du from '../../../../docs/security/trust.json';
@@ -9,6 +9,7 @@ import { PHIEN_BAN } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const v = t(lang).security;
+const duLieu = t(lang).baoMat.noiDung;
 const ngay = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB', { timeZone: 'UTC' });
 const ten = v.ten as Record<string, string>;
 const thieu = v.thieu as Record<string, string>;
@@ -16,6 +17,7 @@ const thieu = v.thieu as Record<string, string>;
 <Trang lang={lang} tieuDe={v.tieuDe} moTa={v.moTa} duongDan="/security/">
   <div class="khung van-ban">
     <h1>{v.h1}</h1>
+    <Fragment set:html={duLieu} />
 
     <h2 id="bao-lo-hong">{v.baoLoHong}</h2>
     <p set:html={v.baoLoHongDan} />

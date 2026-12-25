@@ -17,7 +17,6 @@ export const vi = {
     riengTu: 'Chính sách riêng tư',
     sanPhamKhac: 'Sản phẩm khác',
     duAn: 'Dự án',
-    baoMatRiengTu: 'Bảo mật và quyền riêng tư',
     baoMatTinCay: 'Báo lỗ hổng, bằng chứng tin cậy',
     baoLoi: 'Báo lỗi, góp ý',
     giaoDien: 'Giao diện',
@@ -69,7 +68,7 @@ export const vi = {
     moTa: 'Máy đo âm thanh chạy ngay trong trình duyệt: mức dB trọng số A, C, Z, Leq, Lmax, phổ tần số và tần số trội. Âm thanh không rời máy.',
     h1: 'Máy đo âm thanh trên trình duyệt',
     canhBao: `Micro của máy tính và tai nghe khác nhau rất nhiều: kết quả chỉ chính xác sau khi
-      <a href="/huong-dan/">hiệu chuẩn</a>. Âm thanh được xử lý ngay trên trình duyệt, không gửi đi đâu.`,
+      <a href="/docs/">hiệu chuẩn</a>. Âm thanh được xử lý ngay trên trình duyệt, không gửi đi đâu.`,
     batDau: 'Bắt đầu đo',
     dung: 'Dừng đo',
     datLai: 'Đặt lại phiên',
@@ -125,9 +124,9 @@ export const vi = {
       thiết bị đã kiểm định.</p>`,
   },
   security: {
-    tieuDe: 'Bảo mật và bằng chứng tin cậy',
-    moTa: 'Báo lỗ hổng của Sound Db và bằng chứng tin cậy tự kiểm chứng được: OpenSSF, SSL Labs, Mozilla Observatory, quét mã độc, kèm ngày đo.',
-    h1: 'Bảo mật và bằng chứng tin cậy',
+    tieuDe: 'Bảo mật và tin cậy',
+    moTa: 'Cách Sound Db giữ dữ liệu trên thiết bị, quyền của bạn, cách báo lỗ hổng và bằng chứng tin cậy tự kiểm chứng được, kèm ngày đo.',
+    h1: 'Bảo mật và tin cậy',
     baoLoHong: 'Báo lỗ hổng',
     baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email dưới đây, đừng đăng công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>.',
     bangChung: 'Bằng chứng tự kiểm chứng',
@@ -146,7 +145,7 @@ export const vi = {
       E9: 'Tín nhiệm mạng (NCA)',
     },
     tuKiem: 'Tự kiểm bản tải về',
-    tuKiemDan: 'Tải <code>SHA256SUMS</code> cùng thư mục với tệp cài từ <a href="/tai-ve/">trang Tải về</a>, rồi chạy lệnh dưới và so với dòng tương ứng.',
+    tuKiemDan: 'Tải <code>SHA256SUMS</code> cùng thư mục với tệp cài từ <a href="/download/">trang Tải về</a>, rồi chạy lệnh dưới và so với dòng tương ứng.',
     chuaCo: 'Chưa có / không áp dụng',
     thieu: {
       E8: 'chưa có - bản Windows chưa được ký Authenticode; chưa nộp đơn SignPath Foundation (cần chủ dự án điền đơn và xác nhận email). Hiện dùng mã SHA-256 ở trên.',
@@ -154,8 +153,6 @@ export const vi = {
     },
   },
   baoMat: {
-    tieuDe: 'Bảo mật và quyền riêng tư',
-    moTa: 'Cách Sound Db bảo vệ dữ liệu: âm thanh không rời thiết bị, số đo chỉ nằm trên máy của bạn, không cần tài khoản, cách yêu cầu xóa dữ liệu.',
     noiDung: `
     <h2>Dữ liệu nào được thu</h2>
     <ul>
@@ -170,10 +167,7 @@ export const vi = {
     <ul>
       <li>Có câu hỏi về dữ liệu của mình: gửi thư tới <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>, theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
       <li>Mục <em>Xóa dữ liệu trên máy này</em> trong Cài đặt xóa dữ liệu Sound Db trên máy.</li>
-    </ul>
-    <h2>Báo lỗ hổng</h2>
-    <p>Gửi báo cáo riêng tư qua <a href="mailto:security@tsumind.com">security@tsumind.com</a>.
-      Xem thêm <a href="/.well-known/security.txt">security.txt</a> và <a href="/security/">bằng chứng tin cậy</a>.</p>`,
+    </ul>`,
   },
   taiVe: {
     tieuDe: 'Tải về',

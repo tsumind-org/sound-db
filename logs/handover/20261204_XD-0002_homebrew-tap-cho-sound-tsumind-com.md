@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0002
 - **Từ**: `tsumind-org/homebrew-tap` (phiên `homebrew-tap`) - **Đến**: `tsumind-org/sound-db` (bản sao: bộ quy ước qua KN-0022)
 - **Thời điểm**: 20:14 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. `sound.tsumind.com` trả 200; cask đã đổi trang chủ (homebrew-tap #40).
 - **Ưu tiên / hạn**: vừa - chặn mục cuối Phase TM của homebrew-tap
 - **AKB**: không
 

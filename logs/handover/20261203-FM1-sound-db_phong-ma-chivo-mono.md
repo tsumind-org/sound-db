@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-FM1-sound-db (`HD` - đổi hợp đồng dùng chung: trường `fontMono` mới trong lớp bản sắc)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `tsumind-org/sound-db` (`~/projects/sound-db`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. Website tự host Chivo Mono đủ subset tiếng Việt, dùng `var(--font-mono)`.
 - **Ưu tiên / hạn**: thấp - làm cùng lần sync bộ quy ước `13.6.0` (sau khi chủ dự án duyệt PR phát hành)
 - **Chuẩn**: bộ quy ước `13.6.0` - `docs/DESIGN_SYSTEM.md` v4.4.0 mục 4.1, `tokens/products/sounddb.json` (`"fontMono": "Chivo Mono"`)
 

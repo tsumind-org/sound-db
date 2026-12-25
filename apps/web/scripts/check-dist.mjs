@@ -44,8 +44,8 @@ function kiemTra(tep, html) {
   const ten = tep.slice(dist.length);
   const chuHienThi = boScript(html);
   for (const [mau, ly] of CAM) if (mau.test(chuHienThi)) loi.push(`${ten}: ${ly}`);
-  // PRODUCT_POLICY 3.10: trang không dẫn khách tới kho mã; Scorecard của bên thứ ba chỉ mang tên kho trong tham số.
-  if (/href="https:\/\/(?:[a-z]+\.)?github\.com\//i.test(html)) loi.push(`${ten}: có liên kết GitHub`);
+  // PRODUCT_POLICY 3.10: trang không dẫn khách tới kho mã, kể cả địa chỉ nằm trong tham số (scorecard.dev).
+  if (/href="https?:[^"]*github(?:usercontent)?\.com/i.test(html)) loi.push(`${ten}: có liên kết GitHub`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Sound Db \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
@@ -119,7 +119,7 @@ for (const e of tin.evidence) {
 for (const [trang, chu] of [['security/index.html', 'Báo lỗ hổng'], ['en/security/index.html', 'Report a vulnerability']]) {
   const html = readFileSync(join(dist, trang), 'utf8');
   if (!html.includes(chu) || !html.includes('mailto:security@tsumind.com')) loi.push(`${trang}: thiếu mục ${chu}`);
-  for (const e of tin.evidence) if (!html.includes(e.url.replace(/&/g, '&amp;'))) loi.push(`${trang}: thiếu liên kết ${e.id}`);
+  for (const e of tin.evidence) if (!/github(usercontent)?\.com/i.test(decodeURIComponent(e.url)) && !html.includes(e.url.replace(/&/g, '&amp;'))) loi.push(`${trang}: thiếu liên kết ${e.id}`);
 }
 // Đường dẫn cũ phải chuyển 301 thẳng tới trang có thật (HD-0245).
 {

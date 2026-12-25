@@ -130,9 +130,10 @@ export const vi = {
     baoLoHong: 'Báo lỗ hổng',
     baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email dưới đây, đừng đăng công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>.',
     bangChung: 'Bằng chứng tự kiểm chứng',
-    bangChungDan: 'Mỗi dòng trỏ tới trang kết quả do bên thứ ba lưu trữ, bấm để tự kiểm. Điểm ghi đúng số đo vào ngày đo, kể cả khi chưa cao.',
+    bangChungDan: 'Kết quả do bên thứ ba đo và lưu trữ; dòng có liên kết thì bấm để tự kiểm. Điểm ghi đúng số đo vào ngày đo, kể cả khi chưa cao.',
     cot: ['Bằng chứng', 'Kết quả', 'Kiểm chứng', 'Ngày đo'],
     kiemChung: 'Kiểm chứng ↗',
+    khongLienKet: 'Không có liên kết',
     ten: {
       E1: 'OpenSSF Best Practices',
       E2: 'OpenSSF Scorecard',

@@ -11,6 +11,8 @@ const { lang } = Astro.props;
 const v = t(lang).security;
 const duLieu = t(lang).baoMat.noiDung;
 const ngay = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB', { timeZone: 'UTC' });
+// Website không dẫn tới GitHub, kể cả địa chỉ nằm trong tham số (scorecard.dev): PRODUCT_POLICY 3.10. Vẫn hiện mục và điểm, chỉ bỏ liên kết.
+const quaGithub = (u: string) => /github(usercontent)?\.com/i.test(decodeURIComponent(u));
 const ten = v.ten as Record<string, string>;
 const thieu = v.thieu as Record<string, string>;
 ---
@@ -36,7 +38,7 @@ const thieu = v.thieu as Record<string, string>;
             <tr>
               <td>{ten[e.id]}</td>
               <td>{e.status}</td>
-              <td><a href={e.url} target="_blank" rel="noopener noreferrer">{v.kiemChung}</a></td>
+              <td>{quaGithub(e.url) ? v.khongLienKet : <a href={e.url} target="_blank" rel="noopener noreferrer">{v.kiemChung}</a>}</td>
               <td>{ngay(e.measured)}</td>
             </tr>
           ))}

@@ -67,7 +67,10 @@ jobs:
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/upload.jks" "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > apps/app/android/key.properties
       - name: Dựng
         working-directory: apps/app
-        env: { SOUNDDB_REQUIRE_RELEASE_KEY: '1' }
+        env:
+          SOUNDDB_REQUIRE_RELEASE_KEY: '1'
+          # Chứng thư ký APK từ v26.12.1101; app so với gói đang chạy (APP_INTEGRITY 2.3).
+          APK_CERT: '7d71df11fbd2cda854cab6511940d6130c973f5ba9cc13f5f11510712e95607c'
         run: |
           flutter pub get
           args=(--release "--build-name=$V" "--dart-define=SOUNDDB_VERSION=$V")
@@ -77,9 +80,16 @@ jobs:
               [ "${SKIP_ANDROID:-}" = 1 ] && exit 0
               # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
               export JAVA_HOME="$JAVA_HOME_21_X64"
-              flutter build apk "${args[@]}" --split-per-abi
+              flutter build apk "${args[@]}" "--dart-define=TSU_APK_CERT_SHA256=$APK_CERT" --split-per-abi
               cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "$GITHUB_WORKSPACE/out/sound-db_${V}_arm64-setup.apk"
               cp build/app/outputs/flutter-apk/app-x86_64-release.apk "$GITHUB_WORKSPACE/out/sound-db_${V}_x64-setup.apk"
+              # Ký bằng khoá khác vân tay ghim thì app tự khoá mọi người dùng: chặn trước khi phát hành.
+              bt=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+              for f in "$GITHUB_WORKSPACE"/out/*.apk; do
+                certs=$("$ANDROID_HOME/build-tools/$bt/apksigner" verify --print-certs "$f")
+                got=$(grep -oiE 'certificate SHA-256 digest: [0-9a-f]{64}' <<<"$certs" | awk '{print tolower($NF)}' | sort -u)
+                [ "$got" = "$APK_CERT" ] || { echo "::error::Vân tay $(basename "$f") là '$got', khác giá trị ghim"; exit 1; }
+              done
               # Ngân sách tốc độ (tsumind-standards v5.1.0 LANGUAGE_SELECTION 5.1): APK mỗi ABI <= 25 MB, vượt ⇒ chặn.
               for f in "$GITHUB_WORKSPACE"/out/*.apk; do
                 size=$(stat -c %s "$f")

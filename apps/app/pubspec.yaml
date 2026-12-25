@@ -56,18 +56,18 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: fa5d3ec4758ab7aceafeb907982ff95b07324218  # v2.2.0 (commit của thẻ)
+      ref: 4ab8c1f6de732d3f2814b9500ed0a51774604c8e  # v2.3.0 (commit của thẻ)
   # `LinkNodeController` bọc `LinkNode` của tsulink (ADR-0011); gói con ghim tsulink v0.13.1 = SHA ở mục `tsulink` dưới.
   tsumind_ui_link:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: fa5d3ec4758ab7aceafeb907982ff95b07324218  # v2.2.0 (commit của thẻ)
+      ref: 4ab8c1f6de732d3f2814b9500ed0a51774604c8e  # v2.3.0 (commit của thẻ)
       path: packages/tsumind_ui_link
   # Cổng bắt buộc cập nhật (APP_INTEGRITY 2.2, Phase P7). Cùng SHA với tsumind_ui.
   tsumind_update_gate:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: fa5d3ec4758ab7aceafeb907982ff95b07324218  # v2.2.0 (commit của thẻ)
+      ref: 4ab8c1f6de732d3f2814b9500ed0a51774604c8e  # v2.3.0 (commit của thẻ)
       path: packages/tsumind_update_gate
   # Sao lưu `.tsubak` (LOCAL_SYNC.md mục 9, ADR-0002 tsulink): mật mã Rust dùng chung, KHÔNG viết lại. Plugin FFI dựng
   # Rust lúc build (cargokit) ⇒ máy dựng cần rustup; .so arm64 ~4,4 MB (Android nén thư viện gốc - build.gradle.kts).

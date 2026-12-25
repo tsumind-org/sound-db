@@ -31,3 +31,6 @@
 ^docs/THREAT_MODEL\.md:
 ^apps/web/src/views/TaiVe\.astro:
 ^docs/security/trust\.json:
+
+# Tệp miễn trừ của cổng mã gói (HD-0217) phải nêu tên cũ.
+^\.standards-ma-goi-bo-qua:

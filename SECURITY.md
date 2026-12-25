@@ -9,7 +9,7 @@ cho lỗi nghiêm trọng trong 30 ngày. Quy trình chung: [`.standards/SECURIT
 ## Phạm vi và biện pháp chính
 
 - **Âm thanh không rời thiết bị**: chỉ xử lý trong bộ nhớ, không ghi âm. Số đo và lịch sử cũng chỉ ở trên thiết bị, không lên máy chủ.
-- **Mạng**: app chỉ ra internet để kiểm có bản mới hay không; đồng bộ giữa thiết bị chạy trong mạng nội bộ. Công tắc *Chế độ ngoại tuyến hoàn toàn* chặn mọi kết nối.
+- **Mạng**: app chỉ ra internet để kiểm có bản mới hay không; đồng bộ giữa thiết bị chạy trong mạng nội bộ.
 - **Cập nhật**: bản kê phiên bản có chữ ký Ed25519, khoá công khai ghim trong app; chữ ký sai thì app không tin.
 - **Không tài khoản**: app, website và máy chủ không có đăng nhập, cookie hay token (ADR-0010, ADR-0013).
 - **Web**: CSP không `unsafe-inline`/`unsafe-eval`, WebAssembly và micro chỉ mở ở trang `/do/`.
@@ -35,7 +35,7 @@ Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) ma
   serious issues within 30 days; fixed vulnerabilities are named in [CHANGELOG.md](CHANGELOG.md).
 - **Audio never leaves the device**: samples are processed in memory only and never recorded. Measurements and
   history also stay on the device; nothing is uploaded to the server. The app only goes online to check whether a new
-  version exists, and a *fully offline* switch blocks all connections.
+  version exists.
 - **Updates**: the version manifest carries an Ed25519 signature checked against a public key pinned in the app.
 - **No accounts**: the app, website and server have no sign-in, cookies or tokens (ADR-0010, ADR-0013).
 - **Web**: CSP without `unsafe-inline`/`unsafe-eval`; WebAssembly and the microphone are only allowed on `/do/`.

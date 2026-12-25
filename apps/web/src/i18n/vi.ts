@@ -169,7 +169,6 @@ export const vi = {
     <h2>Quyền của bạn</h2>
     <ul>
       <li>Từng đăng nhập Sound Db trước 25/12/2026: gửi thư tới <a href="mailto:contact@tsumind.com">contact@tsumind.com</a> để xem, nhận bản sao, sửa hoặc xoá dữ liệu đó, theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
-      <li>Bật <em>Chế độ ngoại tuyến hoàn toàn</em> trong ứng dụng để chặn mọi kết nối.</li>
       <li>Mục <em>Xóa dữ liệu trên máy này</em> trong Cài đặt xóa dữ liệu Sound Db trên máy.</li>
     </ul>
     <h2>Báo lỗ hổng</h2>

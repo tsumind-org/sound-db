@@ -168,7 +168,6 @@ export const en: Dict = {
     <h2>Your rights</h2>
     <ul>
       <li>If you signed in to Sound Db before 25 December 2026: email <a href="mailto:contact@tsumind.com">contact@tsumind.com</a> to see, get a copy of, correct or delete that data, under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
-      <li>Turn on <em>Fully offline mode</em> in the app to block every connection.</li>
       <li><em>Delete data on this device</em> in Settings removes Sound Db data on the device.</li>
     </ul>
     <h2>Reporting vulnerabilities</h2>

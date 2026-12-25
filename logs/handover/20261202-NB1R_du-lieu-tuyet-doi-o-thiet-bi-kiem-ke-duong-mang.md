@@ -37,7 +37,7 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
 
 | Đường mạng | Loại | Trạng thái |
 | --- | --- | --- |
-| Bản kê phiên bản `tsumind.com`, tải gói đã ký | E1, E2 | giữ, khai ở `network-egress.json` |
+| Bản kê phiên bản `tsumind.com` | E1 | giữ, khai ở `network-egress.json`; app không tự tải gói, chỉ mở trang tải |
 | Google Play | E3 | giữ cho bản cài từ cửa hàng |
 | Đồng bộ Lịch sử qua TsuLink trong mạng nội bộ | E4 | giữ, cổng chỉ mở khi màn hiện |
 | Mở `sound.tsumind.com`, `tsumind.com` bằng trình duyệt | người dùng bấm | giữ, hỏi trước khi mở |

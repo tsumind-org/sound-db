@@ -1,23 +1,16 @@
 # Kiến trúc - Sound Db
 
-Cập nhật: 17/11/2026.
+Cập nhật: 25/12/2026.
 
 ## 1. Tổng quan
 
 ```
-             +-------------------- tsumind.com (IdP OIDC) --------------------+
-             |  Google / GitHub / tài khoản TsuMIND   ·  ES256, PKCE bắt buộc  |
-             +-------------------------------+-------------------------------+
-                                             | Authorization Code + PKCE (máy chủ - máy chủ)
-                                             v
   +-----------------------------------------------------------------------------------+
   | sound.tsumind.com (+ hai tên cũ, TMNC-EXCEPTION: sound.tsudev.com, sounddb.tsudev.com) - MỘT Cloudflare Worker             |
-  |   tệp tĩnh (Astro): trang giới thiệu, /do/ máy đo WASM, /bang-dieu-khien/           |
-  |   /auth/*   : RP OIDC, cấp mã một lần cho app, cookie phiên web                      |
-  |   /api/v1/* : phiên web, hồ sơ, thiết bị, xuất/xóa dữ liệu tài khoản               |
-  |   D1 (SQLite, vùng APAC): users, devices, refresh_tokens, audit_log                  |
+  |   tệp tĩnh (Astro): trang giới thiệu, /do/ máy đo WASM                              |
+  |   /api/v1/health; không tài khoản, không nhận dữ liệu người dùng (ADR-0013)         |
   +-----------------------------------------------------------------------------------+
-        x app không gọi máy chủ (ADR-0010)           ^ cookie __Host- (trình duyệt)
+        x app không gọi máy chủ (ADR-0010)           ^ tải trang
         |                                              |
   +-----+----------------------------+          +------+-----------------------------+
   | apps/app (Flutter)               |          | apps/web /do/                      |
@@ -36,10 +29,9 @@ Cập nhật: 17/11/2026.
 | App 5 nền tảng | Dart + Flutter | ⭐ đa nền tảng; ✅ Flutter Desktop "khi đã dùng Flutter cho di động" | Swift + Kotlin (2-3 mã nguồn), React Native (desktop yếu), Tauri (không có di động) |
 | Website | Astro + TypeScript, trang tĩnh | ✅ (tĩnh) - cùng khung với các site con của hệ | Next.js (SSR thừa cho trang tĩnh, phải trả Workers cho mỗi lượt xem) |
 | Máy chủ | TypeScript trên Cloudflare Workers + D1, Hono | ⭐ hàm biên | Node/Render (ngủ đông 15 phút, 750 giờ/tháng dùng chung cả tài khoản), Supabase (thêm một nhà cung cấp) |
-| Xác thực | RP OIDC của tsumind.com | bắt buộc (AUTH_AND_ACCOUNT.md mục 2) | Kho người dùng riêng - bị cấm cho hạng A/B |
 
 Vì sao app dùng bản Dart mà không gọi Rust qua FFI: [ADR-0002](adr/0002-loi-dsp-rust-tham-chieu-ban-dart-cho-app.md).
-Vì sao đăng nhập đi qua máy chủ Sound Db: [ADR-0003](adr/0003-dang-nhap-qua-may-chu-sound-db.md).
+Vì sao không có đăng nhập: [ADR-0013](adr/0013-go-dang-nhap-khoi-website.md).
 Vì sao dữ liệu đo chỉ ở thiết bị (thay ADR-0004/0005/0006): [ADR-0009](adr/0009-du-lieu-chi-o-thiet-bi-pro-chi-q1-q2.md).
 
 ### Nền tảng (bộ quy ước ADR-0009, từ 02/12/2026)
@@ -55,22 +47,15 @@ Linux, macOS, iOS: **tạm dừng phát triển** - CI và `release.yml` không 
 | --- | --- | --- | --- |
 | Âm thanh thô | - | KHÔNG lưu, không gửi | chỉ trong bộ nhớ của thiết bị |
 | Phiên đo (tóm tắt, chuỗi LAeq/giây, phổ 1/3 octave), hồ sơ hiệu chuẩn | D2 | CHỈ SQLite cục bộ (ADR-0009) | không vị trí, không lên máy chủ |
-| Danh tính (sub, email, tên, ảnh) | D2 | D1 `users` | lấy từ userinfo của tsumind.com |
-| Refresh token, phiên web | D2 bí mật | chỉ SHA-256 trên D1; bản gốc trong kho bí mật OS / cookie HttpOnly | |
-| Nhật ký bảo mật | D1 | D1 `audit_log` | IP băm có muối, giữ 365 ngày |
+| Tài khoản của bản cũ (email, tên, ảnh, thiết bị, nhật ký) | D2 | D1 | không route nào đọc hay ghi; chờ chủ dự án xác nhận xoá (ADR-0013) |
 
 ## 4. Hạn mức đang dùng
 
 | Dịch vụ | Gói | Hạn mức | Ước lượng dùng | Cập nhật |
 | --- | --- | --- | --- | --- |
-| Cloudflare Workers | Free | 100.000 yêu cầu/ngày | tệp tĩnh không tính; API ~ (số người × vài lượt đăng nhập web mỗi ngày) | 17/11/2026 |
-| Cloudflare D1 | Free | 5 GB, 5 triệu lượt đọc hàng/ngày | chỉ tài khoản + thiết bị + nhật ký, vài KB/người | 17/11/2026 |
+| Cloudflare Workers | Free | 100.000 yêu cầu/ngày | tệp tĩnh không tính; chỉ trang `/do/` và health chạy Worker | 25/12/2026 |
+| Cloudflare D1 | Free | 5 GB, 5 triệu lượt đọc hàng/ngày | chỉ dữ liệu tài khoản cũ chờ xoá | 25/12/2026 |
 | GitHub Actions | Public | không giới hạn phút | CI + build 5 nền tảng | 17/11/2026 |
-
-Trả lời 6 câu (FREE_TIER_STACK.md mục 4) cho Workers + D1: (1) cần nơi giữ phiên đăng nhập/thiết bị cho RP OIDC; (2) như bảng;
-(3) D1 chọn vùng `apac`; (4) dữ liệu là SQLite chuẩn, `wrangler d1 export` ra SQL, chuyển sang Turso/Postgres
-trong một ngày; (5) D2; (6) tài khoản Cloudflare của chủ dự án, `SESSION_SECRET` xoay bằng `wrangler secret put`
-(xoay = mọi access token cũ hết hiệu lực, refresh token vẫn sống).
 
 ## 5. Luồng chính
 
@@ -82,7 +67,6 @@ trong một ngày; (5) D2; (6) tài khoản Cloudflare của chủ dự án, `SE
   (`apps/app/lib/link/`) → `LinkNodeController` (`tsumind_ui_link`) → `LinkNode` của `tsulink` (kho mã hoá trong thư mục hỗ trợ của
   app). Bảng `sessions` ⇄ bảng `session` của tsulink: đẩy phiên `dirty`, kéo nhật ký sau số thứ tự đã kéo, "ghi sau thắng" theo
   `updated_at`. Chỉ mạng nội bộ, cổng chỉ mở khi màn hiện (E4).
-- **Đăng nhập app**: ADR-0003.
 
 ## 5b. Vị trí cài đặt và dữ liệu (INSTALL_LOCATIONS.md, Phase P2, 11/12/2026)
 
@@ -102,12 +86,6 @@ Công cụ đóng gói Inno nằm trong phạm vi đọc của cổng `check-ins
 
 | Mối đe dọa | Biện pháp |
 | --- | --- |
-| Đánh cắp mã đăng nhập ở đích quay về (app khác giành scheme) | PKCE: mã vô dụng nếu không có `code_verifier` chỉ app gốc giữ |
-| CSRF đăng nhập / cố định phiên (gửi đường callback cho nạn nhân) | `state` gắn với trình duyệt qua cookie `__Host-sdb_login`, xóa khi đọc |
-| Open redirect | Đích app khớp tuyệt đối danh sách; `return_to` web chỉ đường tương đối cùng gốc |
-| Token bị trộm khỏi máy | Refresh trong kho bí mật OS; xoay vòng + phát hiện dùng lại ⇒ thu hồi thiết bị; người dùng thu hồi từ web |
-| CSRF trên web | SameSite=Lax + kiểm `Origin` + header `X-Sdb-Csrf` cho mọi lệnh ghi |
-| XSS trên web | CSP không inline, dữ liệu máy chủ chỉ gán qua `textContent` |
-| Đọc dữ liệu người khác (IDOR) | Mọi truy vấn lọc `user_id` từ token; test "cô lập người dùng" |
-| Lạm dụng/DoS API | Giới hạn tần suất D1; máy chủ không có API nhận dữ liệu đo |
+| XSS trên web | CSP không inline; trang tĩnh, không hiện dữ liệu từ máy chủ |
+| Lạm dụng/DoS máy chủ | Không route nào ghi dữ liệu; tệp tĩnh do Cloudflare phục vụ |
 | Chuỗi cung ứng | Phiên bản ghim, Dependabot, CodeQL, gitleaks (binary ghim sha256), chứng thực nguồn gốc bản build |

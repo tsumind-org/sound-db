@@ -1,6 +1,6 @@
 # ADR-0003: Đăng nhập tsudev đi qua máy chủ Sound Db, máy chủ cấp mã một lần + PKCE cho app
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Trạng thái**: BỊ THAY THẾ bởi ADR-0013 (25/12/2026 - không còn đăng nhập)
 - **Ngày**: 17/11/2026
 - **Người quyết định**: agent-sound
 - **Liên quan**: `services/sync-api/src/auth/*`, `apps/app/lib/sync/auth_service.dart`, tsudev `docs/auth.md` mục 8

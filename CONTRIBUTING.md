@@ -12,7 +12,7 @@ and the web. The repository is a monorepo:
 | `packages/dsp-dart` | Dart port of the core, must match `conformance/vectors.json` | Dart |
 | `apps/app` | Mobile + desktop app | Flutter (version pinned in `.fvmrc`) |
 | `apps/web` | Website, in-browser meter and account dashboard | Astro, TypeScript |
-| `services/sync-api` | Sign-in (OIDC relying party of tsumind.com), app tokens, sync | Cloudflare Workers + D1, Hono |
+| `services/sync-api` | Serves the static website, a dedicated CSP for the web meter and a health check | Cloudflare Workers + D1, Hono |
 
 Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Measurement method and limits:
 [docs/MEASUREMENT.md](docs/MEASUREMENT.md). Design decisions: [docs/adr/](docs/adr/).
@@ -65,8 +65,8 @@ Every change goes through a pull request into `main` (direct pushes are blocked 
 1. **One change per pull request**, with a description of what and why. Commit messages follow
    [Conventional Commits](https://www.conventionalcommits.org/) (`feat: ...`, `fix: ...`, `docs: ...`).
 2. **Tests**: every change in behaviour comes with tests in the same pull request. A bug fix comes with a regression
-   test that fails without the fix. Changes to sign-in, tokens or entitlements also need a negative test (expired, tampered,
-   replayed or foreign-user input is rejected).
+   test that fails without the fix. Changes to the update gate, backup or device sync also need a negative test (expired, tampered
+   or replayed input is rejected).
 3. **One DSP, two implementations**: a change to the signal processing goes into the Rust reference first, then the
    Dart port, and `conformance/vectors.json` is regenerated in the same pull request; CI fails if the vectors do not
    match the code.

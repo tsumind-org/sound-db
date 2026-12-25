@@ -39,8 +39,8 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Loại**: app di động + phần mềm desktop + website + dịch vụ (monorepo, hình trạng B của `PROJECT_STRUCTURE.md`)
 - **Stack**: Rust (lõi DSP + WASM), Dart/Flutter (app), Astro + TypeScript (web), Cloudflare Workers + D1 + Hono
   (máy chủ). Chi tiết và lý do: `docs/ARCHITECTURE.md`.
-- **Hạng xác thực**: app KHÔNG tài khoản (ADR-0010, Phase S8); web còn đăng nhập tsumind.com (OIDC) cho Bảng điều khiển tới phiếu NB1R.
-- **Mức phân loại dữ liệu cao nhất**: D2 (tài khoản trên máy chủ; dữ liệu đo cá nhân CHỈ trên thiết bị - ADR-0009).
+- **Hạng xác thực**: KHÔNG tài khoản ở app, web và máy chủ (ADR-0010, ADR-0013).
+- **Mức phân loại dữ liệu cao nhất**: D2 (số đo cá nhân CHỈ trên thiết bị, ADR-0009; dữ liệu tài khoản cũ trong D1 chờ chủ dự án xác nhận xoá).
   Không có âm thanh, không vị trí.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (GitHub `tsumind-dev`).
 
@@ -136,6 +136,3 @@ npx npm@11 install && npm test && npm run build
   - CPU: `cpu_rate` trong `ui.sh` (jiffies/giây từ `/proc/<pid>/stat`, 100 = một lõi). Đo dài: cáp USB có thể rớt và
     người dùng có thể đóng app từ Gần đây (`am_kill ... remove task` - không phải crash) ⇒ ghi log theo phút.
   - Chỉ `dart format` tệp mình sửa (`dart format lib` định dạng lại ~27 tệp, gồm tệp l10n sinh ra).
-- Đăng nhập: client OIDC `sounddb` phải được đăng ký trong bảng `OAuthClient` của tsudev với ĐÚNG hai redirect:
-  `https://sound.tsudev.com/auth/callback` + tên cũ `https://sounddb.tsudev.com/auth/callback` (giữ vĩnh viễn, ADR-0007;
-  phiếu `logs/handover/20261117-01_*`, tsudev SDB2).

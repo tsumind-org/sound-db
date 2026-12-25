@@ -65,7 +65,6 @@ pre { background: var(--bg-surface); border: 1px solid var(--border); border-rad
 .nut--chinh:hover { background: var(--primary-hover); color: var(--on-primary); }
 .nut--phu { background: var(--bg-surface); border-color: var(--border-control); color: var(--text-primary); }
 .nut--phu:hover { background: var(--bg-hover); color: var(--text-primary); }
-.nut--nguy { background: var(--bg-surface); border-color: var(--danger); color: var(--text-primary); }
 .nut:disabled { opacity: 0.55; cursor: not-allowed; }
 
 main { min-height: 60vh; }

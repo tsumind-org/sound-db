@@ -1,22 +1,7 @@
 export interface Env {
+  /** Chỉ còn dữ liệu tài khoản của bản cũ (ADR-0013): không route nào đọc hay ghi, `cleanup` xoá dần phần hết hạn. */
   DB: D1Database;
   ASSETS?: Fetcher;
-  /** Host chuẩn (ADR-0007). */
-  PUBLIC_ORIGIN: string;
-  /** Host phụ, phân cách bằng dấu phẩy: vẫn phục vụ API; `/auth/*` chuyển về host chuẩn. */
-  ALIAS_ORIGINS?: string;
-  OIDC_ISSUER: string;
-  OIDC_CLIENT_ID: string;
-  /** HMAC ký access token của app. >= 32 byte ngẫu nhiên, wrangler secret. */
-  SESSION_SECRET: string;
-  /** Muối băm IP trong nhật ký, wrangler secret. */
-  IP_HASH_SALT: string;
 }
 
-interface AuthContext {
-  userId: string;
-  deviceId: string | null;
-  via: 'bearer' | 'cookie';
-}
-
-export type AppEnv = { Bindings: Env; Variables: { auth: AuthContext } };
+export type AppEnv = { Bindings: Env };

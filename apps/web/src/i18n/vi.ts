@@ -8,7 +8,7 @@ export const vi = {
     boQua: 'Bỏ qua tới nội dung',
     trangChu: 'Sound Db - Trang chủ',
     menuChinh: 'Chính',
-    menu: { do: 'Đo trên web', huongDan: 'Hướng dẫn', baoMat: 'Bảo mật', taiKhoan: 'Tài khoản' },
+    menu: { do: 'Đo trên web', huongDan: 'Hướng dẫn', baoMat: 'Bảo mật' },
     taiVe: 'Tải về',
     gioiThieu: `Sound Db là máy đo âm thanh của hệ sinh thái TsuMIND, mã nguồn mở theo
       giấy phép Apache 2.0.`,
@@ -61,7 +61,7 @@ export const vi = {
     diemManh: [
       ['Không xử lý ngầm', 'Tắt tự động tăng âm, khử vọng, khử ồn của hệ điều hành; Android dùng nguồn thu chưa xử lý.'],
       ['Mã nguồn mở', 'Ai cũng xem và chạy lại được bộ test độ chính xác. Giấy phép Apache 2.0.'],
-      ['Bảo mật mặc định', 'Đăng nhập qua trình duyệt hệ thống với PKCE, token trong kho bí mật của hệ điều hành.'],
+      ['Không cần tài khoản', 'Không đăng ký, không đăng nhập. Mở lên là đo được ngay.'],
     ] as [string, string][],
   },
   do: {
@@ -155,41 +155,26 @@ export const vi = {
   },
   baoMat: {
     tieuDe: 'Bảo mật và quyền riêng tư',
-    moTa: 'Cách Sound Db bảo vệ dữ liệu: âm thanh không rời thiết bị, đăng nhập TsuMIND bằng PKCE, token mã hóa, tự xóa dữ liệu và báo lỗ hổng.',
+    moTa: 'Cách Sound Db bảo vệ dữ liệu: âm thanh không rời thiết bị, số đo chỉ nằm trên máy của bạn, không cần tài khoản, cách yêu cầu xóa dữ liệu.',
     noiDung: `
     <h2>Dữ liệu nào được thu</h2>
     <ul>
       <li><strong>Âm thanh: không.</strong> Âm thanh chỉ được xử lý trong bộ nhớ của thiết bị, không ghi, không gửi đi.</li>
-      <li><strong>Khi chưa đăng nhập:</strong> ứng dụng không gửi bất kỳ yêu cầu mạng nào.</li>
-      <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị, kể cả khi đã
-        đăng nhập. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
-      <li><strong>Khi đăng nhập (tuỳ chọn):</strong> máy chủ chỉ giữ tên, email, ảnh đại diện từ cổng tài khoản (tới khi bạn
-        xoá tài khoản), tên/nền tảng/lần cuối thấy của thiết bị đã đăng nhập (xoá sau 90
-        ngày không dùng) và nhật ký bảo mật như đăng nhập, thu hồi thiết bị (tối đa 12 tháng).</li>
+      <li><strong>Kết nối mạng:</strong> ứng dụng chỉ ra internet để kiểm và tải bản cập nhật. Đồng bộ giữa các thiết bị chạy trong mạng nội bộ của bạn.</li>
+      <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
+      <li><strong>Tài khoản: không còn.</strong> Sound Db đã bỏ đăng nhập. Với người từng đăng nhập trước 25/12/2026, máy chủ còn
+        giữ tên, email, ảnh đại diện, danh sách thiết bị và nhật ký bảo mật cho tới khi xoá; không chức năng nào còn dùng tới.</li>
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
-    <h2>Đăng nhập</h2>
-    <p>Sound Db không giữ mật khẩu. Đăng nhập qua tài khoản TsuMIND (Google, GitHub hoặc email) bằng OpenID Connect với
-      PKCE trong trình duyệt hệ thống, không bao giờ qua khung nhúng. Token làm mới nằm trong kho bí mật của hệ điều
-      hành, xoay vòng sau mỗi lần dùng; nếu một token đã dùng bị dùng lại, thiết bị đó bị đăng xuất ngay.</p>
     <h2>Quyền của bạn</h2>
     <ul>
-      <li>Xem, tải về (JSON), thu hồi thiết bị và xoá tài khoản ở <a href="/bang-dieu-khien/">trang Tài khoản</a> - quyền xem, sửa, xoá, rút đồng ý theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
+      <li>Từng đăng nhập Sound Db trước 25/12/2026: gửi thư tới <a href="mailto:contact@tsumind.com">contact@tsumind.com</a> để xem, nhận bản sao, sửa hoặc xoá dữ liệu đó, theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
       <li>Bật <em>Chế độ ngoại tuyến hoàn toàn</em> trong ứng dụng để chặn mọi kết nối.</li>
-      <li>Nút <em>Đăng xuất và xóa dữ liệu cục bộ</em> xóa sạch dữ liệu trên máy.</li>
+      <li>Mục <em>Xóa dữ liệu trên máy này</em> trong Cài đặt xóa dữ liệu Sound Db trên máy.</li>
     </ul>
     <h2>Báo lỗ hổng</h2>
     <p>Gửi báo cáo riêng tư qua <a href="mailto:security@tsumind.com">security@tsumind.com</a>.
       Xem thêm <a href="/.well-known/security.txt">security.txt</a> và <a href="/security/">bằng chứng tin cậy</a>.</p>`,
-  },
-  dangNhap: {
-    tieuDe: 'Đăng nhập',
-    moTa: 'Đăng nhập Sound Db bằng tài khoản TsuMIND (Google, GitHub hoặc email) để quản lý thiết bị đã đăng nhập. Không bắt buộc: đo không cần đăng nhập.',
-    loi: 'Đăng nhập không thành công hoặc đã bị hủy. Hãy thử lại.',
-    dan: `Đăng nhập là tuỳ chọn: chỉ để quản lý thiết bị đã đăng nhập. Lịch sử đo vẫn chỉ nằm trên thiết bị. Trang đăng nhập của
-      tsumind.com cho chọn <strong>Google</strong>, <strong>GitHub</strong> hoặc <strong>tài khoản TsuMIND</strong>.`,
-    tiepTuc: 'Tiếp tục với tài khoản TsuMIND',
-    chuaCo: 'Chưa có tài khoản? <a href="https://tsudev.com/register" target="_blank" rel="noopener noreferrer">Đăng ký tại tsumind.com</a>.', // TMNC-EXCEPTION: IdP OIDC còn ở tsudev.com tới Phase P4
   },
   taiVe: {
     tieuDe: 'Tải về',
@@ -210,44 +195,6 @@ export const vi = {
     lenhKiem: 'Lệnh kiểm chứng tệp tải về',
     powershell: 'Trên Windows PowerShell:',
     lenhKiemWin: 'Lệnh kiểm SHA-256 trên Windows',
-  },
-  bang: {
-    tieuDe: 'Tài khoản',
-    moTa: 'Tài khoản Sound Db: thiết bị đã đăng nhập, hoạt động bảo mật; tải về hoặc xóa dữ liệu tài khoản. Dữ liệu đo chỉ nằm trên thiết bị.',
-    h1: 'Tài khoản Sound Db',
-    dangTai: 'Đang tải...',
-    chuaDangNhap: 'Bạn chưa đăng nhập.',
-    dangNhap: 'Đăng nhập',
-    taiJson: 'Tải dữ liệu tài khoản (JSON)',
-    dangXuat: 'Đăng xuất',
-    thaoTac: 'Thao tác',
-    thietBi: 'Thiết bị đã đăng nhập',
-    bangThietBi: 'Bảng thiết bị',
-    cotThietBi: ['Thiết bị', 'Nền tảng', 'Lần cuối'],
-    hoatDong: 'Hoạt động bảo mật gần đây',
-    bangHoatDong: 'Bảng hoạt động bảo mật',
-    cotHoatDong: ['Sự kiện', 'Lúc'],
-    xoaDuLieu: 'Xóa tài khoản',
-    xoaDan: 'Xóa vĩnh viễn tài khoản Sound Db cùng thiết bị và nhật ký bảo mật trên máy chủ. Lịch sử đo trên thiết bị của bạn không bị ảnh hưởng; tài khoản đăng nhập chung cũng giữ nguyên.',
-    nutXoa: 'Xóa tài khoản Sound Db',
-  },
-  // Chuỗi dùng trong script phía trình duyệt (src/scripts/*). {x} = chỗ điền.
-  js: {
-    loiHttp: 'Lỗi HTTP {x}',
-    loi: 'Lỗi',
-    thatBai: 'Thao tác thất bại. Hãy thử lại.',
-    dangXuatThietBi: 'Đăng xuất thiết bị',
-    xacNhanDangXuat: 'Đăng xuất "{x}" khỏi tài khoản?',
-    suKien: {
-      login: 'Đăng nhập',
-      device_added: 'Thêm thiết bị',
-      device_revoked: 'Thu hồi thiết bị',
-      logout: 'Đăng xuất thiết bị',
-      refresh_reuse_revoked: 'Phát hiện token bị dùng lại - đã thu hồi thiết bị',
-    } as Record<string, string>,
-    khongTai: 'Không tải được dữ liệu: {x}',
-    nhapXacNhan: 'Gõ "xoa-vinh-vien" để xác nhận xóa toàn bộ dữ liệu Sound Db:',
-    sai: 'Chuỗi xác nhận không đúng - dữ liệu chưa bị xóa.',
   },
 };
 

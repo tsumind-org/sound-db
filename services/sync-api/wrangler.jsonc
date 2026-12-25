@@ -23,9 +23,8 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Không secret, không biến: máy chủ không còn đăng nhập (ADR-0013). D1 chỉ còn dữ liệu tài khoản cũ chờ xoá.
-  // KHÔNG dùng cron: tài khoản đã hết 5 cron của gói Free (đo 17/11/2026). Dọn dữ liệu hết hạn chạy kèm ~5%
-  // yêu cầu qua Worker (src/index.ts, waitUntil - không chặn phản hồi).
+  // Không secret, không biến: máy chủ không còn đăng nhập (ADR-0013). D1 không còn bảng nào (migration 0006);
+  // giữ khai báo để `wrangler d1 migrations apply` trong deploy.yml chạy được.
   "observability": { "enabled": true },
   "workers_dev": false,
   "preview_urls": false,

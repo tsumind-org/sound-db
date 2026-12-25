@@ -44,8 +44,8 @@ Mã 200 không chứng minh trang có nội dung: mở `/do/`, bấm Bắt đầ
 
 ## 4. Dữ liệu tài khoản cũ
 
-D1 còn dữ liệu của người từng đăng nhập (D2) cho tới khi chủ dự án xác nhận xoá. Yêu cầu xem hay xoá tới qua `contact@tsumind.com`. Bản xuất
-`wrangler d1 export` phải mã hoá bằng `age` trước khi cất.
+Migration `0006` xoá mọi bảng tài khoản (chủ dự án đồng ý ngày 25/12/2026). D1 `sound-db` nay trống. Khôi phục theo thời điểm của D1 còn giữ bản
+cũ tối đa 7 ngày ở gói Free; `MUST NOT` khôi phục về trước migration này.
 
 ### 4.1. Khoá ký Android và bí mật lúc lưu trữ (MH1, SECURITY_BASELINE 12.2)
 

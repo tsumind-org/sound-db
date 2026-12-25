@@ -1,8 +1,6 @@
 import { env } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
 
-import type { Env } from '../src/env';
-import { cleanup } from '../src/maintenance';
 import { call } from './helpers';
 
 describe('không còn tài khoản (ADR-0013)', () => {
@@ -32,14 +30,12 @@ describe('phần còn phục vụ', () => {
     expect(res.headers.get('Content-Security-Policy')).toContain("default-src 'none'");
     expect(res.headers.get('Cache-Control')).toBe('no-store');
   });
+});
 
-  it('dọn dữ liệu cũ hết hạn, giữ mục còn hạn', async () => {
-    const now = Date.now();
-    const them = (at: number) => env.DB.prepare('INSERT INTO audit_log (event, at) VALUES (?, ?)').bind('login', at).run();
-    await them(now - 366 * 24 * 3600 * 1000);
-    await them(now);
-    await cleanup(env as unknown as Env, now);
-    const con = await env.DB.prepare('SELECT at FROM audit_log').all<{ at: number }>();
-    expect(con.results.map((r) => r.at)).toEqual([now]);
+describe('cơ sở dữ liệu', () => {
+  it('không còn bảng nào chứa dữ liệu tài khoản (migration 0006)', async () => {
+    const con = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all<{ name: string }>();
+    const ngoaiCong = con.results.map((r) => r.name).filter((n) => !/^(sqlite_|_cf_|d1_migrations$)/.test(n));
+    expect(ngoaiCong).toEqual([]);
   });
 });

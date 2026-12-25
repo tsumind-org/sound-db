@@ -162,13 +162,13 @@ export const vi = {
       <li><strong>Âm thanh: không.</strong> Âm thanh chỉ được xử lý trong bộ nhớ của thiết bị, không ghi, không gửi đi.</li>
       <li><strong>Kết nối mạng:</strong> ứng dụng chỉ ra internet để kiểm có bản mới hay không. Đồng bộ giữa các thiết bị chạy trong mạng nội bộ của bạn.</li>
       <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
-      <li><strong>Tài khoản: không còn.</strong> Sound Db đã bỏ đăng nhập. Với người từng đăng nhập trước 25/12/2026, máy chủ còn
-        giữ tên, email, ảnh đại diện, danh sách thiết bị và nhật ký bảo mật (nhật ký tối đa 12 tháng) cho tới khi xoá; không chức năng nào còn dùng tới.</li>
+      <li><strong>Tài khoản: không còn.</strong> Sound Db đã bỏ đăng nhập. Tên, email, ảnh đại diện, danh sách thiết bị và nhật ký của tài khoản cũ đã được xoá khỏi
+        máy chủ trong tháng 12/2026; bản sao lưu tự động của nhà cung cấp máy chủ hết hạn sau tối đa 7 ngày kể từ lúc xoá.</li>
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
     <h2>Quyền của bạn</h2>
     <ul>
-      <li>Từng đăng nhập Sound Db trước 25/12/2026: gửi thư tới <a href="mailto:contact@tsumind.com">contact@tsumind.com</a> để xem, nhận bản sao, sửa hoặc xoá dữ liệu đó, theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
+      <li>Có câu hỏi về dữ liệu của mình: gửi thư tới <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>, theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
       <li>Mục <em>Xóa dữ liệu trên máy này</em> trong Cài đặt xóa dữ liệu Sound Db trên máy.</li>
     </ul>
     <h2>Báo lỗ hổng</h2>

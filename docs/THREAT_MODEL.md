@@ -6,7 +6,7 @@ vị trí. Chi tiết từng quyết định ở `docs/adr/`.
 | Tài sản / luồng | Đe doạ | Chặn | Nơi |
 | --- | --- | --- | --- |
 | Bản kê phiên bản | Bản kê giả, ép về bản cũ, chặn cập nhật | Chữ ký Ed25519 với khoá công khai ghim trong app, chữ ký sai thì bỏ qua; app không tự tải gói, chỉ mở trang tải chính thức có công bố SHA-256 | gói `tsumind_update_gate`, `services/update_gate.dart` |
-| Dữ liệu tài khoản cũ trong D1 | Đọc trộm | Không route nào đọc hay ghi, máy chủ không còn đăng nhập; test `worker.test.ts` | ADR-0013 |
+| Dữ liệu tài khoản cũ | Đọc trộm | Đã xoá: migration `0006` bỏ mọi bảng, test `worker.test.ts` kiểm D1 trống; máy chủ không còn đăng nhập | ADR-0013 |
 | Dữ liệu đo | Rò lên mạng | App không còn mã đẩy dữ liệu, máy chủ không còn API/bảng nhận (test `worker.test.ts`: route cũ 404) | ADR-0009 |
 | Đồng bộ Lịch sử qua TsuLink (mạng nội bộ) | Máy lạ/MITM đọc hoặc chèn phiên đo, nghe lén Wi-Fi, bản ghi độc hại từ máy đã ghép, kho đồng bộ bị đọc trên máy, cổng mở thường trực, kho chung giữ bản cũ đè bản mới | Toàn bộ giao thức/mật mã là `tsulink` (L7): ghép đôi QR/so 6 số, mTLS 1.3 ghim vân tay, chỉ địa chỉ nội bộ (L1), từ chối máy chưa ghép (L2); kho `openEncrypted` (khoá 32 byte + danh tính ECDSA trong kho bí mật hệ điều hành); cổng chỉ mở khi màn hiện, 10 phút không thao tác thì đóng (L4), `MulticastLock` chỉ giữ khi màn mở; bản nhận được kiểm khuôn/kiểu/độ dài, sai thì bỏ qua; quyền GHI theo thiết bị (chỉ đọc); vòng sửa theo `updated_at`; xoá dữ liệu cục bộ xoá luôn kho + danh tính | ADR-0011 |
 | Trang máy đo `/do/` | XSS, WASM bị chặn | CSP riêng do Worker đặt, không script nội tuyến | AGENTS.md B.5 |

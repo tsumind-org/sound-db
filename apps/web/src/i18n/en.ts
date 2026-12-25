@@ -161,13 +161,13 @@ export const en: Dict = {
       <li><strong>Audio: none.</strong> Audio is only processed in the device memory, never recorded, never sent.</li>
       <li><strong>Network:</strong> the app only goes online to check whether a new version exists. Syncing between devices stays on your local network.</li>
       <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device. The Sound Db server has no endpoint that accepts measurement data.</li>
-      <li><strong>Accounts: gone.</strong> Sound Db no longer has sign-in. For people who signed in before 25 December 2026, the
-        server still holds a name, email, avatar, device list and security log (log at most 12 months) until deleted; nothing uses it any more.</li>
+      <li><strong>Accounts: gone.</strong> Sound Db no longer has sign-in. The name, email, avatar, device list and log of past accounts were deleted from the
+        server in December 2026; the hosting provider's automatic backups expire at most 7 days after that.</li>
       <li>No ad tracking, no location, no selling of data.</li>
     </ul>
     <h2>Your rights</h2>
     <ul>
-      <li>If you signed in to Sound Db before 25 December 2026: email <a href="mailto:contact@tsumind.com">contact@tsumind.com</a> to see, get a copy of, correct or delete that data, under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
+      <li>Questions about your data: email <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>, under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
       <li><em>Delete data on this device</em> in Settings removes Sound Db data on the device.</li>
     </ul>
     <h2>Reporting vulnerabilities</h2>

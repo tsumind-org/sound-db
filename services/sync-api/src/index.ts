@@ -1,8 +1,8 @@
 import { Hono, type Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
+import { METER_CSP } from './csp';
 import type { AppEnv, Env } from './env';
-import { METER_CSP, cleanup } from './maintenance';
 
 const app = new Hono<AppEnv>();
 
@@ -10,10 +10,6 @@ const app = new Hono<AppEnv>();
 // nhận header từ apps/web/public/_headers.
 app.use('*', async (c, next) => {
   await next();
-  // Dữ liệu tài khoản cũ (ADR-0013) vẫn phải hết hạn đúng lúc: Worker nay ít lượt gọi nên dọn thường hơn.
-  if (Math.random() < 0.05) {
-    c.executionCtx.waitUntil(cleanup(c.env).catch((e) => console.error('cleanup', e)));
-  }
   const h = c.res.headers;
   if (!h.has('Cache-Control')) h.set('Cache-Control', 'no-store');
   h.set('X-Content-Type-Options', 'nosniff');

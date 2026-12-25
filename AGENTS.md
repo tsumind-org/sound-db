@@ -100,7 +100,7 @@ npx npm@11 install && npm test && npm run build
   `src/views/` + hai lớp bọc `src/pages/x.astro`, `src/pages/en/x.astro`. Trang cần header riêng của Worker (như
   `/do/`) phải thêm cả bản `/en/` vào `run_worker_first`.
 - **Tệp chính của Worker chỉ export handler.** Export hằng/hàm thường từ `src/index.ts` làm workerd từ chối khởi
-  động ("Incorrect type for map entry"). Đặt chúng ở module khác (`src/maintenance.ts`).
+  động ("Incorrect type for map entry"). Đặt chúng ở module khác (`src/csp.ts`).
 - **CSP trang `/do/` do Worker đặt**, không qua `_headers`: hai luật `_headers` trùng khóa bị NỐI bằng dấu phẩy và
   trình duyệt áp cả hai CSP (WebAssembly bị chặn im lặng).
 - **Bộ test máy chủ chạy trên workerd của vitest-pool-workers**, `compatibility_date` của `wrangler.test.jsonc`

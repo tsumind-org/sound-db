@@ -1,0 +1,3 @@
+# Miễn trừ của cổng check-ma-goi.py (NAMING_CONVENTION.md mục 21.4, HD-0217). Mỗi dòng một lý do; mục chờ có hạn.
+packaging/package.json :: com.tsudev.sounddb  # APPLICATION_ID quyết định thư mục dữ liệu Linux, phải khớp apps/app/linux/CMakeLists.txt
+packaging/package.json :: tsudev-sound-db  # gói APT/RPM đã đóng băng ở v26.11.1705 (Linux dừng, ADR-0009); đổi khi làm lại bản Linux

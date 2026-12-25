@@ -119,6 +119,8 @@ for (const e of tin.evidence) {
 for (const [trang, chu] of [['security/index.html', 'Báo lỗ hổng'], ['en/security/index.html', 'Report a vulnerability']]) {
   const html = readFileSync(join(dist, trang), 'utf8');
   if (!html.includes(chu) || !html.includes('mailto:security@tsumind.com')) loi.push(`${trang}: thiếu mục ${chu}`);
+  // Mục không kèm liên kết (Scorecard) vẫn phải hiện kết quả.
+  for (const e of tin.evidence) if (!html.includes(`<td>${e.status.replace(/&/g, '&amp;')}</td>`)) loi.push(`${trang}: thiếu kết quả ${e.id}`);
   for (const e of tin.evidence) if (!/github(usercontent)?\.com/i.test(decodeURIComponent(e.url)) && !html.includes(e.url.replace(/&/g, '&amp;'))) loi.push(`${trang}: thiếu liên kết ${e.id}`);
 }
 // Đường dẫn cũ phải chuyển 301 thẳng tới trang có thật (HD-0245).

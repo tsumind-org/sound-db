@@ -1,6 +1,6 @@
 # THREAT_MODEL - Sound Db
 
-Mô hình mối đe doạ rút gọn (SECURITY_BASELINE). Dữ liệu cao nhất D2: số đo cá nhân (chỉ trên thiết bị, ADR-0009) và dữ liệu tài khoản cũ chờ xoá (ADR-0013); không âm thanh, không
+Mô hình mối đe doạ rút gọn (SECURITY_BASELINE). Dữ liệu cao nhất D2: số đo cá nhân (chỉ trên thiết bị, ADR-0009); không âm thanh, không
 vị trí. Chi tiết từng quyết định ở `docs/adr/`.
 
 | Tài sản / luồng | Đe doạ | Chặn | Nơi |

@@ -40,7 +40,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Stack**: Rust (lõi DSP + WASM), Dart/Flutter (app), Astro + TypeScript (web), Cloudflare Workers + D1 + Hono
   (máy chủ). Chi tiết và lý do: `docs/ARCHITECTURE.md`.
 - **Hạng xác thực**: KHÔNG tài khoản ở app, web và máy chủ (ADR-0010, ADR-0013).
-- **Mức phân loại dữ liệu cao nhất**: D2 (số đo cá nhân CHỈ trên thiết bị, ADR-0009; dữ liệu tài khoản cũ trong D1 chờ chủ dự án xác nhận xoá).
+- **Mức phân loại dữ liệu cao nhất**: D2 (số đo cá nhân CHỈ trên thiết bị, ADR-0009; dữ liệu tài khoản cũ đã xoá bằng migration `0006`).
   Không có âm thanh, không vị trí.
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (GitHub `tsumind-dev`).
 

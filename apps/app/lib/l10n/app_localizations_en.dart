@@ -202,13 +202,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionPrivacy => 'Privacy';
 
   @override
-  String get offlineMode => 'Fully offline mode';
-
-  @override
-  String get offlineModeHint =>
-      'Blocks every outgoing connection. Measuring keeps working fully.';
-
-  @override
   String get audioNeverLeaves => 'Audio never leaves the device';
 
   @override

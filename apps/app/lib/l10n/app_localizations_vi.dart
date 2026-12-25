@@ -201,13 +201,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sectionPrivacy => 'Quyền riêng tư';
 
   @override
-  String get offlineMode => 'Chế độ ngoại tuyến hoàn toàn';
-
-  @override
-  String get offlineModeHint =>
-      'Chặn mọi kết nối ra ngoài. Đo lường vẫn chạy đủ.';
-
-  @override
   String get audioNeverLeaves => 'Âm thanh không bao giờ rời thiết bị';
 
   @override

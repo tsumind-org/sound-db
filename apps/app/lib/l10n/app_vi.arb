@@ -100,8 +100,6 @@
   "keepScreenOn": "Giữ màn hình sáng khi đang đo",
   "a4Reference": "Tần số chuẩn A4",
   "sectionPrivacy": "Quyền riêng tư",
-  "offlineMode": "Chế độ ngoại tuyến hoàn toàn",
-  "offlineModeHint": "Chặn mọi kết nối ra ngoài. Đo lường vẫn chạy đủ.",
   "audioNeverLeaves": "Âm thanh không bao giờ rời thiết bị",
   "audioNeverLeavesHint": "Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.",
   "sectionAbout": "Giới thiệu",

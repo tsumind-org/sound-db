@@ -450,18 +450,6 @@ abstract class AppLocalizations {
   /// **'Quyền riêng tư'**
   String get sectionPrivacy;
 
-  /// No description provided for @offlineMode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chế độ ngoại tuyến hoàn toàn'**
-  String get offlineMode;
-
-  /// No description provided for @offlineModeHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chặn mọi kết nối ra ngoài. Đo lường vẫn chạy đủ.'**
-  String get offlineModeHint;
-
   /// No description provided for @audioNeverLeaves.
   ///
   /// In vi, this message translates to:

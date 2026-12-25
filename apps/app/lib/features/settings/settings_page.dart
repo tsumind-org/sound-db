@@ -116,12 +116,6 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
               header(l.sectionPrivacy),
-              SwitchListTile(
-                title: Text(l.offlineMode),
-                subtitle: Text(l.offlineModeHint),
-                value: settings.offlineMode,
-                onChanged: settings.setOfflineMode,
-              ),
               ListTile(
                 leading: const Icon(Icons.shield_outlined),
                 title: Text(l.audioNeverLeaves),

@@ -30,7 +30,6 @@ class Settings extends ChangeNotifier {
   bool keepScreenOn = true;
 
   /// AUTH_AND_ACCOUNT.md mục 14.1: chặn MỌI kết nối ra.
-  bool offlineMode = false;
 
   static const double defaultOffsetDb = 120;
   static const supportedLocaleCodes = ['vi', 'en'];
@@ -40,7 +39,7 @@ class Settings extends ChangeNotifier {
     final values = <String, String?>{};
     for (final key in const [
       'theme', 'locale', 'weighting', 'time_weighting', 'calibration_offset_db', 'calibrated', 'fft_size', 'window', //
-      'spectrum_min_db', 'spectrum_max_db', 'a4_hz', 'keep_screen_on', 'offline_mode',
+      'spectrum_min_db', 'spectrum_max_db', 'a4_hz', 'keep_screen_on',
     ]) {
       values[key] = await _store.getValue('setting.$key');
     }
@@ -59,7 +58,6 @@ class Settings extends ChangeNotifier {
     spectrumMaxDb = double.tryParse(values['spectrum_max_db'] ?? '') ?? 120;
     a4Hz = double.tryParse(values['a4_hz'] ?? '') ?? 440;
     keepScreenOn = values['keep_screen_on'] != 'false';
-    offlineMode = values['offline_mode'] == 'true';
     notifyListeners();
   }
 
@@ -149,11 +147,6 @@ class Settings extends ChangeNotifier {
   Future<void> setKeepScreenOn(bool v) {
     keepScreenOn = v;
     return _save('keep_screen_on', v);
-  }
-
-  Future<void> setOfflineMode(bool v) {
-    offlineMode = v;
-    return _save('offline_mode', v);
   }
 
 }

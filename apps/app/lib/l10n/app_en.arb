@@ -59,8 +59,6 @@
   "keepScreenOn": "Keep the screen on while measuring",
   "a4Reference": "A4 reference frequency",
   "sectionPrivacy": "Privacy",
-  "offlineMode": "Fully offline mode",
-  "offlineModeHint": "Blocks every outgoing connection. Measuring keeps working fully.",
   "audioNeverLeaves": "Audio never leaves the device",
   "audioNeverLeavesHint": "Sound Db processes audio in memory only and never records. Measurement history and calibration stay on this device and are never sent to the internet.",
   "sectionAbout": "About",

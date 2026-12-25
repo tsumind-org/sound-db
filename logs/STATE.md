@@ -11,6 +11,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
 
+> **NHẬT KÝ XOÁ DỮ LIỆU (25/12/2026)**: chủ dự án đồng ý và duyệt lượt triển khai 51769404296 (PR #132). Migration `0006` đã bỏ mọi bảng
+> tài khoản, thiết bị, phiên và nhật ký trong D1 `sound-db`. Kiểm sau khi chạy: chỉ còn bảng hệ thống (`_cf_KV`, `d1_migrations`, `sqlite_sequence`);
+> đã gỡ `SESSION_SECRET`, `IP_HASH_SALT`, Worker không còn secret nào. `/api/v1/health`, `/do/` 200; `/dang-nhap/` 301.
+> Còn lại: website chính gỡ client OIDC `sounddb` ngày 25/01/2027 (HD-0273).
+
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] **ĐỢT Q13 (11/12) - LÀM TRƯỚC MỌI MỤC KHÁC**: `docs/PLAN.md` Phase P1 → P11, một Phase mỗi ngữ cảnh. **P2 XONG 11/12** (nhánh `feat/p2-di-tru-du-lieu-windows`: chép dữ liệu `TsuDEV`⇒`TsuMIND` + test 7 ca, `Runner.rc`, bộ cài Inno, `app-integrity.json` `silent_update` tạm `na`, cổng trong `release.yml`; DL1 đóng; HD-0075/INT1 còn chờ P7; việc 👤 P11: cài đè bản cũ trên Windows thật). **P1 XONG 11/12** (PR #104 gộp `60cbcfc`: audit 0, tsuguard 0 có ngoại lệ, 3 cảnh báo Scorecard dismiss, Dependabot #81/#82 gom). **Kế tiếp: P3** (P7 làm trước 23/12 nếu có thể). Số đo quét sâu: `logs/RA_QUET.md` dòng 11/12. tsuguard `backup_test.dart:92,118`: đã xem (che chuỗi) là lời gọi

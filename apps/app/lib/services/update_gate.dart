@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:tsumind_ui/tsumind_ui.dart' show TsuKeyValueStore;
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
@@ -21,6 +22,14 @@ class _KvStore implements TsuKeyValueStore {
   Future<void> write(String key, String value) => _store.setValue(key, value);
   @override
   Future<void> delete(String key) => _store.removeValue(key);
+}
+
+/// Báo cho các màn đang giữ micro, loa hay cổng mạng rằng app đã bị khoá chờ cập nhật: lớp phủ chỉ chặn thao tác.
+class UpdateLockScope extends InheritedNotifier<TsuUpdateGate> {
+  const UpdateLockScope({super.key, required TsuUpdateGate gate, required super.child}) : super(notifier: gate);
+
+  static bool lockedOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<UpdateLockScope>()?.notifier?.isLocked ?? false;
 }
 
 /// Cổng bắt buộc cập nhật (APP_INTEGRITY 2.2). Mọi bản dựng hiện phát hành qua GitHub; bản cho cửa hàng phải truyền

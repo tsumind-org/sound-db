@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -6,6 +8,7 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 import '../../app_scope.dart';
 import '../../l10n/l10n.dart';
 import '../../link/history_link_controller.dart';
+import '../../services/update_gate.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/qr_scan_page.dart';
 
@@ -25,6 +28,8 @@ class _DeviceSyncPageState extends State<DeviceSyncPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _controller ??= AppScope.of(context).link.controller();
+    // App bị khoá chờ cập nhật ⇒ đóng cổng mạng nội bộ, không đợi người dùng rời màn.
+    if (UpdateLockScope.lockedOf(context)) unawaited(_controller!.then((c) => c.close()).catchError((Object _) {}));
   }
 
   /// Camera quét QR chỉ trên Android (bản Windows dùng "Hiện mã QR" hoặc "So mã số").

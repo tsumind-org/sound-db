@@ -12,12 +12,13 @@ import 'package:sound_db/app_scope.dart';
 import 'package:sound_db/data/database.dart';
 import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/settings.dart';
+import 'package:sound_db/services/audio_input.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Float32List tone(double hz, double amp, int n, {double fs = 48000}) =>
     Float32List.fromList([for (var i = 0; i < n; i++) amp * math.sin(2 * math.pi * hz * i / fs)]);
 
-Future<AppServices> services() async {
+Future<AppServices> services({AudioInput? input}) async {
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
   // Mỗi lượt một tệp riêng: inMemoryDatabasePath của sqflite_ffi dùng chung giữa các lần mở.
@@ -27,7 +28,7 @@ Future<AppServices> services() async {
   return AppServices(
     store: store,
     settings: settings,
-    measurement: MeasurementController(settings),
+    measurement: MeasurementController(settings, input: input),
     deviceModel: 'Máy thử',
   );
 }

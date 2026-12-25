@@ -12,6 +12,7 @@ import 'features/meter/meter_page.dart';
 import 'features/settings/backup_section.dart';
 import 'features/settings/settings_page.dart';
 import 'features/tools/tools_page.dart';
+import 'services/measurement.dart';
 import 'services/update_gate.dart';
 import 'theme/app_theme.dart';
 
@@ -41,7 +42,10 @@ class SoundDbApp extends StatelessWidget {
               gate: gate,
               onUpdate: (c) => showTsuOpenExternal(c, downloadPage, ten: 'Sound Db', dich: 'trang tải bản mới'),
               onExport: BackupSection.export,
-              child: child!,
+              child: UpdateLockScope(
+                gate: gate,
+                child: _StopWhenLocked(measurement: services.measurement, child: child!),
+              ),
             );
           },
           theme: buildTheme(Brightness.light),
@@ -64,6 +68,27 @@ class SoundDbApp extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Khoá chờ cập nhật thì nhả micro ngay; phiên đang đo giữ nguyên để tiếp tục khi mở khoá.
+class _StopWhenLocked extends StatefulWidget {
+  const _StopWhenLocked({required this.measurement, required this.child});
+  final MeasurementController measurement;
+  final Widget child;
+
+  @override
+  State<_StopWhenLocked> createState() => _StopWhenLockedState();
+}
+
+class _StopWhenLockedState extends State<_StopWhenLocked> {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    widget.measurement.setBlocked(UpdateLockScope.lockedOf(context));
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _Destination {

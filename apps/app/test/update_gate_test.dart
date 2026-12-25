@@ -7,7 +7,10 @@ import 'package:cryptography/dart.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:record/record.dart' show InputDevice;
 import 'package:sound_db/app.dart';
+import 'package:sound_db/services/audio_input.dart';
+import 'package:sound_db/services/measurement.dart';
 import 'package:sound_db/services/update_gate.dart';
 import 'package:tsumind_ui/tsumind_ui.dart' show InMemoryKeyValueStore, TsuButton, TsuLinkPolicy;
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
@@ -15,6 +18,17 @@ import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 import 'app_screens_test.dart' show services;
 
 /// APP_INTEGRITY mục 6: bản cũ thấy yêu cầu cập nhật, không có lối bỏ qua (`update_gate` trong app-integrity.json).
+class _Mic extends AudioInput {
+  _Mic() : super(sampleRate: 48000);
+  var mo = false;
+  @override
+  Stream<Float32List> get samples => const Stream.empty();
+  @override
+  Future<void> start({InputDevice? device}) async => mo = true;
+  @override
+  Future<void> stop() async => mo = false;
+}
+
 class _Nguon implements TsuManifestSource {
   _Nguon(this.tra);
   final Future<TsuSignedManifest> Function() tra;
@@ -109,6 +123,33 @@ void main() {
     await t.tap(find.text('Cập nhật ngay'));
     await t.pumpAndSettle();
     expect(find.textContaining('sound.tsumind.com'), findsWidgets);
+  });
+
+  testWidgets('đang đo thì khoá: nhả micro, không đo lại được; mở khoá thì đo tiếp được', (t) async {
+    var tra = (await t.runAsync(() => banKe(const {})))!;
+    final g = cong(() async => tra);
+    final mic = _Mic();
+    final s = (await t.runAsync(() => services(input: mic)))!;
+    await t.pumpWidget(SoundDbApp(services: s, updateGate: g));
+    await t.pumpAndSettle();
+    await t.runAsync(s.measurement.start);
+    expect((s.measurement.state, mic.mo), (MeterState.running, true));
+
+    tra = (await t.runAsync(() => banKe(kenhMoi)))!;
+    await t.runAsync(g.check);
+    await t.pump();
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await t.pumpAndSettle();
+    expect((s.measurement.state, mic.mo), (MeterState.paused, false));
+    await t.runAsync(s.measurement.start);
+    expect(mic.mo, isFalse);
+
+    tra = (await t.runAsync(() => banKe(const {})))!;
+    await t.runAsync(g.check);
+    await t.pumpAndSettle();
+    await t.runAsync(s.measurement.start);
+    expect(mic.mo, isTrue);
+    await t.runAsync(s.measurement.pause);
   });
 
   testWidgets('mất mạng: dùng app bình thường', (t) async {

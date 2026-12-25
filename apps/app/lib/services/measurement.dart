@@ -134,8 +134,16 @@ class MeasurementController extends ChangeNotifier {
     }
   }
 
+  bool _blocked = false;
+
+  /// App bị khoá chờ cập nhật: tạm dừng đo, nhả micro và không cho đo lại tới khi mở khoá.
+  void setBlocked(bool value) {
+    _blocked = value;
+    if (value) unawaited(pause());
+  }
+
   Future<void> start() async {
-    if (state == MeterState.running || state == MeterState.starting) return;
+    if (_blocked || state == MeterState.running || state == MeterState.starting) return;
     // Phải đọc TRƯỚC khi gán starting: kiểm sau đó thì luôn "không tạm dừng" và nút Tiếp tục xoá sạch phiên (QA-03).
     final resuming = state == MeterState.paused;
     state = MeterState.starting;
@@ -150,6 +158,8 @@ class MeasurementController extends ChangeNotifier {
       state = MeterState.running;
       _ticker ??= Timer.periodic(_tickInterval, (_) => _onTick());
       if (settings.keepScreenOn) unawaited(WakelockPlus.enable().catchError((_) {}));
+      // Khoá trong lúc micro đang mở dở: lượt pause() khi đó chưa có gì để dừng.
+      if (_blocked) await pause();
     } catch (e) {
       _onError(e);
     }

@@ -10,7 +10,7 @@ import '../data/database.dart';
 const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.12.1101');
 
 /// Trang tải bản mới.
-const downloadPage = 'https://sound.tsumind.com/tai-ve/';
+const downloadPage = 'https://sound.tsumind.com/download/';
 
 /// Kho `kv` của app làm chỗ đệm bản kê phiên bản.
 class _KvStore implements TsuKeyValueStore {

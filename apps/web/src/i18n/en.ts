@@ -16,7 +16,6 @@ export const en: Dict = {
     riengTu: 'Privacy policy',
     sanPhamKhac: 'Other products',
     duAn: 'Project',
-    baoMatRiengTu: 'Security and privacy',
     baoMatTinCay: 'Vulnerability reports, trust evidence',
     baoLoi: 'Report a bug, give feedback',
     giaoDien: 'Theme',
@@ -68,7 +67,7 @@ export const en: Dict = {
     moTa: 'A sound meter that runs right in your browser: A, C, Z weighted dB levels, Leq, Lmax, frequency spectrum and dominant frequency. Audio stays local.',
     h1: 'Browser sound meter',
     canhBao: `Computer and headset microphones vary a lot: results are only accurate after
-      <a href="/en/huong-dan/">calibration</a>. Audio is processed in the browser and never sent anywhere.`,
+      <a href="/en/docs/">calibration</a>. Audio is processed in the browser and never sent anywhere.`,
     batDau: 'Start measuring',
     dung: 'Stop',
     datLai: 'Reset session',
@@ -124,9 +123,9 @@ export const en: Dict = {
       certified equipment.</p>`,
   },
   security: {
-    tieuDe: 'Security and trust evidence',
-    moTa: 'Report a Sound Db vulnerability and check self-verifiable trust evidence: OpenSSF, SSL Labs, Mozilla Observatory, malware scans, with dates.',
-    h1: 'Security and trust evidence',
+    tieuDe: 'Security and trust',
+    moTa: 'How Sound Db keeps data on your device, your rights, how to report a vulnerability, and trust evidence you can verify yourself, with dates.',
+    h1: 'Security and trust',
     baoLoHong: 'Report a vulnerability',
     baoLoHongDan: 'Found a vulnerability? Send a <strong>private</strong> report to the email below; please do not post it publicly. We respond within <strong>7 days</strong>.',
     bangChung: 'Self-verifiable evidence',
@@ -145,7 +144,7 @@ export const en: Dict = {
       E9: 'Vietnam NCA trust mark',
     },
     tuKiem: 'Verify your download',
-    tuKiemDan: 'Download <code>SHA256SUMS</code> into the same folder as the installer from the <a href="/en/tai-ve/">Download page</a>, then run the command below and compare it with the matching line.',
+    tuKiemDan: 'Download <code>SHA256SUMS</code> into the same folder as the installer from the <a href="/en/download/">Download page</a>, then run the command below and compare it with the matching line.',
     chuaCo: 'Not yet / not applicable',
     thieu: {
       E8: 'not yet - the Windows build is not Authenticode-signed; no SignPath Foundation application has been filed (the project owner must fill in the form and confirm by email). SHA-256 above applies meanwhile.',
@@ -153,8 +152,6 @@ export const en: Dict = {
     },
   },
   baoMat: {
-    tieuDe: 'Security and privacy',
-    moTa: 'How Sound Db protects your data: audio never leaves the device, measurements stay on your device, no account needed, how to request deletion.',
     noiDung: `
     <h2>What data is collected</h2>
     <ul>
@@ -169,10 +166,7 @@ export const en: Dict = {
     <ul>
       <li>Questions about your data: email <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>, under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
       <li><em>Delete data on this device</em> in Settings removes Sound Db data on the device.</li>
-    </ul>
-    <h2>Reporting vulnerabilities</h2>
-    <p>Send a private report through <a href="mailto:security@tsumind.com">security@tsumind.com</a>.
-      See also <a href="/.well-known/security.txt">security.txt</a> and the <a href="/en/security/">trust evidence</a>.</p>`,
+    </ul>`,
   },
   taiVe: {
     tieuDe: 'Download',

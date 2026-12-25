@@ -135,7 +135,7 @@ main { min-height: 60vh; }
 .bang th, .bang td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); }
 .bang th { color: var(--text-muted); font-weight: 500; }
 .bang td.so, .bang th.so { text-align: right; font-variant-numeric: tabular-nums; }
-/* UI2 (25/11/2026): /en/tai-ve/ ở 360 px tràn ngang 6 px - từ dài tiếng Anh + đệm 0,75rem. Màn hẹp: bớt đệm, cho phép ngắt. */
+/* UI2 (25/11/2026): /en/download/ ở 360 px tràn ngang 6 px - từ dài tiếng Anh + đệm 0,75rem. Màn hẹp: bớt đệm, cho phép ngắt. */
 @media (max-width: 420px) { .bang th, .bang td { padding-inline: 0.4rem; overflow-wrap: anywhere; } }
 .thong-bao { border: 1px solid var(--warning); border-radius: var(--radius-lg); padding: 0.8rem 1rem; background: var(--bg-surface); }
 .thong-bao--loi { border-color: var(--danger); }

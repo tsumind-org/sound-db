@@ -29,8 +29,8 @@ const url = `${SITE}${dd(lang, duongDan)}`;
 const nam = new Date().getFullYear();
 const menu = [
   { href: '/do/', ten: k.menu.do },
-  { href: '/huong-dan/', ten: k.menu.huongDan },
-  { href: '/bao-mat/', ten: k.menu.baoMat },
+  { href: '/docs/', ten: k.menu.huongDan },
+  { href: '/security/', ten: k.menu.baoMat },
 ];
 const cheDo = [
   { ma: 'light', ten: k.cheDo.light, icon: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>' },
@@ -92,7 +92,7 @@ import DauTsuMind from '../components/DauTsuMind.astro';
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class="nut nut--chinh nut--nho" href={dd(lang, '/tai-ve/')} aria-current={dangO('/tai-ve/') ? 'page' : undefined}>{k.taiVe}</a>
+          <a class="nut nut--chinh nut--nho" href={dd(lang, '/download/')} aria-current={dangO('/download/') ? 'page' : undefined}>{k.taiVe}</a>
         </div>
       </div>
     </header>
@@ -118,8 +118,7 @@ import DauTsuMind from '../components/DauTsuMind.astro';
           </nav>
           <nav aria-label={k.duAn}>
             <ul class="chan-trang__lien-ket">
-              <li><a href={dd(lang, '/tai-ve/')}>{k.taiVe}</a></li>
-              <li><a href={dd(lang, '/bao-mat/')}>{k.baoMatRiengTu}</a></li>
+              <li><a href={dd(lang, '/download/')}>{k.taiVe}</a></li>
               <li><a href={dd(lang, '/security/')}>{k.baoMatTinCay}</a></li>
               <li><a href="mailto:contact@tsumind.com">{k.baoLoi}</a></li>
             </ul>

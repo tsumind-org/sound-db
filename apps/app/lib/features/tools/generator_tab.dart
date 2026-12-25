@@ -86,7 +86,10 @@ class _GeneratorTabState extends State<GeneratorTab> with WidgetsBindingObserver
     final wav = _generator.renderWav(seconds);
     try {
       await _player.setReleaseMode(ReleaseMode.loop);
+      // Ra nền hoặc bị khoá trong lúc chờ: lệnh dừng đã chạy trước, không được phát sau nó.
+      if (!mounted || !_playing) return;
       await _player.play(BytesSource(wav, mimeType: 'audio/wav'));
+      if (mounted && !_playing) await _player.stop();
     } catch (e) {
       if (!mounted) return;
       showMessage(context, context.l10n.playFailed('$e'));

@@ -272,8 +272,10 @@ build/`astro check` xanh. HD-0018 ĐÓNG ở P11.
 
 Mô hình: **Opus** (kiểm chữ ký bản kê, tải + cài gói). Nếu P2 phát hiện cổng đòi test này ⇒ làm ngay sau P2, trước 23/12.
 
-- [ ] Đọc bản kê đã ký `tsumind.com/.well-known/tsudev/versions.json` (E1, kiểm chữ ký JWKS ghim; host mới, không `tsudev.com`); so
-  `min`/`latest`, `paused`; modal "Cập nhật ngay" (qua hàm mở-ngoài của P5 chỉ khi phải ra cửa hàng).
+- [x] Đọc bản kê đã ký, khoá app bằng `TsuUpdateGateView` của `tsumind_update_gate` (`tsumind_ui` v2.1.1): có bản mới là khoá, đúng hai nút,
+  không có nút bỏ qua; mất mạng thì dùng bình thường. Test ở `apps/app/test/update_gate_test.dart`. `Cập nhật ngay` mở trang tải.
+- [x] `version_raise`, `kenh-phat-hanh.yml`, job `nang-latest` và bước `--kiem-da-noi` (HD-0087). Chờ website chính cấp bí mật riêng rồi bật
+  biến repo `PHAT_HANH_SAN_SANG=true`.
 - [ ] Windows: tải `.exe` đúng x64, kiểm SHA-256/chữ ký, chạy cài im lặng theo người dùng, khởi động lại. Android (bản GitHub): tải APK đúng
   ABI, kiểm, giao `PackageInstaller` (hệ thống vẫn hỏi - ghi giới hạn vào `app-integrity.json`); bản Play ⇒ API cập nhật của cửa hàng.
 - [ ] Test 6 ca cập nhật một chạm (`APP_INTEGRITY.md` 2.7) + huy hiệu: `k`=0 không, 1 vàng, >=2 đỏ, thiếu `recent` ⇒ vàng; ghép icon

@@ -4,6 +4,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../l10n/l10n.dart';
 import '../services/system_settings.dart';
+import '../services/update_gate.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.g.dart';
 
@@ -52,22 +53,24 @@ class _QrScanPageState extends State<QrScanPage> {
       body: Column(
         children: [
           Expanded(
-            child: MobileScanner(
-              controller: _controller,
-              onDetect: _onDetect,
-              errorBuilder: (context, error) => Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(SdbSpacing.s6),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        error.errorCode == MobileScannerErrorCode.permissionDenied ? l.cameraDenied : l.cameraError,
-                        textAlign: TextAlign.center,
-                      ),
-                      if (error.errorCode == MobileScannerErrorCode.permissionDenied && SystemSettings.supported)
-                        TextButton(onPressed: SystemSettings.openAppSettings, child: Text(l.openSettings)),
-                    ],
+            child: ReleaseWhenLocked(
+              builder: (context) => MobileScanner(
+                controller: _controller,
+                onDetect: _onDetect,
+                errorBuilder: (context, error) => Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(SdbSpacing.s6),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          error.errorCode == MobileScannerErrorCode.permissionDenied ? l.cameraDenied : l.cameraError,
+                          textAlign: TextAlign.center,
+                        ),
+                        if (error.errorCode == MobileScannerErrorCode.permissionDenied && SystemSettings.supported)
+                          TextButton(onPressed: SystemSettings.openAppSettings, child: Text(l.openSettings)),
+                      ],
+                    ),
                   ),
                 ),
               ),

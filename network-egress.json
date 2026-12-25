@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "product": "sounddb",
+  "update_hosts": ["tsumind.com"],
+  "store": ["play"],
+  "local_network": true,
+  "allow_open_in_browser": ["sound.tsumind.com", "tsumind.com"],
+  "exceptions": [],
+  "os_components": [],
+  "scan_exclude": ["apps/web/**", "docs/**", "logs/**"]
+}

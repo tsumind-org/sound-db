@@ -6,6 +6,7 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 import '../../app_scope.dart';
 import '../../l10n/l10n.dart';
 import '../../link/history_link_controller.dart';
+import '../../services/update_gate.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/qr_scan_page.dart';
 
@@ -46,7 +47,11 @@ class _DeviceSyncPageState extends State<DeviceSyncPage> {
       future: _controller,
       builder: (context, snap) {
         final c = snap.data;
-        if (c != null) return TsuLinkSyncScreen(controller: c, scanQr: _canScan ? _scan : null);
+        if (c != null) {
+          return ReleaseWhenLocked(
+            builder: (_) => TsuLinkSyncScreen(controller: c, scanQr: _canScan ? _scan : null),
+          );
+        }
         return Scaffold(
           appBar: AppBar(title: Text(l.deviceSync)),
           body: Center(

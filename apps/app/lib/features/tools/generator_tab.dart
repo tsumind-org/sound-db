@@ -11,6 +11,7 @@ import '../../l10n/l10n.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../../widgets/common.dart';
+import '../../services/update_gate.dart';
 
 /// Bộ phát tín hiệu thử: dựng tệp WAV trong bộ nhớ rồi phát lặp.
 class GeneratorTab extends StatefulWidget {
@@ -55,6 +56,16 @@ class _GeneratorTabState extends State<GeneratorTab> with WidgetsBindingObserver
     if (_playing && (state == AppLifecycleState.paused || state == AppLifecycleState.hidden)) {
       _playerInstance?.stop();
       setState(() => _playing = false);
+    }
+  }
+
+  /// App bị khoá chờ cập nhật ⇒ dừng phát như khi ra nền: nút Dừng nằm dưới lớp khoá.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (UpdateLockScope.lockedOf(context) && _playing) {
+      _playerInstance?.stop();
+      _playing = false;
     }
   }
 

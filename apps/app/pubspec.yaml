@@ -38,7 +38,6 @@ dependencies:
   sqflite: ^2.4.6
   sqflite_common_ffi: ^2.4.7
   flutter_secure_storage: ^11.2.0
-  url_launcher: ^6.3.3
   audioplayers: ^6.8.1
   share_plus: ^13.3.1
   file_selector: ^1.1.0
@@ -57,19 +56,25 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: 024666b094362d22bee8eac497a740be3ce79b94  # v0.17.0 (commit của thẻ)
-  # `LinkNodeController` bọc `LinkNode` của tsulink (ADR-0011); gói con ghim tsulink v0.12.0 = SHA ở mục `tsulink` dưới.
+      ref: d2bdc474ffd979f5149c2132c9eb07096cf55102  # v2.1.1 (commit của thẻ)
+  # `LinkNodeController` bọc `LinkNode` của tsulink (ADR-0011); gói con ghim tsulink v0.13.1 = SHA ở mục `tsulink` dưới.
   tsumind_ui_link:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: 024666b094362d22bee8eac497a740be3ce79b94  # v0.17.0 (commit của thẻ)
+      ref: d2bdc474ffd979f5149c2132c9eb07096cf55102  # v2.1.1 (commit của thẻ)
       path: packages/tsumind_ui_link
+  # Cổng bắt buộc cập nhật (APP_INTEGRITY 2.2, Phase P7). Cùng SHA với tsumind_ui.
+  tsumind_update_gate:
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: d2bdc474ffd979f5149c2132c9eb07096cf55102  # v2.1.1 (commit của thẻ)
+      path: packages/tsumind_update_gate
   # Sao lưu `.tsubak` (LOCAL_SYNC.md mục 9, ADR-0002 tsulink): mật mã Rust dùng chung, KHÔNG viết lại. Plugin FFI dựng
   # Rust lúc build (cargokit) ⇒ máy dựng cần rustup; .so arm64 ~4,4 MB (Android nén thư viện gốc - build.gradle.kts).
   tsulink:
     git:
       url: https://github.com/tsumind-org/tsulink.git
-      ref: 808c630bda4b9e030b822ba57f94add5b0f0168a  # v0.12.0 (ghim SHA, thẻ có thể dời; API Dart giữ từ v0.7.0; lỗi Rust thành ngoại lệ Dart - HD-0021)
+      ref: 5e44d6bf178852e39fc8309c62a9f2aad2b29aae  # v0.13.1 (ghim SHA, thẻ có thể dời; API Dart giữ từ v0.7.0; lỗi Rust thành ngoại lệ Dart - HD-0021)
       path: bindings/dart
   # PHẢI trùng bản tsulink ghim (test nạp .so dựng sẵn qua ExternalLibrary).
   flutter_rust_bridge: 2.13.0
@@ -88,6 +93,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  # Ký bản kê phiên bản thử trong test cổng cập nhật.
+  cryptography: ^2.7.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

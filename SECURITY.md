@@ -9,7 +9,8 @@ cho lỗi nghiêm trọng trong 30 ngày. Quy trình chung: [`.standards/SECURIT
 ## Phạm vi và biện pháp chính
 
 - **Âm thanh không rời thiết bị**: chỉ xử lý trong bộ nhớ, không ghi âm. Số đo và lịch sử cũng chỉ ở trên thiết bị, không lên máy chủ.
-- **Mạng**: app chỉ ra internet để kiểm và tải bản cập nhật; đồng bộ giữa thiết bị chạy trong mạng nội bộ. Công tắc *Chế độ ngoại tuyến hoàn toàn* chặn mọi kết nối.
+- **Mạng**: app chỉ ra internet để kiểm có bản mới hay không; đồng bộ giữa thiết bị chạy trong mạng nội bộ. Công tắc *Chế độ ngoại tuyến hoàn toàn* chặn mọi kết nối.
+- **Cập nhật**: bản kê phiên bản có chữ ký Ed25519, khoá công khai ghim trong app; chữ ký sai thì app không tin.
 - **Không tài khoản**: app, website và máy chủ không có đăng nhập, cookie hay token (ADR-0010, ADR-0013).
 - **Web**: CSP không `unsafe-inline`/`unsafe-eval`, WebAssembly và micro chỉ mở ở trang `/do/`.
 - **Máy chủ**: chỉ phục vụ tệp tĩnh và `/api/v1/health`, không route nào nhận dữ liệu người dùng.
@@ -33,8 +34,9 @@ Bản phát hành trước 30/11/2026 (khi org GitHub còn tên `tsudev-org`) ma
   component (app, web or server), version, steps to reproduce and impact. We reply within 7 days and ship a fix for
   serious issues within 30 days; fixed vulnerabilities are named in [CHANGELOG.md](CHANGELOG.md).
 - **Audio never leaves the device**: samples are processed in memory only and never recorded. Measurements and
-  history also stay on the device; nothing is uploaded to the server. The app only goes online to check for and
-  download updates, and a *fully offline* switch blocks all connections.
+  history also stay on the device; nothing is uploaded to the server. The app only goes online to check whether a new
+  version exists, and a *fully offline* switch blocks all connections.
+- **Updates**: the version manifest carries an Ed25519 signature checked against a public key pinned in the app.
 - **No accounts**: the app, website and server have no sign-in, cookies or tokens (ADR-0010, ADR-0013).
 - **Web**: CSP without `unsafe-inline`/`unsafe-eval`; WebAssembly and the microphone are only allowed on `/do/`.
 - **Server**: static files and `/api/v1/health` only; no route accepts user data.

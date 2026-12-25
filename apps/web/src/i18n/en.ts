@@ -159,10 +159,10 @@ export const en: Dict = {
     <h2>What data is collected</h2>
     <ul>
       <li><strong>Audio: none.</strong> Audio is only processed in the device memory, never recorded, never sent.</li>
-      <li><strong>Network:</strong> the app only goes online to check for and download updates. Syncing between devices stays on your local network.</li>
+      <li><strong>Network:</strong> the app only goes online to check whether a new version exists. Syncing between devices stays on your local network.</li>
       <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device. The Sound Db server has no endpoint that accepts measurement data.</li>
       <li><strong>Accounts: gone.</strong> Sound Db no longer has sign-in. For people who signed in before 25 December 2026, the
-        server still holds a name, email, avatar, device list and security log until deleted; nothing uses it any more.</li>
+        server still holds a name, email, avatar, device list and security log (log at most 12 months) until deleted; nothing uses it any more.</li>
       <li>No ad tracking, no location, no selling of data.</li>
     </ul>
     <h2>Your rights</h2>

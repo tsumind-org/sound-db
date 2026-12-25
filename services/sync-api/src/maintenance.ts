@@ -5,7 +5,7 @@ export const METER_CSP =
   "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; " +
   "connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests";
 
-/** Dọn dữ liệu hết hạn (chạy kèm ~1% yêu cầu `/api/*` - tài khoản Cloudflare đã hết Cron miễn phí). */
+/** Dọn dữ liệu hết hạn (chạy kèm ~5% yêu cầu qua Worker - tài khoản Cloudflare đã hết Cron miễn phí). */
 export async function cleanup(env: Env, at = Date.now()) {
   const day = 24 * 3600 * 1000;
   await env.DB.batch([

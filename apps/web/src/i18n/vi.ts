@@ -160,10 +160,10 @@ export const vi = {
     <h2>Dữ liệu nào được thu</h2>
     <ul>
       <li><strong>Âm thanh: không.</strong> Âm thanh chỉ được xử lý trong bộ nhớ của thiết bị, không ghi, không gửi đi.</li>
-      <li><strong>Kết nối mạng:</strong> ứng dụng chỉ ra internet để kiểm và tải bản cập nhật. Đồng bộ giữa các thiết bị chạy trong mạng nội bộ của bạn.</li>
+      <li><strong>Kết nối mạng:</strong> ứng dụng chỉ ra internet để kiểm có bản mới hay không. Đồng bộ giữa các thiết bị chạy trong mạng nội bộ của bạn.</li>
       <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
       <li><strong>Tài khoản: không còn.</strong> Sound Db đã bỏ đăng nhập. Với người từng đăng nhập trước 25/12/2026, máy chủ còn
-        giữ tên, email, ảnh đại diện, danh sách thiết bị và nhật ký bảo mật cho tới khi xoá; không chức năng nào còn dùng tới.</li>
+        giữ tên, email, ảnh đại diện, danh sách thiết bị và nhật ký bảo mật (nhật ký tối đa 12 tháng) cho tới khi xoá; không chức năng nào còn dùng tới.</li>
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
     <h2>Quyền của bạn</h2>

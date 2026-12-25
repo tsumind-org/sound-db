@@ -10,7 +10,8 @@ const app = new Hono<AppEnv>();
 // nhận header từ apps/web/public/_headers.
 app.use('*', async (c, next) => {
   await next();
-  if (c.req.path.startsWith('/api/') && Math.random() < 0.01) {
+  // Dữ liệu tài khoản cũ (ADR-0013) vẫn phải hết hạn đúng lúc: Worker nay ít lượt gọi nên dọn thường hơn.
+  if (Math.random() < 0.05) {
     c.executionCtx.waitUntil(cleanup(c.env).catch((e) => console.error('cleanup', e)));
   }
   const h = c.res.headers;

@@ -87,9 +87,6 @@ npx npm@11 install && npm test && npm run build
 - **`.gitignore` chuẩn có mẫu `core`** (tệp core dump) - nó chặn im lặng thư mục `apps/app/lib/core/`. Đã mở lại
   bằng `!apps/app/lib/core/`; thêm thư mục tên `core` ở chỗ khác thì phải mở lại tương tự (bài học 17/11: CI đỏ
   vì `format.dart` chưa bao giờ được commit).
-- **`wrangler dev` đổi header `Origin`** thành tên miền của route (`http://sound.tsudev.com`, `http://sounddb.tsudev.com`) ⇒ mọi lệnh ghi từ
-  trình duyệt bị chặn CSRF ở local. Chạy `wrangler dev --local-upstream localhost:8787` và đặt
-  `PUBLIC_ORIGIN=http://localhost:8787` trong `.dev.vars`.
 - **Required reviewers** (bật 25/11/2026 bởi chủ dự án): Environment `release` + `production` cần `tsudev-tsudev` bấm
   duyệt ⇒ MỌI lượt Deploy (merge vào main chạm `apps/web`, `services/sync-api`, `packages/dsp-core`, `tokens`,
   `package-lock.json`) và Release (thẻ `v*`) DỪNG ở "Waiting". Agent duyệt CHỈ qua `python3 ~/.claude/hooks/duyet-moi-truong.py`

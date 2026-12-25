@@ -17,5 +17,7 @@ không chức năng nào cần tài khoản.
 
 ## Hệ quả
 
+- App bản 26.12.0101 trở về trước còn nút đăng nhập: bấm vào sẽ báo lỗi, đo và Lịch sử vẫn chạy, đăng xuất vẫn xoá phiên trên máy. Bản
+  26.12.1101 trở đi không gọi đường nào vừa gỡ.
 - Hết bề mặt tấn công đăng nhập: không cookie, không token, không bí mật phiên.
 - Sau khi triển khai: gỡ secret `SESSION_SECRET`, `IP_HASH_SALT` của Worker và client OIDC `sounddb` ở website chính.

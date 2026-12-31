@@ -4,6 +4,11 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 
 ## [Chưa phát hành]
 
+## [26.12.3102] - 31/12/2026
+
+### Thay đổi
+- Không đổi gì ở app. Sửa quy trình phát hành: bộ cài Windows của 26.12.3101 không dựng được vì Git Bash đổi sai đối số của Inno Setup, nên phát hành lại với số bản này.
+
 ## [26.12.3101] - 31/12/2026
 
 ### Thay đổi

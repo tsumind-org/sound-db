@@ -7,7 +7,7 @@ import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 import '../data/database.dart';
 
 /// Phiên bản app, CI truyền lúc dựng.
-const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.12.1101');
+const appVersion = String.fromEnvironment('SOUNDDB_VERSION', defaultValue: '26.12.3101');
 
 /// Trang tải bản mới.
 const downloadPage = 'https://sound.tsumind.com/download/';

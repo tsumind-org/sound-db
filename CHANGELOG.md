@@ -4,6 +4,8 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 
 ## [Chưa phát hành]
 
+## [26.12.3101] - 31/12/2026
+
 ### Thay đổi
 - App khoá chức năng khi có bản mới, chỉ còn hai nút "Cập nhật ngay" và "Xuất dữ liệu" (HD-0261). Không có mạng thì dùng bình thường.
   Đang đo, đang phát âm hay đang đồng bộ mà app khoá thì dừng ngay, nhả micro.

@@ -33,5 +33,9 @@
       "manifest": "sound-db",
       "asset": "sound-db_{version}_windows-x64.zip"
     }
-  }
+  },
+  "version_files": [
+    "apps/app/pubspec.yaml",
+    "apps/app/lib/services/update_gate.dart"
+  ]
 }

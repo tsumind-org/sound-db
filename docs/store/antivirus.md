@@ -6,5 +6,6 @@ phối `~/projects/logs/handover/20261122-AV1_bao-nham-antivirus-toan-he.md`.
 
 | Ngày | Bản | Tệp | Kết quả | Việc đã làm |
 | --- | --- | --- | --- | --- |
+| 31/12/2026 | v26.12.3102 | `sound-db_26.12.3102_windows-x64-setup.exe` (SHA-256 `61c64ef2848ee599d7bf0289c3ab0dcb9f17d9d22d5ba512125e0fd16bd6802d`, [báo cáo](https://www.virustotal.com/gui/file/61c64ef2848ee599d7bf0289c3ab0dcb9f17d9d22d5ba512125e0fd16bd6802d)) | **3/70**: DeepInstinct `MALICIOUS`, SecureAge (APEX) `Malicious`, Skyhigh (SWG) `BehavesLike.Win32.ObfuscatedPoly.vc` - nhãn chung `obfuscatedpoly`, cờ học máy/hành vi của bộ cài Inno chưa ký | Release `v26.12.3102` giữ NHÁP (run 52972352223). Chờ nộp báo nhầm (hạn 02/01/2027): DeepInstinct `vt-fps-requests@deepinstinct.com`, SecureAge biểu mẫu https://www.secureage.com/contact-us, Skyhigh theo danh bạ VirusTotal; hoặc dựng lại ra tệp sạch |
 | 23/11/2026 | v26.11.2301 | 10 tệp (tên cũ + tên chuẩn `{os}-{arch}`) | 0/73 mỗi tệp - sạch (job `virustotal` của Release, ghi trong ghi chú Release) | Không cần nộp |
 | 22/11/2026 | v26.11.1705 | `sound-db_26.11.1705_arm64-setup.apk`, `_x64-setup.apk`, `_universal-macos.zip`, `_x64-windows.zip` | 0+0/74 mỗi tệp - sạch | Không cần nộp (phiếu AV1) |

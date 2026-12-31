@@ -156,13 +156,13 @@ jobs:
   virustotal:
     needs: publish
     permissions: { contents: write }
-    uses: tsumind-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d # main 18/11/2026
+    uses: tsumind-org/.github/.github/workflows/virustotal.yml@4c8e4229eb95f0adbb9f0a510e1e2733ed30b97a # main 30/12/2026
     with: { tag: '${{ github.ref_name }}' }
     secrets: { VT_API_KEY: '${{ secrets.VT_API_KEY }}' }
 
   cong-bo:
     needs: virustotal
-    if: needs.virustotal.outputs.flagged != 'true'
+    if: needs.virustotal.outputs.flagged == 'false'   # 'skipped' (chưa quét được) thì giữ nháp, không coi là sạch
     runs-on: ubuntu-24.04
     permissions: { contents: write }
     steps:

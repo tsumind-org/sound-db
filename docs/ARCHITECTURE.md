@@ -1,4 +1,4 @@
-# Kiến trúc - Sound Db
+# Kiến trúc - Sound dB
 
 Cập nhật: 25/12/2026.
 
@@ -73,12 +73,12 @@ Linux, macOS, iOS: **tạm dừng phát triển** - CI và `release.yml` không 
 | Loại | Windows | Android |
 | --- | --- | --- |
 | Chương trình | `%LOCALAPPDATA%\Programs\TsuMIND\SoundDb` (bộ cài Inno `packaging/windows/sound-db.iss`, `PrivilegesRequired=lowest`, không UAC); bản `.zip` di động giữ cho Scoop | hộp cát hệ điều hành |
-| Dữ liệu người dùng | `%APPDATA%\TsuMIND\Sound Db` (`CompanyName` `TsuMIND` + `ProductName` `Sound Db` trong `Runner.rc`; CSDL `sound_db.sqlite`, kho khoá `flutter_secure_storage.dat`) | hộp cát (`getApplicationSupportDirectory`) |
+| Dữ liệu người dùng | `%APPDATA%\TsuMIND\Sound dB` (`CompanyName` `TsuMIND` + `ProductName` `Sound dB` trong `Runner.rc`; CSDL `sound_db.sqlite`, kho khoá `flutter_secure_storage.dat`) | hộp cát (`getApplicationSupportDirectory`) |
 | Bộ đệm/nhật ký | không có | `getCacheDir()` |
-| Lối tắt | Start Menu `TsuMIND\Sound Db` | launcher |
+| Lối tắt | Start Menu `TsuMIND\Sound dB` | launcher |
 
-`ProductName` giữ `Sound Db` (có dấu cách, như qulythuchi) vì thư mục dữ liệu cũ `%APPDATA%\TsuDEV\Sound Db` dựa vào tên này. Bản trước P2 lưu ở <!-- TMNC-EXCEPTION -->
-`%APPDATA%\TsuDEV\Sound Db`: lần chạy đầu `migrateLegacyAppDir()` (`apps/app/lib/data/legacy_dir_native.dart`, gọi đầu `main()`) CHÉP (không chuyển) <!-- TMNC-EXCEPTION -->
+`ProductName` là `Sound dB` (có dấu cách, như qulythuchi). Bản tới 26.12.3102 viết `Sound Db`: Windows không phân biệt hoa/thường nên vẫn là cùng một thư mục, không cần chép. Chỉ được đổi hoa/thường, đổi chữ khác là mất đường tới dữ liệu cũ `%APPDATA%\TsuDEV\Sound dB`. Bản trước P2 lưu ở <!-- TMNC-EXCEPTION -->
+`%APPDATA%\TsuDEV\Sound dB`: lần chạy đầu `migrateLegacyAppDir()` (`apps/app/lib/data/legacy_dir_native.dart`, gọi đầu `main()`) CHÉP (không chuyển) <!-- TMNC-EXCEPTION -->
 sang thư mục mới, ghi dấu `.tsumind-migrated` cuối cùng; thư mục cũ giữ làm dự phòng tới TM11. Lỗi chép ⇒ màn lỗi, không tạo CSDL trống.
 Công cụ đóng gói Inno nằm trong phạm vi đọc của cổng `check-install-update.sh` (đạt).
 

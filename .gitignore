@@ -314,7 +314,7 @@ DerivedData/
 android/key.properties
 android/app/upload-keystore.jks
 
-# ===== Riêng Sound Db =====
+# ===== Riêng Sound dB =====
 # Flutter/Dart
 .dart_tool/
 .flutter-plugins

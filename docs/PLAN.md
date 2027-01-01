@@ -122,7 +122,7 @@ Ngân sách APK: `.so` tsulink arm64 = 4,4 MB; minSdk 24 ⇒ AGP lưu `.so` khô
 ## Phase ⏰ Play Console (sau 25/12/2026, phiếu DP-0010, GP1)
 
 Chủ dự án chốt (DP-0008, `STORE_SUBMISSION.md` mục 4.1.1): KHÔNG gửi bản/sửa hồ sơ Play Console trước 26/12/2026; bản Android
-sẵn sàng sớm ⇒ GitHub Releases. Đây là lần nộp đầu của Sound Db.
+sẵn sàng sớm ⇒ GitHub Releases. Đây là lần nộp đầu của Sound dB.
 
 - [ ] Lập `docs/store/google-play.md` khớp hành vi thật của bản sẽ gửi (ADR-0008/0010: không tài khoản trong app, dữ liệu đo chỉ ở
   thiết bị; mục An toàn dữ liệu: micro xử lý tại máy, không thu thập; URL chính sách quyền riêng tư; không cần URL xoá tài khoản vì app

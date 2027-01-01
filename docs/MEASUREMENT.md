@@ -1,4 +1,4 @@
-# Phương pháp đo và giới hạn - Sound Db
+# Phương pháp đo và giới hạn - Sound dB
 
 ## 1. Chuỗi xử lý
 
@@ -43,14 +43,14 @@ diện cảnh báo rõ.
 - Micro MEMS điện thoại: đáp ứng tần số không phẳng (thường kém dưới 50-100 Hz và trên 10 kHz), bão hòa 100-120 dB,
   sàn ồn 30-40 dBA. Hiệu chuẩn một điểm (1 kHz) không sửa được độ cong tần số.
 - Một số máy Android vẫn xử lý âm thanh ở phần cứng dù chọn nguồn `UNPROCESSED`.
-- Vì vậy Sound Db là công cụ khảo sát/theo dõi; phép đo có giá trị pháp lý cần máy đo đã kiểm định.
+- Vì vậy Sound dB là công cụ khảo sát/theo dõi; phép đo có giá trị pháp lý cần máy đo đã kiểm định.
 
 ## 5. Đối chiếu với các ứng dụng tham khảo
 
 Chủ dự án nêu 16 ứng dụng đo âm thanh phổ biến (Sound Meter, Decibel X PRO, Spectroid, Máy đo mức âm thanh HQ PRO,
-Thước đo âm thanh Đề-xi-ben, Máy đo âm thanh HD, ...). Nhóm tính năng chung của chúng và vị trí trong Sound Db:
+Thước đo âm thanh Đề-xi-ben, Máy đo âm thanh HD, ...). Nhóm tính năng chung của chúng và vị trí trong Sound dB:
 
-| Nhóm tính năng | Sound Db |
+| Nhóm tính năng | Sound dB |
 | --- | --- |
 | Đồng hồ dB lớn, Min/Avg/Max, đồ thị theo thời gian | Đo mức: LxF/S/I, Leq, Lmax/Lmin, Lpeak, đồ thị 2 phút, tô màu vùng |
 | Trọng số A/C/Z, F/S | Có, tính song song cả 3 × 3 |

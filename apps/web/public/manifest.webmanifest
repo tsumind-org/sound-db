@@ -1,6 +1,6 @@
 {
-  "name": "Sound Db - máy đo âm thanh",
-  "short_name": "Sound Db",
+  "name": "Sound dB - máy đo âm thanh",
+  "short_name": "Sound dB",
   "lang": "vi",
   "start_url": "/do/",
   "scope": "/",

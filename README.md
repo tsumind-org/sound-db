@@ -1,4 +1,4 @@
-# Sound Db
+# Sound dB
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16974/badge)](https://www.bestpractices.dev/projects/16974)
 
@@ -57,7 +57,7 @@ node apps/web/scripts/brand-assets.mjs --check
 
 ## English summary
 
-Sound Db (Apache-2.0) is the precision sound level meter of the [TsuMIND](https://tsumind.com) ecosystem: sound level
+Sound dB (Apache-2.0) is the precision sound level meter of the [TsuMIND](https://tsumind.com) ecosystem: sound level
 (dB) per IEC 61672-1 with A/C/Z frequency and Fast/Slow/Impulse time weightings, Leq, percentiles and noise dose,
 FFT spectrum and spectrogram, 1/1 and 1/3 octave bands per IEC 61260-1, pitch/note detection, a signal generator and
 calibration - on Windows, Android and in the browser (<https://sound.tsumind.com>).

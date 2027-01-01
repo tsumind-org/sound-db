@@ -11,13 +11,13 @@ enum BackupFailure {
   /// Mật khẩu ngắn hơn [BackupArchive.minPasswordLength] (sau chuẩn hoá NFKC).
   passwordTooShort,
 
-  /// Tệp không phải `.tsubak`, hỏng, sai tổng kiểm hoặc không có dữ liệu Sound Db hợp lệ.
+  /// Tệp không phải `.tsubak`, hỏng, sai tổng kiểm hoặc không có dữ liệu Sound dB hợp lệ.
   notBackup,
 
   /// `.tsubak` của app khác trong hệ TsuMIND.
   otherApp,
 
-  /// Tệp do bản Sound Db mới hơn tạo - cần cập nhật app.
+  /// Tệp do bản Sound dB mới hơn tạo - cần cập nhật app.
   newerVersion,
 
   /// Lỗi đọc/ghi tệp (đầy ổ, không có quyền...).
@@ -38,7 +38,7 @@ class BackupException implements Exception {
 typedef BackupContent = ({int schemaVersion, Map<String, Uint8List> files});
 
 /// Khuôn tệp `.tsubak` (ADR-0002 của tsulink). Bản thật: `TsulinkArchive` (mật mã Rust dùng chung, không viết lại);
-/// test dùng bản giả để kiểm phần dữ liệu của Sound Db mà không cần thư viện gốc.
+/// test dùng bản giả để kiểm phần dữ liệu của Sound dB mà không cần thư viện gốc.
 abstract interface class BackupArchive {
   int get minPasswordLength;
 
@@ -63,7 +63,7 @@ typedef ImportResult = ({int sessions, int calibrations, int applied, int skippe
 /// Xuất/nhập Lịch sử + hồ sơ hiệu chuẩn ra `.tsubak` (LOCAL_SYNC.md mục 9, ADR-0009, PLAN Phase S4).
 ///
 /// Bên trong: `records.json` (nguồn sự thật khi nhập, đủ chuỗi LAeq + dải 1/3 octave) và hai tệp CSV mở được bằng
-/// bảng tính (`sessions.csv`, `calibrations.csv`) - người dùng không bị khoá vào Sound Db.
+/// bảng tính (`sessions.csv`, `calibrations.csv`) - người dùng không bị khoá vào Sound dB.
 class BackupService {
   BackupService(this.store, this.archive);
 

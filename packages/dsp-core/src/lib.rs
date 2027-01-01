@@ -1,4 +1,4 @@
-//! Lõi xử lý tín hiệu âm thanh của Sound Db.
+//! Lõi xử lý tín hiệu âm thanh của Sound dB.
 //!
 //! Đây là **bản tham chiếu** về độ chính xác của cả hệ: bản Dart trong
 //! `packages/dsp-dart` phải ra cùng con số trên bộ vector đối chiếu

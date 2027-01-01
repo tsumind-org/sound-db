@@ -1,4 +1,4 @@
-# OpenSSF Best Practices - Sound Db
+# OpenSSF Best Practices - Sound dB
 
 Hồ sơ: <https://www.bestpractices.dev/projects/16974> (mức passing). Nguồn sự thật là `docs/best-practices.json`;
 bảng dưới sinh từ tệp đó. Mỗi câu `Met` có bằng chứng kiểm được; câu `Unmet`/`N/A` ghi lý do thật.

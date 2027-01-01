@@ -1,4 +1,4 @@
-# Triển khai - Sound Db
+# Triển khai - Sound dB
 
 ## 1. Thành phần production
 

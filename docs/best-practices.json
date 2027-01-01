@@ -1,6 +1,6 @@
 {
   "fields": {
-    "name": "Sound Db",
+    "name": "Sound dB",
     "description": "Precision sound level meter of the TsuMIND ecosystem (IEC 61672-1 levels, FFT spectrum, octave bands, pitch, noise dose) for Android, iOS, Windows, macOS, Linux and the web (Apache-2.0).",
     "homepage_url": "https://sound.tsumind.com"
   },

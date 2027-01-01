@@ -206,13 +206,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioNeverLeavesHint =>
-      'Sound Db processes audio in memory only and never records. Measurement history and calibration stay on this device and are never sent to the internet.';
+      'Sound dB processes audio in memory only and never records. Measurement history and calibration stay on this device and are never sent to the internet.';
 
   @override
   String get sectionAbout => 'About';
 
   @override
-  String get logoSemantics => 'Sound Db logo';
+  String get logoSemantics => 'Sound dB logo';
 
   @override
   String versionLine(String version) {
@@ -543,7 +543,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errMicPermission =>
-      'Sound Db needs microphone permission to measure. Please grant it in the system settings.';
+      'Sound dB needs microphone permission to measure. Please grant it in the system settings.';
 
   @override
   String get errPcm16 => 'This device does not support 16-bit PCM recording.';
@@ -682,14 +682,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupErrNotBackup =>
-      'This is not a valid Sound Db backup or it is damaged. Data on this device is unchanged.';
+      'This is not a valid Sound dB backup or it is damaged. Data on this device is unchanged.';
 
   @override
   String get backupErrOtherApp => 'This is a backup from another TsuMIND app.';
 
   @override
   String get backupErrNewer =>
-      'This file was made by a newer Sound Db. Update the app, then import again.';
+      'This file was made by a newer Sound dB. Update the app, then import again.';
 
   @override
   String get backupErrIo =>
@@ -697,7 +697,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cameraDenied =>
-      'Sound Db needs camera access to scan the code. You can still choose a file or paste the code.';
+      'Sound dB needs camera access to scan the code. You can still choose a file or paste the code.';
 
   @override
   String get cameraError =>

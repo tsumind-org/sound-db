@@ -31,7 +31,7 @@ class SoundDbApp extends StatelessWidget {
       child: ListenableBuilder(
         listenable: services.settings,
         builder: (context, _) => MaterialApp(
-          title: 'Sound Db',
+          title: 'Sound dB',
           debugShowCheckedModeBanner: false,
           builder: (context, child) {
             // Chuỗi/định dạng dùng ngoài cây widget (dịch vụ, format.dart) theo đúng ngôn ngữ đang hiển thị.
@@ -40,7 +40,7 @@ class SoundDbApp extends StatelessWidget {
             if (gate == null) return child!;
             return TsuUpdateGateView(
               gate: gate,
-              onUpdate: (c) => showTsuOpenExternal(c, downloadPage, ten: 'Sound Db', dich: 'trang tải bản mới'),
+              onUpdate: (c) => showTsuOpenExternal(c, downloadPage, ten: 'Sound dB', dich: 'trang tải bản mới'),
               onExport: BackupSection.export,
               logo: Image.asset('assets/brand/icon-512.png', filterQuality: FilterQuality.medium),
               child: UpdateLockScope(
@@ -165,7 +165,7 @@ class _HomeShellState extends State<HomeShell> {
               labelType: NavigationRailLabelType.all,
               leading: const Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
-                child: Text('Sound Db', style: TextStyle(fontWeight: FontWeight.w600)),
+                child: Text('Sound dB', style: TextStyle(fontWeight: FontWeight.w600)),
               ),
               destinations: [
                 for (final d in _destinations)

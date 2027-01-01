@@ -47,7 +47,7 @@ function kiemTra(tep, html) {
   // PRODUCT_POLICY 3.10: trang không dẫn khách tới kho mã, kể cả địa chỉ nằm trong tham số (scorecard.dev).
   if (/href="https?:[^"]*github(?:usercontent)?\.com/i.test(html)) loi.push(`${ten}: có liên kết GitHub`);
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
-  if (!/^(.+ - )?Sound Db \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
+  if (!/^(.+ - )?Sound dB \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
   if (!/<link rel="canonical" href="https:\/\/sound\.tsumind\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';

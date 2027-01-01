@@ -1,7 +1,7 @@
 {
   "name": "@sound-db/sync-api",
   "private": true,
-  "description": "Máy chủ Sound Db trên Cloudflare Workers: phục vụ website tĩnh, CSP riêng cho máy đo, health",
+  "description": "Máy chủ Sound dB trên Cloudflare Workers: phục vụ website tĩnh, CSP riêng cho máy đo, health",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",

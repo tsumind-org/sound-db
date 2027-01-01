@@ -10,9 +10,9 @@ void main() {
 
   setUp(() {
     root = Directory.systemTemp.createTempSync('legacy_dir_');
-    oldDir = Directory('${root.path}/$legacyWindowsCompany/Sound Db')
+    oldDir = Directory('${root.path}/$legacyWindowsCompany/Sound dB')
       ..createSync(recursive: true);
-    newDir = Directory('${root.path}/TsuMIND/Sound Db');
+    newDir = Directory('${root.path}/TsuMIND/Sound dB');
   });
   tearDown(() => root.deleteSync(recursive: true));
 

@@ -1,4 +1,4 @@
-/// Lõi xử lý tín hiệu âm thanh của Sound Db (bản Dart).
+/// Lõi xử lý tín hiệu âm thanh của Sound dB (bản Dart).
 ///
 /// Bản tham chiếu là crate Rust `packages/dsp-core`; mọi con số ở đây phải
 /// khớp `conformance/vectors.json` (xem `test/conformance_test.dart`).

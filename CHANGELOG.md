@@ -4,6 +4,10 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 
 ## [Chưa phát hành]
 
+### Thay đổi
+- Đổi cách viết tên từ "Sound Db" thành "Sound dB" ở app, website và bộ cài, đúng ký hiệu đơn vị đề-xi-ben. Mã gói, tên tệp cài và dữ liệu
+  trên máy không đổi.
+
 ## [26.12.3102] - 31/12/2026
 
 ### Thay đổi

@@ -34,7 +34,7 @@ class NodeRecords implements LinkRecords {
   ];
 }
 
-/// Mở kho TsuLink của Sound Db (ADR-0011) một lần, khi người dùng mở màn Đồng bộ thiết bị.
+/// Mở kho TsuLink của Sound dB (ADR-0011) một lần, khi người dùng mở màn Đồng bộ thiết bị.
 ///
 /// Danh tính thiết bị (chứng thư + khoá riêng ECDSA P-256) và khoá kho 32 byte (kho mã hoá - ADR-0007 của tsulink) nằm
 /// trong kho bí mật hệ điều hành (AndroidKeyStore/DPAPI qua `flutter_secure_storage`); thư mục dữ liệu chỉ chứa bản mã.

@@ -602,7 +602,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get backupExportHint =>
-      'Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính. Miễn phí.';
+      'Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính.';
 
   @override
   String get backupImport => 'Nhập từ tệp .tsubak';

@@ -10,7 +10,7 @@ export const vi = {
     menuChinh: 'Chính',
     menu: { do: 'Đo trên web', huongDan: 'Hướng dẫn', baoMat: 'Bảo mật' },
     taiVe: 'Tải về',
-    gioiThieu: `Sound Db là máy đo âm thanh của hệ sinh thái TsuMIND, mã nguồn mở theo
+    gioiThieu: `Sound Db là máy đo âm thanh của hệ sinh thái TsuMIND, phát hành theo
       giấy phép Apache 2.0.`,
     heSinhThai: 'Hệ sinh thái TsuMIND',
     dieuKhoan: 'Điều khoản sử dụng',
@@ -33,7 +33,7 @@ export const vi = {
     nhan: 'Một sản phẩm của TsuMIND',
     tieuDe: 'Đo âm thanh <span class="nhan-mau">chính xác</span>, trên mọi thiết bị',
     dan: `Sound Db đo mức âm, phổ tần số, dải octave và cao độ ngay trên thiết bị của bạn. Âm thanh không bao giờ rời
-      máy, lịch sử đo chỉ lưu trên thiết bị của bạn. Miễn phí, mã nguồn mở, không quảng cáo.`,
+      máy, lịch sử đo chỉ lưu trên thiết bị của bạn.`,
     doNgay: 'Đo ngay trên trình duyệt',
     taiApp: 'Tải ứng dụng',
     tanSoTroi: 'Tần số trội',
@@ -51,7 +51,7 @@ export const vi = {
       ['Liều tiếp xúc tiếng ồn', 'Tính theo NIOSH (85 dBA, 3 dB) và OSHA (90 dBA, 5 dB), kèm mức trung bình 8 giờ.'],
       ['Bộ phát tín hiệu', 'Sin, vuông, răng cưa, tam giác, ồn trắng, ồn hồng, quét tần số log 20 Hz - 20 kHz.'],
       ['Hiệu chuẩn', 'Theo máy hiệu chuẩn 94/114 dB, theo máy đo chuẩn, hoặc nhập offset; hồ sơ lưu trên thiết bị.'],
-      ['Dữ liệu ở lại với bạn', 'Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị, không gửi lên máy chủ nào. Mọi tính năng miễn phí.'],
+      ['Dữ liệu ở lại với bạn', 'Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị, không gửi lên máy chủ nào.'],
     ] as [string, string][],
     chinhXac: 'Độ chính xác có kiểm chứng',
     chinhXacDan: `Bộ lọc trọng số bám đường chuẩn IEC 61672-1 với sai lệch dưới 0,05 dB tới 12,5 kHz (dung sai
@@ -59,7 +59,7 @@ export const vi = {
         Micro điện thoại không phải micro đo lường: hãy hiệu chuẩn để sai số tổng còn vài phần mười dB.`,
     diemManh: [
       ['Không xử lý ngầm', 'Tắt tự động tăng âm, khử vọng, khử ồn của hệ điều hành; Android dùng nguồn thu chưa xử lý.'],
-      ['Mã nguồn mở', 'Ai cũng xem và chạy lại được bộ test độ chính xác. Giấy phép Apache 2.0.'],
+      ['Kiểm chứng được', 'Ai cũng xem và chạy lại được bộ test độ chính xác. Giấy phép Apache 2.0.'],
       ['Không cần tài khoản', 'Không đăng ký, không đăng nhập. Mở lên là đo được ngay.'],
     ] as [string, string][],
   },

@@ -397,7 +397,7 @@
   "openSettings": "Mở cài đặt",
   "sectionBackup": "Sao lưu và chuyển máy",
   "backupExport": "Xuất dữ liệu (.tsubak)",
-  "backupExportHint": "Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính. Miễn phí.",
+  "backupExportHint": "Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính.",
   "backupImport": "Nhập từ tệp .tsubak",
   "backupImportHint": "Gộp vào dữ liệu trên máy này; mỗi bản ghi giữ bản mới hơn.",
   "backupEncrypt": "Mã hoá bằng mật khẩu",

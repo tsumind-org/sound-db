@@ -173,7 +173,7 @@
   "openSettings": "Open settings",
   "sectionBackup": "Backup and transfer",
   "backupExport": "Export data (.tsubak)",
-  "backupExportHint": "Measurement history and calibration profiles, with JSON and CSV you can open in a spreadsheet. Free.",
+  "backupExportHint": "Measurement history and calibration profiles, with JSON and CSV you can open in a spreadsheet.",
   "backupImport": "Import from a .tsubak file",
   "backupImportHint": "Merged into the data on this device; each record keeps its newer copy.",
   "backupEncrypt": "Encrypt with a password",

@@ -5,7 +5,7 @@
 Máy đo âm thanh chính xác của hệ sinh thái [TsuMIND](https://tsumind.com): mức âm (dB) theo IEC 61672-1, phổ
 tần số FFT, phổ đồ, dải octave 1/1 và 1/3 (IEC 61260-1), cao độ/nốt nhạc, liều tiếp xúc tiếng ồn, bộ phát tín
 hiệu và hiệu chuẩn - trên **Windows, Android** và **trình duyệt**.
-Miễn phí, mã nguồn mở; dữ liệu đo chỉ ở trên thiết bị của bạn (ADR-0009).
+Dữ liệu đo chỉ ở trên thiết bị của bạn (ADR-0009).
 Không có gói trả tiền (ADR-0012).
 
 - Website: <https://sound.tsumind.com> · máy đo trên web: <https://sound.tsumind.com/do/>
@@ -67,5 +67,5 @@ calibration - on Windows, Android and in the browser (<https://sound.tsumind.com
   Rust conformance vectors (`conformance/vectors.json`), checked in CI.
 - **Offline first**: every measurement works offline. There are no accounts and no sign-in, in the app or on the
   website (ADR-0013). Measurement data never leaves the device (ADR-0009).
-- **Free and open source**: every feature is free, there is no paid plan.
+- **No paid plan** (ADR-0012).
 - **Build and test**: see [CONTRIBUTING.md](CONTRIBUTING.md) (English). Security: [SECURITY.md](SECURITY.md).

@@ -9,7 +9,7 @@ export const en: Dict = {
     menuChinh: 'Main',
     menu: { do: 'Measure on the web', huongDan: 'Guide', baoMat: 'Security' },
     taiVe: 'Download',
-    gioiThieu: `Sound Db is the sound meter of the TsuMIND ecosystem, open source under the
+    gioiThieu: `Sound Db is the sound meter of the TsuMIND ecosystem, released under the
       Apache 2.0 license.`,
     heSinhThai: 'TsuMIND ecosystem',
     dieuKhoan: 'Terms of use',
@@ -32,7 +32,7 @@ export const en: Dict = {
     nhan: 'A TsuMIND product',
     tieuDe: 'Measure sound <span class="nhan-mau">accurately</span>, on every device',
     dan: `Sound Db measures sound level, frequency spectrum, octave bands and pitch right on your device. Audio never
-      leaves the device, and measurement history stays on your device. Free, open source, no ads.`,
+      leaves the device, and measurement history stays on your device.`,
     doNgay: 'Measure in your browser',
     taiApp: 'Get the app',
     tanSoTroi: 'Dominant freq.',
@@ -50,7 +50,7 @@ export const en: Dict = {
       ['Noise exposure dose', 'Computed per NIOSH (85 dBA, 3 dB) and OSHA (90 dBA, 5 dB), with the 8-hour average level.'],
       ['Signal generator', 'Sine, square, sawtooth, triangle, white noise, pink noise, log sweep 20 Hz - 20 kHz.'],
       ['Calibration', 'With a 94/114 dB calibrator, against a reference meter, or by entering an offset; profiles stay on the device.'],
-      ['Your data stays with you', 'Measurement history and calibration profiles stay on the device and are sent to no server. Every feature is free.'],
+      ['Your data stays with you', 'Measurement history and calibration profiles stay on the device and are sent to no server.'],
     ],
     chinhXac: 'Verified accuracy',
     chinhXacDan: `The weighting filters follow the IEC 61672-1 curves within 0.05 dB up to 12.5 kHz (the class 1
@@ -58,7 +58,7 @@ export const en: Dict = {
         tests. A phone microphone is not a measurement microphone: calibrate it to bring the total error down to a few tenths of a dB.`,
     diemManh: [
       ['No hidden processing', 'Automatic gain, echo cancellation and noise suppression of the OS are turned off; Android uses the unprocessed source.'],
-      ['Open source', 'Anyone can read and rerun the accuracy test suite. Apache 2.0 license.'],
+      ['Verifiable', 'Anyone can read and rerun the accuracy test suite. Apache 2.0 license.'],
       ['No account needed', 'No sign-up, no sign-in. Open it and start measuring.'],
     ],
   },

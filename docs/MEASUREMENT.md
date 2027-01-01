@@ -64,4 +64,4 @@ Thước đo âm thanh Đề-xi-ben, Máy đo âm thanh HD, ...). Nhóm tính n�
 | Dữ liệu cá nhân | Chỉ trên thiết bị, không lên máy chủ (ADR-0009) |
 | Đo trên web | Có (WebAssembly, cùng lõi) |
 
-Khác biệt chủ ý: không quảng cáo, không ghi âm, không xin quyền vị trí, mã nguồn và bộ test độ chính xác công khai.
+Khác biệt chủ ý: không ghi âm, không xin quyền vị trí, mã nguồn và bộ test độ chính xác công khai.

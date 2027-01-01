@@ -611,7 +611,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupExportHint =>
-      'Measurement history and calibration profiles, with JSON and CSV you can open in a spreadsheet. Free.';
+      'Measurement history and calibration profiles, with JSON and CSV you can open in a spreadsheet.';
 
   @override
   String get backupImport => 'Import from a .tsubak file';

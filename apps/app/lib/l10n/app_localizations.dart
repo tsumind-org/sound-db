@@ -1137,7 +1137,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupExportHint.
   ///
   /// In vi, this message translates to:
-  /// **'Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính. Miễn phí.'**
+  /// **'Lịch sử đo và hồ sơ hiệu chuẩn, kèm JSON và CSV mở được bằng bảng tính.'**
   String get backupExportHint;
 
   /// No description provided for @backupImport.

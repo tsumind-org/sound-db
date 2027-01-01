@@ -12,7 +12,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 const _goodPhrase = 'test-phrase-not-real';
 const _otherPhrase = 'test-phrase-wrong-1';
 
-/// Bản giả của khuôn `.tsubak`: giữ tệp trong bộ nhớ, "mã hoá" = nhớ mật khẩu. Kiểm phần dữ liệu của Sound Db;
+/// Bản giả của khuôn `.tsubak`: giữ tệp trong bộ nhớ, "mã hoá" = nhớ mật khẩu. Kiểm phần dữ liệu của Sound dB;
 /// mật mã thật được kiểm ở `tsubak_native_test.dart` (thư viện tsulink + vector chuẩn).
 class FakeArchive implements BackupArchive {
   final _files = <String, ({String app, int schema, Map<String, Uint8List> files, String? password})>{};

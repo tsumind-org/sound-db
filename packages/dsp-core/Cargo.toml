@@ -1,7 +1,7 @@
 [package]
 name = "sounddb-dsp"
 version = "0.1.0"
-description = "Lõi xử lý tín hiệu âm thanh của Sound Db: mức âm (IEC 61672-1), phổ, dải octave (IEC 61260-1), cao độ"
+description = "Lõi xử lý tín hiệu âm thanh của Sound dB: mức âm (IEC 61672-1), phổ, dải octave (IEC 61260-1), cao độ"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true

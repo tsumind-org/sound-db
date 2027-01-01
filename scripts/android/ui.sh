@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tiện ích kiểm thử app Sound Db trên điện thoại thật qua adb (phiếu logs/handover/20261117-06 mục 3).
+# Tiện ích kiểm thử app Sound dB trên điện thoại thật qua adb (phiếu logs/handover/20261117-06 mục 3).
 # Dùng: `source scripts/android/ui.sh` rồi gọi `tap_text "Bắt đầu"`, `shot do-muc`, `wait_text "Lịch sử" 10`...
 #
 # WSL2 không thấy thiết bị USB ⇒ mặc định dùng adb.exe của Windows nếu có (đặt ADB=... để đổi).
@@ -26,7 +26,7 @@ dump() {
   printf '%s\n' "$x"
 }
 
-# App Sound Db có đang ở trước không (ảnh chụp khi app khác ở trước có thể lộ dữ liệu cá nhân của chủ máy).
+# App Sound dB có đang ở trước không (ảnh chụp khi app khác ở trước có thể lộ dữ liệu cá nhân của chủ máy).
 app_fg() { sh_ dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity' | grep -q "$PKG/"; }
 
 # uiautomator đặt giá trị thuộc tính trong nháy ĐƠN khi nó chứa dấu " (vd. nhãn phiên `<b>x</b>&"y`) ⇒ mọi mẫu
@@ -85,7 +85,7 @@ texts() {
 }
 
 shot() {
-  app_fg || { echo "Sound Db không ở trước - không chụp: $1" >&2; return 1; }
+  app_fg || { echo "Sound dB không ở trước - không chụp: $1" >&2; return 1; }
   mkdir -p "$QA_DIR"
   a exec-out screencap -p >"$QA_DIR/$1.png" && echo "$QA_DIR/$1.png"
 }

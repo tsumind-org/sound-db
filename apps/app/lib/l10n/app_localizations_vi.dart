@@ -205,13 +205,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get audioNeverLeavesHint =>
-      'Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.';
+      'Sound dB chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.';
 
   @override
   String get sectionAbout => 'Giới thiệu';
 
   @override
-  String get logoSemantics => 'Logo Sound Db';
+  String get logoSemantics => 'Logo Sound dB';
 
   @override
   String versionLine(String version) {
@@ -540,7 +540,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errMicPermission =>
-      'Sound Db cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.';
+      'Sound dB cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.';
 
   @override
   String get errPcm16 => 'Thiết bị không hỗ trợ thu PCM 16-bit.';
@@ -668,7 +668,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get backupErrNotBackup =>
-      'Tệp không phải bản sao lưu Sound Db hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.';
+      'Tệp không phải bản sao lưu Sound dB hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.';
 
   @override
   String get backupErrOtherApp =>
@@ -676,7 +676,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get backupErrNewer =>
-      'Tệp do bản Sound Db mới hơn tạo. Hãy cập nhật app rồi nhập lại.';
+      'Tệp do bản Sound dB mới hơn tạo. Hãy cập nhật app rồi nhập lại.';
 
   @override
   String get backupErrIo =>
@@ -684,7 +684,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cameraDenied =>
-      'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.';
+      'Sound dB cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.';
 
   @override
   String get cameraError =>

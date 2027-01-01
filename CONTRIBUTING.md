@@ -1,8 +1,8 @@
-# Contributing to Sound Db
+# Contributing to Sound dB
 
 _Tiếng Việt: mọi đóng góp đều được chào đón. Bạn có thể viết issue và pull request bằng tiếng Việt hoặc tiếng Anh._
 
-Sound Db is the precision sound level meter of the TsuMIND ecosystem (IEC 61672-1 levels, FFT spectrum, spectrogram,
+Sound dB is the precision sound level meter of the TsuMIND ecosystem (IEC 61672-1 levels, FFT spectrum, spectrogram,
 1/1 and 1/3 octave bands per IEC 61260-1, pitch, noise dose, signal generator) for Android, iOS, Windows, macOS, Linux
 and the web. The repository is a monorepo:
 

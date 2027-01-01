@@ -1,4 +1,4 @@
-# Sổ antivirus / báo nhầm - Sound Db
+# Sổ antivirus / báo nhầm - Sound dB
 
 Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3, 3.1. Job VirusTotal chạy trong workflow phát hành
 (`tsumind-org/.github/.github/workflows/virustotal.yml`); cờ mới ⇒ nộp báo nhầm cho hãng trong ≤ 48 giờ theo phiếu điều

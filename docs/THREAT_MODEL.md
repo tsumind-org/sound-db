@@ -1,4 +1,4 @@
-# THREAT_MODEL - Sound Db
+# THREAT_MODEL - Sound dB
 
 Mô hình mối đe doạ rút gọn (SECURITY_BASELINE). Dữ liệu cao nhất D2: số đo cá nhân (chỉ trên thiết bị, ADR-0009); không âm thanh, không
 vị trí. Chi tiết từng quyết định ở `docs/adr/`.

@@ -23,7 +23,7 @@ class _DeniedInput extends AudioInput {
   Stream<Float32List> get samples => const Stream.empty();
   @override
   Future<void> start({InputDevice? device}) async =>
-      throw AudioInputException('Sound Db cần quyền dùng micro để đo.', code: AudioInputException.permissionDenied);
+      throw AudioInputException('Sound dB cần quyền dùng micro để đo.', code: AudioInputException.permissionDenied);
   @override
   Future<void> stop() async {}
 }

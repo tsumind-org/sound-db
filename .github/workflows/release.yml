@@ -148,7 +148,7 @@ jobs:
       - name: Tạo bản phát hành
         env: { GH_TOKEN: '${{ github.token }}', V: '${{ needs.version.outputs.v }}' }
         run: |
-          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "Sound Db $V" --draft \
+          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "Sound dB $V" --draft \
             --notes "Bản dựng tự động từ ${GITHUB_SHA}. Kiểm chứng: \`sha256sum -c SHA256SUMS.txt --ignore-missing\` và \`gh attestation verify <tệp> --repo $GITHUB_REPOSITORY\` (ngoại tuyến: thêm \`--bundle sound-db_${V}.intoto.jsonl\`)."
 
   # Quét VirusTotal khi Release còn NHÁP (DISTRIBUTION_TRUST.md mục 3, phiếu 20261117-P2 P1 bước 3). Mẫu dùng chung ở

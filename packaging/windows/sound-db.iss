@@ -1,5 +1,5 @@
-; Bộ cài Windows theo người dùng của Sound Db (INSTALL_LOCATIONS.md mục 1-3; APP_INTEGRITY.md 2.7).
-; Chương trình: %LOCALAPPDATA%\Programs\TsuMIND\SoundDb. Dữ liệu người dùng ở %APPDATA%\TsuMIND\Sound Db do chính app tạo
+; Bộ cài Windows theo người dùng của Sound dB (INSTALL_LOCATIONS.md mục 1-3; APP_INTEGRITY.md 2.7).
+; Chương trình: %LOCALAPPDATA%\Programs\TsuMIND\SoundDb. Dữ liệu người dùng ở %APPDATA%\TsuMIND\Sound dB do chính app tạo
 ; (CompanyName/ProductName trong Runner.rc) - bộ cài và bộ gỡ KHÔNG đụng tới dữ liệu.
 ; Dựng: ISCC /DAppVersion=26.12.0101 /DSourceDir=<thư mục Release> /DOutDir=<thư mục ra> packaging\windows\sound-db.iss
 #ifndef AppVersion
@@ -14,7 +14,7 @@
 
 [Setup]
 AppId={{0B5E6D0A-6C0B-4E2D-9C61-5B7A3E9F2D14}
-AppName=Sound Db
+AppName=Sound dB
 AppVersion={#AppVersion}
 AppPublisher=TsuMIND
 AppPublisherURL=https://sound.tsumind.com
@@ -38,8 +38,12 @@ Name: "vietnamese"; MessagesFile: "Vietnamese.isl"
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion createallsubdirs
 
+; Tên cũ "Sound Db" chỉ khác hoa/thường: ghi đè lối tắt sẽ giữ cách viết cũ, nên xoá trước khi tạo lại.
+[InstallDelete]
+Type: files; Name: "{autoprograms}\TsuMIND\Sound Db.lnk"
+
 [Icons]
-Name: "{autoprograms}\TsuMIND\Sound Db"; Filename: "{app}\sound_db.exe"
+Name: "{autoprograms}\TsuMIND\Sound dB"; Filename: "{app}\sound_db.exe"
 
 [Run]
-Filename: "{app}\sound_db.exe"; Description: "Mở Sound Db"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\sound_db.exe"; Description: "Mở Sound dB"; Flags: nowait postinstall skipifsilent

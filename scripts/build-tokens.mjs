@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Sinh token giao diện cho app Flutter (Dart) và website (CSS) từ BA nguồn (tsumind-standards v5.0.0, DESIGN_SYSTEM 1.2):
 //   .standards/tokens/design-tokens.json     (lớp nền chung, chỉ-đọc)
-//   .standards/tokens/products/sounddb.json  (lớp bản sắc Sound Db: vai trò nhấn + bo góc, chỉ-đọc)
+//   .standards/tokens/products/sounddb.json  (lớp bản sắc Sound dB: vai trò nhấn + bo góc, chỉ-đọc)
 //   tokens/extensions.sound-db.json          (riêng repo: màu biểu đồ đo, thang mức dB, ngưỡng đồng hồ)
 // Website KHÔNG lấy bảng màu ở đây mà nạp thẳng .standards/tokens/tokens.css + products.css; tệp CSS sinh ra chỉ
 // thêm biến biểu đồ (--chart-*, --spectrogram-*, --zone-*).

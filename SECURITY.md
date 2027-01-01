@@ -1,4 +1,4 @@
-# Chính sách bảo mật - Sound Db
+# Chính sách bảo mật - Sound dB
 
 ## Báo lỗ hổng
 

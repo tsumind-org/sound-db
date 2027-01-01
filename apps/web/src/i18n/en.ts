@@ -5,11 +5,11 @@ export const en: Dict = {
   meta: { ogLocale: 'en_US', ten: 'English' },
   khung: {
     boQua: 'Skip to content',
-    trangChu: 'Sound Db - Home',
+    trangChu: 'Sound dB - Home',
     menuChinh: 'Main',
     menu: { do: 'Measure on the web', huongDan: 'Guide', baoMat: 'Security' },
     taiVe: 'Download',
-    gioiThieu: `Sound Db is the sound meter of the TsuMIND ecosystem, released under the
+    gioiThieu: `Sound dB is the sound meter of the TsuMIND ecosystem, released under the
       Apache 2.0 license.`,
     heSinhThai: 'TsuMIND ecosystem',
     dieuKhoan: 'Terms of use',
@@ -24,14 +24,14 @@ export const en: Dict = {
   },
   p404: {
     tieuDe: 'Page not found',
-    moTa: 'The page you are looking for does not exist on Sound Db. Go back to the home page or open the browser sound meter to start measuring now.',
+    moTa: 'The page you are looking for does not exist on Sound dB. Go back to the home page or open the browser sound meter to start measuring now.',
     veTrangChu: 'Back to home',
   },
   chu: {
-    moTa: 'Sound Db: an accurate sound meter for Windows, Android and the web browser. Measure dB level, frequency spectrum, octaves, pitch, noise dose.',
+    moTa: 'Sound dB: an accurate sound meter for Windows, Android and the web browser. Measure dB level, frequency spectrum, octaves, pitch, noise dose.',
     nhan: 'A TsuMIND product',
     tieuDe: 'Measure sound <span class="nhan-mau">accurately</span>, on every device',
-    dan: `Sound Db measures sound level, frequency spectrum, octave bands and pitch right on your device. Audio never
+    dan: `Sound dB measures sound level, frequency spectrum, octave bands and pitch right on your device. Audio never
       leaves the device, and measurement history stays on your device.`,
     doNgay: 'Measure in your browser',
     taiApp: 'Get the app',
@@ -89,7 +89,7 @@ export const en: Dict = {
   },
   huongDan: {
     tieuDe: 'Measuring guide',
-    moTa: 'How to measure sound levels correctly with Sound Db: choosing A, C, Z weighting and time weighting, calibrating the microphone and reading the spectrum.',
+    moTa: 'How to measure sound levels correctly with Sound dB: choosing A, C, Z weighting and time weighting, calibrating the microphone and reading the spectrum.',
     noiDung: `
     <h2>1. Choose the frequency weighting</h2>
     <ul>
@@ -119,12 +119,12 @@ export const en: Dict = {
     </ul>
     <h2>5. Limits to keep in mind</h2>
     <p>A phone is not a certified class 1/class 2 sound level meter. Phone microphones usually saturate around 100-120 dB
-      and lose sensitivity below 50 Hz. Use Sound Db to survey, monitor and compare; for legally binding measurements, use
+      and lose sensitivity below 50 Hz. Use Sound dB to survey, monitor and compare; for legally binding measurements, use
       certified equipment.</p>`,
   },
   security: {
     tieuDe: 'Security and trust',
-    moTa: 'How Sound Db keeps data on your device, your rights, how to report a vulnerability, and trust evidence you can verify yourself, with dates.',
+    moTa: 'How Sound dB keeps data on your device, your rights, how to report a vulnerability, and trust evidence you can verify yourself, with dates.',
     h1: 'Security and trust',
     baoLoHong: 'Report a vulnerability',
     baoLoHongDan: 'Found a vulnerability? Send a <strong>private</strong> report to the email below; please do not post it publicly. We respond within <strong>7 days</strong>.',
@@ -149,7 +149,7 @@ export const en: Dict = {
     chuaCo: 'Not yet / not applicable',
     thieu: {
       E8: 'not yet - the Windows build is not Authenticode-signed; no SignPath Foundation application has been filed (the project owner must fill in the form and confirm by email). SHA-256 above applies meanwhile.',
-      E9: 'not filed - Sound Db does not sell anything on its website; filing is handled by tsumind.com for the whole ecosystem.',
+      E9: 'not filed - Sound dB does not sell anything on its website; filing is handled by tsumind.com for the whole ecosystem.',
     },
   },
   baoMat: {
@@ -158,21 +158,21 @@ export const en: Dict = {
     <ul>
       <li><strong>Audio: none.</strong> Audio is only processed in the device memory, never recorded, never sent.</li>
       <li><strong>Network:</strong> the app only goes online to check whether a new version exists. Syncing between devices stays on your local network.</li>
-      <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device. The Sound Db server has no endpoint that accepts measurement data.</li>
-      <li><strong>Accounts: gone.</strong> Sound Db no longer has sign-in. The name, email, avatar, device list and log of past accounts were deleted from the
+      <li><strong>Measurement data: never sent.</strong> Measurement history and calibration profiles stay on the device. The Sound dB server has no endpoint that accepts measurement data.</li>
+      <li><strong>Accounts: gone.</strong> Sound dB no longer has sign-in. The name, email, avatar, device list and log of past accounts were deleted from the
         server in December 2026; the hosting provider's automatic backups expire at most 7 days after that.</li>
       <li>No ad tracking, no location, no selling of data.</li>
     </ul>
     <h2>Your rights</h2>
     <ul>
       <li>Questions about your data: email <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>, under Vietnam's Personal Data Protection Law No. 91/2025/QH15.</li>
-      <li><em>Delete data on this device</em> in Settings removes Sound Db data on the device.</li>
+      <li><em>Delete data on this device</em> in Settings removes Sound dB data on the device.</li>
     </ul>`,
   },
   taiVe: {
     tieuDe: 'Download',
-    moTa: 'Download Sound Db for Windows and Android, or measure in your browser. Every installer comes with a published SHA-256 so you can verify it before installing.',
-    h1: 'Download Sound Db',
+    moTa: 'Download Sound dB for Windows and Android, or measure in your browser. Every installer comes with a published SHA-256 so you can verify it before installing.',
+    h1: 'Download Sound dB',
     banMoi: 'Latest version: <strong>{v}</strong>. Every build is produced automatically from the public source code, with its SHA-256. Prefer not to install? <a href="/en/do/">Measure in your browser</a>.',
     cot: ['Platform', 'Requirements', 'Channel'],
     nenTang: [

@@ -6,11 +6,11 @@ export const vi = {
   meta: { ogLocale: 'vi_VN', ten: 'Tiếng Việt' },
   khung: {
     boQua: 'Bỏ qua tới nội dung',
-    trangChu: 'Sound Db - Trang chủ',
+    trangChu: 'Sound dB - Trang chủ',
     menuChinh: 'Chính',
     menu: { do: 'Đo trên web', huongDan: 'Hướng dẫn', baoMat: 'Bảo mật' },
     taiVe: 'Tải về',
-    gioiThieu: `Sound Db là máy đo âm thanh của hệ sinh thái TsuMIND, phát hành theo
+    gioiThieu: `Sound dB là máy đo âm thanh của hệ sinh thái TsuMIND, phát hành theo
       giấy phép Apache 2.0.`,
     heSinhThai: 'Hệ sinh thái TsuMIND',
     dieuKhoan: 'Điều khoản sử dụng',
@@ -25,14 +25,14 @@ export const vi = {
   },
   p404: {
     tieuDe: 'Không tìm thấy trang',
-    moTa: 'Trang bạn tìm không tồn tại trên Sound Db. Quay về trang chủ hoặc mở máy đo âm thanh trên trình duyệt để bắt đầu đo ngay.',
+    moTa: 'Trang bạn tìm không tồn tại trên Sound dB. Quay về trang chủ hoặc mở máy đo âm thanh trên trình duyệt để bắt đầu đo ngay.',
     veTrangChu: 'Về trang chủ',
   },
   chu: {
-    moTa: 'Sound Db: máy đo âm thanh chính xác cho Windows, Android và trình duyệt web. Đo mức dB, phổ tần số, octave, cao độ, liều tiếng ồn.',
+    moTa: 'Sound dB: máy đo âm thanh chính xác cho Windows, Android và trình duyệt web. Đo mức dB, phổ tần số, octave, cao độ, liều tiếng ồn.',
     nhan: 'Một sản phẩm của TsuMIND',
     tieuDe: 'Đo âm thanh <span class="nhan-mau">chính xác</span>, trên mọi thiết bị',
-    dan: `Sound Db đo mức âm, phổ tần số, dải octave và cao độ ngay trên thiết bị của bạn. Âm thanh không bao giờ rời
+    dan: `Sound dB đo mức âm, phổ tần số, dải octave và cao độ ngay trên thiết bị của bạn. Âm thanh không bao giờ rời
       máy, lịch sử đo chỉ lưu trên thiết bị của bạn.`,
     doNgay: 'Đo ngay trên trình duyệt',
     taiApp: 'Tải ứng dụng',
@@ -90,7 +90,7 @@ export const vi = {
   },
   huongDan: {
     tieuDe: 'Hướng dẫn đo',
-    moTa: 'Hướng dẫn đo mức âm đúng cách với Sound Db: chọn trọng số A, C, Z, trọng số thời gian, hiệu chuẩn micro và đọc phổ tần số.',
+    moTa: 'Hướng dẫn đo mức âm đúng cách với Sound dB: chọn trọng số A, C, Z, trọng số thời gian, hiệu chuẩn micro và đọc phổ tần số.',
     noiDung: `
     <h2>1. Chọn trọng số</h2>
     <ul>
@@ -120,12 +120,12 @@ export const vi = {
     </ul>
     <h2>5. Giới hạn cần biết</h2>
     <p>Điện thoại không phải máy đo âm cấp 1/cấp 2 được kiểm định. Micro điện thoại thường bão hòa quanh 100-120 dB
-      và kém nhạy dưới 50 Hz. Dùng Sound Db để khảo sát, theo dõi và so sánh; với phép đo có giá trị pháp lý, dùng
+      và kém nhạy dưới 50 Hz. Dùng Sound dB để khảo sát, theo dõi và so sánh; với phép đo có giá trị pháp lý, dùng
       thiết bị đã kiểm định.</p>`,
   },
   security: {
     tieuDe: 'Bảo mật và tin cậy',
-    moTa: 'Cách Sound Db giữ dữ liệu trên thiết bị, quyền của bạn, cách báo lỗ hổng và bằng chứng tin cậy tự kiểm chứng được, kèm ngày đo.',
+    moTa: 'Cách Sound dB giữ dữ liệu trên thiết bị, quyền của bạn, cách báo lỗ hổng và bằng chứng tin cậy tự kiểm chứng được, kèm ngày đo.',
     h1: 'Bảo mật và tin cậy',
     baoLoHong: 'Báo lỗ hổng',
     baoLoHongDan: 'Phát hiện lỗ hổng? Gửi báo cáo <strong>riêng tư</strong> qua email dưới đây, đừng đăng công khai. Chúng tôi phản hồi trong vòng <strong>7 ngày</strong>.',
@@ -150,7 +150,7 @@ export const vi = {
     chuaCo: 'Chưa có / không áp dụng',
     thieu: {
       E8: 'chưa có - bản Windows chưa được ký Authenticode; chưa nộp đơn SignPath Foundation (cần chủ dự án điền đơn và xác nhận email). Hiện dùng mã SHA-256 ở trên.',
-      E9: 'chưa nộp - Sound Db không bán hàng trên website; việc nộp do tsumind.com làm cho cả hệ.',
+      E9: 'chưa nộp - Sound dB không bán hàng trên website; việc nộp do tsumind.com làm cho cả hệ.',
     },
   },
   baoMat: {
@@ -159,21 +159,21 @@ export const vi = {
     <ul>
       <li><strong>Âm thanh: không.</strong> Âm thanh chỉ được xử lý trong bộ nhớ của thiết bị, không ghi, không gửi đi.</li>
       <li><strong>Kết nối mạng:</strong> ứng dụng chỉ ra internet để kiểm có bản mới hay không. Đồng bộ giữa các thiết bị chạy trong mạng nội bộ của bạn.</li>
-      <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị. Máy chủ Sound Db không có chỗ nào nhận dữ liệu đo.</li>
-      <li><strong>Tài khoản: không còn.</strong> Sound Db đã bỏ đăng nhập. Tên, email, ảnh đại diện, danh sách thiết bị và nhật ký của tài khoản cũ đã được xoá khỏi
+      <li><strong>Dữ liệu đo: không gửi đi.</strong> Lịch sử đo và hồ sơ hiệu chuẩn chỉ nằm trên thiết bị. Máy chủ Sound dB không có chỗ nào nhận dữ liệu đo.</li>
+      <li><strong>Tài khoản: không còn.</strong> Sound dB đã bỏ đăng nhập. Tên, email, ảnh đại diện, danh sách thiết bị và nhật ký của tài khoản cũ đã được xoá khỏi
         máy chủ trong tháng 12/2026; bản sao lưu tự động của nhà cung cấp máy chủ hết hạn sau tối đa 7 ngày kể từ lúc xoá.</li>
       <li>Không theo dõi quảng cáo, không vị trí, không bán dữ liệu.</li>
     </ul>
     <h2>Quyền của bạn</h2>
     <ul>
       <li>Có câu hỏi về dữ liệu của mình: gửi thư tới <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>, theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</li>
-      <li>Mục <em>Xóa dữ liệu trên máy này</em> trong Cài đặt xóa dữ liệu Sound Db trên máy.</li>
+      <li>Mục <em>Xóa dữ liệu trên máy này</em> trong Cài đặt xóa dữ liệu Sound dB trên máy.</li>
     </ul>`,
   },
   taiVe: {
     tieuDe: 'Tải về',
-    moTa: 'Tải Sound Db cho Windows và Android, hoặc đo ngay trên trình duyệt. Mỗi tệp cài đều công bố SHA-256 để bạn tự kiểm chứng trước khi cài đặt.',
-    h1: 'Tải về Sound Db',
+    moTa: 'Tải Sound dB cho Windows và Android, hoặc đo ngay trên trình duyệt. Mỗi tệp cài đều công bố SHA-256 để bạn tự kiểm chứng trước khi cài đặt.',
+    h1: 'Tải về Sound dB',
     banMoi: 'Bản mới nhất: <strong>{v}</strong>. Mọi bản được dựng tự động từ mã nguồn công khai, kèm mã SHA-256. Không muốn cài đặt? <a href="/do/">Đo ngay trên trình duyệt</a>.',
     cot: ['Nền tảng', 'Yêu cầu', 'Kênh'],
     nenTang: [

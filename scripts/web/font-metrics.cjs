@@ -23,7 +23,7 @@ const css = faces
   const page = await browser.newPage();
   await page.setContent(`<style>${css}</style><p style="font-family:SG,BVP,AR">x</p>`);
   const res = await page.evaluate(async () => {
-    const text = 'Đo âm thanh chính xác, trên mọi thiết bị. Sound Db đo mức âm, phổ tần số 1/3 octave 0123456789 dB(A)';
+    const text = 'Đo âm thanh chính xác, trên mọi thiết bị. Sound dB đo mức âm, phổ tần số 1/3 octave 0123456789 dB(A)';
     const latin = 'Measure sound accurately, on every device. Sound level meter 0123456789 dB(A)';
     await document.fonts.load('700 20px SG'); await document.fonts.load('500 20px SG');
     await document.fonts.load('400 20px BVP'); await document.fonts.load('700 20px BVP');

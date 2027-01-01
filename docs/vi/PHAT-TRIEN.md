@@ -1,4 +1,4 @@
-# Hướng dẫn phát triển - Sound Db
+# Hướng dẫn phát triển - Sound dB
 
 > Theo mẫu bộ quy ước (`TESTING_QUALITY.md` mục 9, ADR-0009 mục 2.2.1).
 

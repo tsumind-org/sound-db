@@ -16,7 +16,7 @@
   "assets": {
     "windows-x64": { "file": "sound-db_{version}_x64-windows.zip", "kind": "portable", "bin": "sound_db.exe" },
     "linux-x64": { "file": "sound-db_{version}_x64-linux.tar.gz", "kind": "tar", "bin": "sound_db" },
-    "macos-universal": { "file": "sound-db_{version}_universal-macos.zip", "kind": "zip", "app": "Sound Db.app" },
+    "macos-universal": { "file": "sound-db_{version}_universal-macos.zip", "kind": "zip", "app": "Sound dB.app" },
     "android-arm64": { "file": "sound-db_{version}_arm64-setup.apk", "kind": "apk" }
   },
   "linux": {
@@ -24,7 +24,7 @@
     "links": { "sound-db": "sound_db" },
     "icon": "data/flutter_assets/assets/brand/icon-512.png",
     "desktop": {
-      "name": "Sound Db",
+      "name": "Sound dB",
       "genericName": { "vi": "Máy đo âm thanh", "en": "Sound level meter" },
       "categories": ["GTK", "AudioVideo", "Audio", "Utility"],
       "keywords": ["dB", "Decibel", "Sound", "Noise", "Spectrum", "FFT", "Octave", "Tuner"],

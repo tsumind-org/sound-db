@@ -459,7 +459,7 @@ abstract class AppLocalizations {
   /// No description provided for @audioNeverLeavesHint.
   ///
   /// In vi, this message translates to:
-  /// **'Sound Db chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.'**
+  /// **'Sound dB chỉ xử lý âm thanh trong bộ nhớ, không ghi âm. Lịch sử đo và hiệu chuẩn chỉ lưu trên thiết bị này, không bao giờ gửi lên internet.'**
   String get audioNeverLeavesHint;
 
   /// No description provided for @sectionAbout.
@@ -471,7 +471,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoSemantics.
   ///
   /// In vi, this message translates to:
-  /// **'Logo Sound Db'**
+  /// **'Logo Sound dB'**
   String get logoSemantics;
 
   /// No description provided for @versionLine.
@@ -1029,7 +1029,7 @@ abstract class AppLocalizations {
   /// No description provided for @errMicPermission.
   ///
   /// In vi, this message translates to:
-  /// **'Sound Db cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.'**
+  /// **'Sound dB cần quyền dùng micro để đo. Hãy cấp quyền trong cài đặt hệ thống.'**
   String get errMicPermission;
 
   /// No description provided for @errPcm16.
@@ -1245,7 +1245,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupErrNotBackup.
   ///
   /// In vi, this message translates to:
-  /// **'Tệp không phải bản sao lưu Sound Db hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.'**
+  /// **'Tệp không phải bản sao lưu Sound dB hợp lệ hoặc đã hỏng. Dữ liệu trên máy không đổi.'**
   String get backupErrNotBackup;
 
   /// No description provided for @backupErrOtherApp.
@@ -1257,7 +1257,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupErrNewer.
   ///
   /// In vi, this message translates to:
-  /// **'Tệp do bản Sound Db mới hơn tạo. Hãy cập nhật app rồi nhập lại.'**
+  /// **'Tệp do bản Sound dB mới hơn tạo. Hãy cập nhật app rồi nhập lại.'**
   String get backupErrNewer;
 
   /// No description provided for @backupErrIo.
@@ -1269,7 +1269,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraDenied.
   ///
   /// In vi, this message translates to:
-  /// **'Sound Db cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.'**
+  /// **'Sound dB cần quyền camera để quét mã. Bạn vẫn có thể chọn tệp hoặc dán mã.'**
   String get cameraDenied;
 
   /// No description provided for @cameraError.

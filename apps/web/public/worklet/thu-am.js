@@ -1,4 +1,4 @@
-// AudioWorklet: gom các khung 128 mẫu thành khối 2048 mẫu rồi gửi về luồng chính (Sound Db, /do/).
+// AudioWorklet: gom các khung 128 mẫu thành khối 2048 mẫu rồi gửi về luồng chính (Sound dB, /do/).
 // Chỉ đọc kênh đầu; không ghi âm, không gửi đi đâu ngoài trang.
 class ThuAm extends AudioWorkletProcessor {
   constructor() {

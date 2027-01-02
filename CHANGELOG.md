@@ -8,6 +8,7 @@ Theo `.standards/docs/VERSIONING.md` mục 3. Ngày dạng DD/MM/YYYY.
 - Đổi cách viết tên từ "Sound Db" thành "Sound dB" ở app, website và bộ cài, đúng ký hiệu đơn vị đề-xi-ben. Mã gói, tên tệp cài và dữ liệu
   trên máy không đổi.
 - Bộ cài Windows gọn hơn: bấm tối đa 3 lần, có ảnh TsuMIND, điều khoản dẫn bằng địa chỉ thay cho một màn riêng.
+- Hộp thoại, menu, nút nổi và thông báo phẳng hoàn toàn: bỏ bóng đổ, tách khỏi nền bằng đường viền mảnh.
 
 ## [26.12.3102] - 31/12/2026
 

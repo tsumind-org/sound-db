@@ -36,5 +36,10 @@
     "light": "source/mark-light.svg",
     "adaptive": "source/mark-adaptive.svg",
     "scale": 0.78
+  },
+  "installer": {
+    "_ghi_chu": "Ảnh trình thuật sĩ Inno Setup (assets/brand/app/wizard-*.bmp), khai trong packaging/windows/sound-db.iss.",
+    "large": [[164, 314], [202, 386], [269, 515], [336, 643], [430, 824]],
+    "small": [58, 77, 97, 124]
   }
 }

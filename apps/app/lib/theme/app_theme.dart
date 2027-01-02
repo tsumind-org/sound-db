@@ -40,9 +40,7 @@ extension SdbThemeContext on BuildContext {
 }
 
 ThemeData buildTheme(Brightness brightness) {
-  final p = brightness == Brightness.dark
-      ? SdbPalette.dark
-      : SdbPalette.light;
+  final p = brightness == Brightness.dark ? SdbPalette.dark : SdbPalette.light;
   // UI1: khai ĐỦ cặp *Container (thiếu ⇒ M3 vẽ icon/chip đã chọn bằng onSecondary trắng trên nền nhạt, 1,2:1).
   final scheme = tsuCompleteContainers(
     ColorScheme(
@@ -58,6 +56,8 @@ ThemeData buildTheme(Brightness brightness) {
       onSurfaceVariant: p.textSecondary,
       outline: p.borderControl,
       outlineVariant: p.border,
+      // Kiểu phẳng (ADR-0074): không lớp nào đổ bóng, tách nền bằng viền.
+      shadow: Colors.transparent,
       surfaceContainerLowest: p.bgBase,
       surfaceContainerLow: p.bgSurface,
       surfaceContainer: p.bgSubtle,
@@ -80,12 +80,17 @@ ThemeData buildTheme(Brightness brightness) {
     borderRadius: BorderRadius.circular(SdbRadius.md),
     borderSide: BorderSide(color: p.borderControl),
   );
+  final vien = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(SdbRadius.lg),
+    side: BorderSide(color: p.border),
+  );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: p.bgBase,
     canvasColor: p.bgBase,
     dividerColor: p.border,
+    shadowColor: Colors.transparent,
     extensions: [SdbTheme(p)],
     appBarTheme: AppBarTheme(
       backgroundColor: p.bgBase,
@@ -103,6 +108,40 @@ ThemeData buildTheme(Brightness brightness) {
         side: BorderSide(color: p.border),
       ),
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: p.bgSurface,
+      elevation: 0,
+      shape: vien,
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: p.bgSurface,
+      elevation: 0,
+      shape: vien,
+    ),
+    menuTheme: MenuThemeData(
+      style: MenuStyle(
+        backgroundColor: WidgetStatePropertyAll(p.bgSurface),
+        elevation: const WidgetStatePropertyAll(0),
+        shape: WidgetStatePropertyAll(vien),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: p.bgSurface,
+      elevation: 0,
+      shape: vien,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: p.primary,
+      foregroundColor: p.onPrimary,
+      elevation: 0,
+      focusElevation: 0,
+      hoverElevation: 0,
+      highlightElevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(SdbRadius.lg),
+      ),
+    ),
+    snackBarTheme: const SnackBarThemeData(elevation: 0),
     inputDecorationTheme: InputDecorationTheme(
       border: border,
       enabledBorder: border,
